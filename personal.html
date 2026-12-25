@@ -1039,159 +1039,167 @@ async function generatePoster() {
 
   // Compact 4:5 poster
   canvas.width = 1080;
-  canvas.height = 1350;
 
-  // Background
-  const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-  bg.addColorStop(0, "#11132f");
-  bg.addColorStop(0.5, "#252044");
-  bg.addColorStop(1, "#080b20");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 1080, 1350);
+/* PERSONAL UNIVERSE SHARE POSTER */
 
-  // Golden central glow
-  const glow = ctx.createRadialGradient(
-    540, 590, 20, 540, 590, 650
+async function generatePoster(){
+
+ const canvas=document.getElementById("sharePoster");
+ const ctx=canvas.getContext("2d");
+
+ const shareURL=document.getElementById("shareLink").textContent;
+ const universeName=document.getElementById("universeTitle")
+  .textContent.replace("'s Universe","");
+
+ if(!shareURL || !shareURL.startsWith("http")){
+  throw new Error("Sharing link is not ready.");
+ }
+
+ canvas.width=1080;
+ canvas.height=1350;
+
+ const bg=ctx.createLinearGradient(0,0,1080,1350);
+ bg.addColorStop(0,"#11132f");
+ bg.addColorStop(.5,"#252044");
+ bg.addColorStop(1,"#080b20");
+
+ ctx.fillStyle=bg;
+ ctx.fillRect(0,0,1080,1350);
+
+ const glow=ctx.createRadialGradient(540,590,20,540,590,650);
+ glow.addColorStop(0,"rgba(211,170,95,.24)");
+ glow.addColorStop(1,"rgba(211,170,95,0)");
+
+ ctx.fillStyle=glow;
+ ctx.fillRect(0,0,1080,1350);
+
+ for(let i=0;i<120;i++){
+  const x=Math.random()*1080;
+  const y=Math.random()*1350;
+  const r=Math.random()*2.5+.5;
+
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fillStyle="rgba(255,231,178,.7)";
+  ctx.fill();
+ }
+
+ function drawStar(x,y,size){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.fillStyle="#f2d394";
+  ctx.shadowColor="#e7bd72";
+  ctx.shadowBlur=22;
+  ctx.beginPath();
+
+  for(let i=0;i<16;i++){
+   const angle=i*Math.PI/8;
+   const radius=i%2===0?size:size*.25;
+   const px=Math.cos(angle)*radius;
+   const py=Math.sin(angle)*radius;
+
+   if(i===0)ctx.moveTo(px,py);
+   else ctx.lineTo(px,py);
+  }
+
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+ }
+
+ drawStar(170,310,30);
+ drawStar(890,350,25);
+ drawStar(210,760,20);
+ drawStar(850,750,22);
+
+ ctx.textAlign="center";
+ ctx.fillStyle="#d9c7a3";
+ ctx.font="24px Arial";
+ ctx.fillText("A THOUSAND WISHES · 2027",540,95);
+
+ ctx.fillStyle="#f4dfad";
+ ctx.font="italic 76px Georgia";
+ ctx.shadowColor="#c69a55";
+ ctx.shadowBlur=22;
+ ctx.fillText(universeName,540,230,900);
+ ctx.shadowBlur=0;
+
+ ctx.fillStyle="#eee3ce";
+ ctx.font="38px Georgia";
+ ctx.fillText("Your Universe Awaits",540,315);
+
+ ctx.fillStyle="#c9c3d7";
+ ctx.font="30px Georgia";
+ ctx.fillText("Every wish is a star.",540,390);
+ ctx.fillText("Every star tells a story.",540,435);
+
+ drawStar(540,625,105);
+
+ for(let i=0;i<12;i++){
+  const angle=i*Math.PI/6;
+  drawStar(
+   540+Math.cos(angle)*185,
+   625+Math.sin(angle)*185,
+   12
   );
-  glow.addColorStop(0, "rgba(211,170,95,.24)");
-  glow.addColorStop(1, "rgba(211,170,95,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, 1080, 1350);
+ }
 
-  // Background stars
-  for (let i = 0; i < 120; i++) {
-    const x = Math.random() * 1080;
-    const y = Math.random() * 1350;
-    const r = Math.random() * 2.5 + 0.5;
+ if(typeof QRCode==="undefined"){
+  throw new Error("QR code library did not load.");
+ }
 
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(255,231,178," +
-      (Math.random() * 0.7 + 0.2) + ")";
-    ctx.fill();
+ const qrBox=document.createElement("div");
+
+ new QRCode(qrBox,{
+  text:shareURL,
+  width:230,
+  height:230,
+  colorDark:"#11132f",
+  colorLight:"#ffffff",
+  correctLevel:QRCode.CorrectLevel.H
+ });
+
+ await new Promise(resolve=>setTimeout(resolve,200));
+
+ const qrCanvas=qrBox.querySelector("canvas");
+ const qrImage=qrBox.querySelector("img");
+
+ let qrSource=qrCanvas;
+
+ if(!qrSource && qrImage){
+  if(!qrImage.complete){
+   await new Promise(resolve=>{
+    qrImage.onload=resolve;
+    qrImage.onerror=resolve;
+   });
   }
+  qrSource=qrImage;
+ }
 
-  // Eight-pointed stars
-  function drawStar(x, y, size) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.fillStyle = "#f2d394";
-    ctx.shadowColor = "#e7bd72";
-    ctx.shadowBlur = 22;
-    ctx.beginPath();
+ if(!qrSource){
+  throw new Error("QR code could not be generated.");
+ }
 
-    for (let i = 0; i < 16; i++) {
-      const angle = i * Math.PI / 8;
-      const radius = i % 2 === 0 ? size : size * 0.25;
-      const px = Math.cos(angle) * radius;
-      const py = Math.sin(angle) * radius;
+ ctx.fillStyle="#ffffff";
+ ctx.fillRect(375,850,330,330);
+ ctx.drawImage(qrSource,425,900,230,230);
 
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
+ ctx.fillStyle="#f4dfad";
+ ctx.font="34px Georgia";
+ ctx.fillText("SCAN TO LEAVE A WISH",540,1230);
 
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
+ ctx.fillStyle="#c9c3d7";
+ ctx.font="22px Arial";
+ ctx.fillText(
+  "Join this universe and leave a little magic.",
+  540,1275
+ );
 
-  // Small decorative stars
-  drawStar(170, 310, 30);
-  drawStar(890, 350, 25);
-  drawStar(210, 760, 20);
-  drawStar(850, 750, 22);
+ ctx.font="15px Arial";
+ ctx.fillText(shareURL,540,1325,1000);
 
-  // Heading
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#d9c7a3";
-  ctx.font = "24px Arial";
-  ctx.fillText("A THOUSAND WISHES · 2027", 540, 95);
-
-  // Personal universe name
-  ctx.fillStyle = "#f4dfad";
-  ctx.font = "italic 76px Georgia";
-  ctx.shadowColor = "#c69a55";
-  ctx.shadowBlur = 22;
-  ctx.fillText(universeName, 540, 230, 900);
-  ctx.shadowBlur = 0;
-
-  ctx.fillStyle = "#eee3ce";
-  ctx.font = "38px Georgia";
-  ctx.fillText("Your Universe Awaits", 540, 315);
-
-  ctx.fillStyle = "#c9c3d7";
-  ctx.font = "30px Georgia";
-  ctx.fillText("Every wish is a star.", 540, 390);
-  ctx.fillText("Every star tells a story.", 540, 435);
-
-  // Central celestial artwork
-  drawStar(540, 625, 105);
-
-  for (let i = 0; i < 12; i++) {
-    const angle = i * Math.PI / 6;
-    drawStar(
-      540 + Math.cos(angle) * 185,
-      625 + Math.sin(angle) * 185,
-      12
-    );
-  }
-
-  // Generate QR code
-  const qrBox = document.createElement("div");
-
-  new QRCode(qrBox, {
-    text: shareURL,
-    width: 230,
-    height: 230,
-    colorDark: "#11132f",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.H
-  });
-
-  await new Promise(resolve => setTimeout(resolve, 200));
-
-  const qrCanvas = qrBox.querySelector("canvas");
-  const qrImage = qrBox.querySelector("img");
-
-  let qrSource = qrCanvas;
-
-  if (!qrSource && qrImage) {
-    if (!qrImage.complete) {
-      await new Promise(resolve => {
-        qrImage.onload = resolve;
-        qrImage.onerror = resolve;
-      });
-    }
-    qrSource = qrImage;
-  }
-
-  if (!qrSource) {
-    throw new Error("QR code could not be generated.");
-  }
-
-  // White QR background
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(375, 850, 330, 330);
-  ctx.drawImage(qrSource, 425, 900, 230, 230);
-
-  // Bottom invitation
-  ctx.fillStyle = "#f4dfad";
-  ctx.font = "34px Georgia";
-  ctx.fillText("SCAN TO LEAVE A WISH", 540, 1230);
-
-  ctx.fillStyle = "#c9c3d7";
-  ctx.font = "22px Arial";
-  ctx.fillText(
-    "Join this universe and leave a little magic.",
-    540, 1275
-  );
-
-  ctx.font = "15px Arial";
-  ctx.fillText(shareURL, 540, 1325, 1000);
-
-  return canvas;
+ return canvas;
 }
-
 
 /* DOWNLOAD POSTER */
 
