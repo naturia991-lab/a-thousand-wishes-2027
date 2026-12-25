@@ -404,6 +404,58 @@ textarea {
   z-index: 1;
 }
 
+/* GLOWING DECORATIVE STARS */
+
+.welcome-screen .glow-star {
+  position: absolute;
+  color: #f5dfad;
+  pointer-events: none;
+  z-index: 1;
+  text-shadow:
+    0 0 6px #f5dfad,
+    0 0 15px #eac36d,
+    0 0 30px #eac36d;
+  animation: floatingStar 3s ease-in-out infinite;
+}
+
+.glow-star.star-one {
+  top: 16%;
+  left: 15%;
+  font-size: 22px;
+}
+
+.glow-star.star-two {
+  top: 25%;
+  right: 13%;
+  font-size: 16px;
+  animation-delay: .8s;
+}
+
+.glow-star.star-three {
+  bottom: 24%;
+  left: 12%;
+  font-size: 18px;
+  animation-delay: 1.4s;
+}
+
+.glow-star.star-four {
+  bottom: 18%;
+  right: 16%;
+  font-size: 23px;
+  animation-delay: .5s;
+}
+
+@keyframes floatingStar {
+  0%, 100% {
+    opacity: .35;
+    transform: scale(.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
 .welcome-star {
   color: #f1d69b;
   font-size: 40px;
@@ -564,7 +616,10 @@ textarea {
 <!-- NEW YEAR WELCOME SCREEN -->
 
 <div class="welcome-screen" id="welcomeScreen">
-
+<div class="glow-star star-one">✦</div>
+<div class="glow-star star-two">✧</div>
+<div class="glow-star star-three">✦</div>
+<div class="glow-star star-four">✧</div>
   <div class="welcome-star">✧</div>
 
   <div class="welcome-year">
