@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b1c">
+<title>Your Universe | A Thousand Wishes</title>
+<meta name="description" content="Create your own little universe of wishes for 2027.">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at top,#192044,#070b1c 65%);
+ color:#f8f0df;
+ font-family:Georgia,serif;
+ text-align:center;
+ padding:28px 18px 60px;
+}
+main{max-width:520px;margin:auto}
+h1{font-size:clamp(32px,8vw,46px);font-weight:normal;color:#e9d29a;margin:22px 0 8px}
+h2{font-size:25px;font-weight:normal;color:#e9d29a}
+p{line-height:1.7;color:#c8c6d5}
+.card{
+ margin:24px auto;padding:25px 20px;
+ background:rgba(255,255,255,.045);
+ border:1px solid rgba(230,205,145,.2);
+ border-radius:20px;
+ box-shadow:0 12px 45px rgba(0,0,0,.25);
+}
+input,textarea{
+ width:100%;padding:15px;margin:9px 0;
+ border:1px solid rgba(232,207,150,.3);
+ border-radius:10px;background:#10162b;
+ color:white;font-size:16px;
+ font-family:Arial,sans-serif;
+}
+textarea{min-height:115px;resize:vertical}
+button{
+ border:1px solid #e5ca8e;border-radius:30px;
+ background:linear-gradient(120deg,#d5b66e,#f1dfad);
+ color:#171528;padding:13px 23px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+ margin:9px 3px;
+}
+button:disabled{opacity:.5;cursor:wait}
+.secondary{
+ background:transparent;color:#e9d29a;
+}
+.hidden{display:none!important}
+.small{font-size:13px;color:#aaa9bd}
+.status{min-height:25px;color:#e9d29a;font-size:14px}
+.linkbox{
+ overflow-wrap:anywhere;background:#080d20;
+ border:1px solid #34334b;border-radius:9px;
+ padding:12px;font-size:13px;margin:10px 0;
+ color:#d9d3c4;
+}
+.star{
+ display:inline-block;color:#f4d58b;
+ font-size:24px;margin:9px;
+ text-shadow:0 0 14px #e6c477;
+ animation:twinkle 2.5s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.15)}}
+.wish{
+ text-align:left;padding:16px;margin:13px 0;
+ border:1px solid rgba(230,205,145,.25);
+ border-radius:13px;background:rgba(255,255,255,.04);
+ animation:appear .6s ease both;
+}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+footer{margin-top:40px;color:#85859c;font-size:12px}
+a{color:#e9d29a}
+</style>
+</head>
+
+<body>
+<main>
+<div class="star">✧ ✦ ✧</div>
+<p class="small">A THOUSAND WISHES PRESENTS</p>
+<h1>Your Universe</h1>
+<p>Every person has a universe of their own.<br>
+Let your friends fill yours with wishes.</p>
+
+<!-- CREATE UNIVERSE -->
+<section id="createSection" class="card">
+<h2>Create Your Universe</h2>
+<p>Give your little universe a name.</p>
+<input id="displayName" maxlength="35"
+placeholder="Enter your name">
+<button id="createButton" onclick="createUniverse()">
+Create My Universe
+</button>
+<p class="status" id="createStatus"></p>
+</section>
+
+<!-- CREATED LINKS -->
+<section id="createdSection" class="card hidden">
+<h2>Your Universe Is Born ✨</h2>
+<p>Share this link with your friends so they can leave you a wish.</p>
+<p class="small">YOUR SHARING LINK</p>
+<div class="linkbox" id="shareLink"></div>
+<button onclick="copyText('shareLink')">Copy Sharing Link</button>
+
+<p class="small" style="margin-top:25px">YOUR PRIVATE OWNER LINK</p>
+<div class="linkbox" id="ownerLink"></div>
+<button onclick="copyText('ownerLink')">Copy Owner Link</button>
+<p class="small">Keep your owner link private. Anyone who has it can access your wishes after the reveal date.</p>
+</section>
+
+<!-- FRIEND SUBMISSION -->
+<section id="submitSection" class="card hidden">
+<h2>Leave a Little Wish ✨</h2>
+<p id="recipientText">Leave a beautiful wish in this universe.</p>
+<input id="senderName" maxlength="35"
+placeholder="Your name (optional)">
+<textarea id="wishText" maxlength="240"
+placeholder="Write your wish here..."></textarea>
+<button id="sendButton" onclick="sendWish()">Send My Wish</button>
+<p class="status" id="submitStatus"></p>
+</section>
+
+<!-- OWNER VIEW -->
+<section id="ownerSection" class="card hidden">
+<h2>Your Stars Are Waiting</h2>
+<p id="ownerMessage">
+Your friends' wishes will appear here as stars on 1 January 2027.
+</p>
+<div id="wishList"></div>
+<p class="status" id="ownerStatus"></p>
+</section>
+
+<footer>
+A THOUSAND WISHES | 2027<br>
+Every star holds a wish. Every wish begins a new story.
+</footer>
+</main>
+
+<script>
+/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://oafvebluabzpctgklwiu.supabase.co";
+
+/* Replace this placeholder with your existing publishable key */
+const SUPABASE_KEY = "PASTE_YOUR_EXISTING_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+const API = SUPABASE_URL + "/rest/v1/rpc/";
+
+async function callRPC(functionName, data) {
+ const response = await fetch(API + functionName, {
+  method: "POST",
+  headers: {
+   "apikey": SUPABASE_KEY,
+   "Content-Type": "application/json"
+  },
+  body: JSON.stringify(data)
+ });
+
+ const result = await response.json();
+
+ if (!response.ok) {
+  throw new Error(result.message || result.details || "Request failed");
+ }
+
+ return result;
+}
+
+const pageURL = window.location.origin + window.location.pathname;
+const params = new URLSearchParams(window.location.search);
+const shareCode = params.get("share");
+const ownerToken = params.get("owner");
+
+function show(id) {
+ document.getElementById(id).classList.remove("hidden");
+}
+
+function hide(id) {
+ document.getElementById(id).classList.add("hidden");
+}
+
+/* CREATE A NEW PERSONAL UNIVERSE */
+async function createUniverse() {
+ const name = document.getElementById("displayName").value.trim();
+ const status = document.getElementById("createStatus");
+ const button = document.getElementById("createButton");
+
+ if (!name) {
+  status.textContent = "Please enter your name.";
+  return;
+ }
+
+ if (SUPABASE_KEY.includes("PASTE_YOUR")) {
+  status.textContent = "Please add your Supabase publishable key first.";
+  return;
+ }
+
+ button.disabled = true;
+ status.textContent = "Creating your universe...";
+
+ try {
+  const result = await callRPC("create_personal_universe", {
+   p_display_name: name
+  });
+
+  const sharingURL = pageURL + "?share=" +
+   encodeURIComponent(result.share_code);
+
+  const privateURL = pageURL + "?owner=" +
+   encodeURIComponent(result.owner_token);
+
+  document.getElementById("shareLink").textContent = sharingURL;
+  document.getElementById("ownerLink").textContent = privateURL;
+
+  hide("createSection");
+  show("createdSection");
+
+ } catch(error) {
+  status.textContent = "Unable to create universe: " + error.message;
+  button.disabled = false;
+ }
+}
+
+/* COPY LINKS */
+async function copyText(id) {
+ const text = document.getElementById(id).textContent;
+
+ try {
+  await navigator.clipboard.writeText(text);
+  alert("Link copied!");
+ } catch(error) {
+  alert("Please select and copy the link manually.");
+ }
+}
+
+/* FRIEND SUBMITS A WISH */
+async function sendWish() {
+ const sender = document.getElementById("senderName").value.trim();
+ const wish = document.getElementById("wishText").value.trim();
+ const status = document.getElementById("submitStatus");
+ const button = document.getElementById("sendButton");
+
+ if (!wish) {
+  status.textContent = "Please write your wish first.";
+  return;
+ }
+
+ button.disabled = true;
+ status.textContent = "Sending your wish...";
+
+ try {
+  await callRPC("submit_personal_wish", {
+   p_share_code: shareCode,
+   p_sender_name: sender,
+   p_wish: wish
+  });
+
+  document.getElementById("senderName").value = "";
+  document.getElementById("wishText").value = "";
+  status.textContent = "Your wish has found its universe. ✨";
+
+ } catch(error) {
+  status.textContent = "Unable to send: " + error.message;
+ }
+
+ button.disabled = false;
+}
+
+/* OWNER PRIVATE COLLECTION */
+async function loadOwnerWishes() {
+ const status = document.getElementById("ownerStatus");
+ const list = document.getElementById("wishList");
+
+ status.textContent = "Opening your universe...";
+
+ try {
+  const wishes = await callRPC("get_personal_wishes", {
+   p_owner_token: ownerToken
+  });
+
+  list.innerHTML = "";
+
+  if (!wishes.length) {
+   list.innerHTML = "<p>No wishes have arrived yet.</p>";
+  }
+
+  wishes.forEach((item, index) => {
+   const card = document.createElement("div");
+   card.className = "wish";
+
+   const star = document.createElement("div");
+   star.className = "star";
+   star.textContent = "✧";
+
+   const message = document.createElement("p");
+   message.textContent = item.wish;
+
+   const sender = document.createElement("p");
+   sender.className = "small";
+   sender.textContent = "From " + (item.sender_name || "Anonymous");
+
+   card.append(star, message, sender);
+   list.appendChild(card);
+  });
+
+  document.getElementById("ownerMessage").textContent =
+   "Look at all the wishes your friends have left for you.";
+
+  status.textContent = wishes.length + " wishes discovered.";
+
+ } catch(error) {
+  status.textContent = error.message;
+ }
+}
+
+/* OPEN THE CORRECT EXPERIENCE */
+if (shareCode) {
+ hide("createSection");
+ show("submitSection");
+ document.getElementById("recipientText").textContent =
+  "Someone has invited you to leave a wish in their universe.";
+}
+
+if (ownerToken) {
+ hide("createSection");
+ show("ownerSection");
+ loadOwnerWishes();
+}
+</script>
+</body>
+</html>
