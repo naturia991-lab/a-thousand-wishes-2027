@@ -169,31 +169,50 @@ button:disabled{opacity:.5}
  padding:25px 5px;
 }
 
-.wish-star{
- border:0;
- background:none;
- color:#f4d48c;
- font-size:34px;
- padding:5px;
- margin:0;
- cursor:pointer;
- text-shadow:0 0 10px #f0d18b,0 0 25px #c89a54;
- animation:twinkle 2.5s infinite alternate;
+.wish-sky {
+  position: relative;
+  width: 100%;
+  min-height: 330px;
+  margin: 25px auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(65,55,110,.25),
+      transparent 75%);
 }
 
-.wish-star:nth-child(3n){
- animation-delay:1s;
+.wish-star {
+  position: absolute;
+  border: none;
+  background: transparent;
+  color: #f5d68f;
+  font-size: 35px;
+  padding: 8px;
+  margin: 0;
+  cursor: pointer;
+  text-shadow:
+    0 0 8px #f8dfa5,
+    0 0 20px #d7a94e,
+    0 0 35px #b88b4a;
+  animation: wishTwinkle 2.8s infinite alternate;
+  transition: transform .3s;
 }
 
-.wish-star:nth-child(2n){
- animation-delay:.6s;
+.wish-star:active {
+  transform: scale(1.5);
 }
 
-@keyframes twinkle{
- from{opacity:.55;transform:scale(.85)}
- to{opacity:1;transform:scale(1.15)}
+@keyframes wishTwinkle {
+  from {
+    opacity: .55;
+    filter: brightness(.8);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
 }
-
 .wish{
  padding:21px;
  margin:15px 0;
@@ -212,7 +231,9 @@ button:disabled{opacity:.5}
  from{opacity:0;transform:translateY(18px) scale(.96)}
  to{opacity:1;transform:translateY(0) scale(1)}
 }
-
+.wish-sky:has(.wish-star:nth-child(9)) {
+  min-height: 430px;
+}
 .modal{
  position:fixed;
  inset:0;
@@ -590,13 +611,35 @@ async function loadOwnerWishes(){
   show("wishSky");
 
   wishes.forEach((item,index)=>{
-   const star=document.createElement("button");
-   star.className="wish-star";
-   star.textContent="✧";
-   star.setAttribute("aria-label","Reveal wish "+(index+1));
-   star.onclick=()=>openWish(index);
-   sky.appendChild(star);
-  });
+
+  const star = document.createElement("button");
+
+  star.className = "wish-star";
+
+  // Eight-pointed golden star
+  star.textContent = "✴";
+
+  // Stable positions based on wish index
+  const positions = [
+    [15,15],[65,12],[38,38],[82,48],
+    [12,65],[52,70],[75,82],[30,88],
+    [48,15],[90,25],[20,42],[65,55]
+  ];
+
+  const position = positions[index % positions.length];
+
+  star.style.left = position[0] + "%";
+  star.style.top = position[1] + "%";
+
+  star.setAttribute(
+    "aria-label",
+    "Discover wish " + (index + 1)
+  );
+
+  star.onclick = () => openWish(index);
+
+  sky.appendChild(star);
+});
 
   document.getElementById("ownerMessage").textContent=
    wishes.length?
