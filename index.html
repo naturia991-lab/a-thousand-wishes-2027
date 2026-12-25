@@ -197,16 +197,18 @@ function draw() {
   });
 
   wishStars.forEach(s => {
-    ctx.save();
-    ctx.shadowBlur = 13;
-    ctx.shadowColor = "#f1d99b";
-    ctx.fillStyle = "#f4dba0";
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  });
+  s.alpha = Math.min(1, (s.alpha || 0) + 0.015);
 
+  ctx.save();
+  ctx.globalAlpha = s.alpha;
+  ctx.shadowBlur = 13;
+  ctx.shadowColor = "#f1d99b";
+  ctx.fillStyle = "#f4dba0";
+  ctx.beginPath();
+  ctx.arc(s.x, s.y, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+});
   requestAnimationFrame(draw);
 }
 
@@ -240,6 +242,38 @@ async function loadWishes() {
     document.getElementById("message").textContent =
       "Unable to load wishes. Please try again later.";
   }
+ async function checkForNewWishes() {
+  try {
+    const response = await fetch(
+      API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=150",
+      { headers }
+    );
+
+    if (!response.ok) throw new Error(await response.text());
+
+    const data = await response.json();
+
+    const knownIds = new Set(wishes.map(w => String(w.id)));
+
+    data.reverse().forEach(item => {
+      if (!knownIds.has(String(item.id))) {
+        const newWish = {
+          id: item.id,
+          text: item.wish,
+          name: item.visitor_name || "Anonymous"
+        };
+
+        wishes.push(newWish);
+        addWishStar(newWish);
+      }
+    });
+
+  } catch (error) {
+    console.error("New wish update failed:", error);
+  }
+}
+
+setInterval(checkForNewWishes, 15000);
 }
 
 // Click a star
