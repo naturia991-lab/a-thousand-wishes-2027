@@ -262,8 +262,6 @@ footer{
 /* SUPABASE CONNECTION */
 
 const SUPABASE_URL="https://oafvebluabzpctgklwiu.supabase.co";
-
-/* YOUR EXISTING PUBLISHABLE KEY */
 const SUPABASE_KEY="sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
 
 const API=SUPABASE_URL+"/rest/v1/rpc/";
@@ -582,7 +580,7 @@ function closeWish(){
  hide("wishModal");
 }
 
-/* SQUARE NEW YEAR 2027 PERSONAL UNIVERSE POSTER */
+/* NEW IVORY & GOLD 2027 PERSONAL UNIVERSE POSTER */
 
 async function generatePoster(){
 
@@ -597,11 +595,10 @@ async function generatePoster(){
   throw new Error("Sharing link is not ready.");
  }
 
- // SQUARE FORMAT
  canvas.width=1080;
  canvas.height=1080;
 
- // IVORY BACKGROUND
+ // BACKGROUND
  const bg=ctx.createLinearGradient(0,0,1080,1080);
  bg.addColorStop(0,"#fffdf7");
  bg.addColorStop(.55,"#f8f2e7");
@@ -610,32 +607,32 @@ async function generatePoster(){
  ctx.fillStyle=bg;
  ctx.fillRect(0,0,1080,1080);
 
- // GOLDEN GLOW
- const glow=ctx.createRadialGradient(540,400,20,540,400,550);
+ // SOFT GOLDEN GLOW
+ const glow=ctx.createRadialGradient(540,430,20,540,430,570);
  glow.addColorStop(0,"rgba(224,181,99,.28)");
  glow.addColorStop(1,"rgba(224,181,99,0)");
 
  ctx.fillStyle=glow;
  ctx.fillRect(0,0,1080,1080);
 
- // DOUBLE FRAME
- ctx.strokeStyle="rgba(183,143,72,.7)";
+ // DOUBLE GOLD BORDER
+ ctx.strokeStyle="#bd9656";
  ctx.lineWidth=3;
  ctx.strokeRect(30,30,1020,1020);
 
  ctx.strokeStyle="rgba(183,143,72,.25)";
- ctx.lineWidth=1;
+ ctx.lineWidth=1.5;
  ctx.strokeRect(44,44,992,992);
 
  // GOLD PARTICLES
- for(let i=0;i<120;i++){
+ for(let i=0;i<180;i++){
   const x=Math.random()*1080;
   const y=Math.random()*1080;
-  const r=Math.random()*2+.5;
+  const r=Math.random()*2.2+.5;
 
   ctx.beginPath();
   ctx.arc(x,y,r,0,Math.PI*2);
-  ctx.fillStyle="rgba(170,128,58,.35)";
+  ctx.fillStyle="rgba(170,128,58,.38)";
   ctx.fill();
  }
 
@@ -645,7 +642,7 @@ async function generatePoster(){
   ctx.save();
   ctx.translate(x,y);
   ctx.shadowColor="#d6ad5c";
-  ctx.shadowBlur=20;
+  ctx.shadowBlur=16;
   ctx.fillStyle="#c99c4f";
   ctx.beginPath();
 
@@ -664,7 +661,7 @@ async function generatePoster(){
   ctx.restore();
  }
 
- // CELEBRATION STARBURSTS
+ // DECORATIVE STARBURSTS
  function drawBurst(x,y,radius){
 
   ctx.save();
@@ -683,7 +680,7 @@ async function generatePoster(){
     Math.sin(angle)*radius
    );
 
-   ctx.strokeStyle="rgba(183,143,72,.5)";
+   ctx.strokeStyle="rgba(183,143,72,.55)";
    ctx.lineWidth=2;
    ctx.stroke();
   }
@@ -695,79 +692,110 @@ async function generatePoster(){
   ctx.restore();
  }
 
+ // DECORATIVE STARS
  drawStar(145,160,25);
  drawStar(925,160,35);
  drawStar(255,420,12);
  drawStar(825,420,12);
+ drawStar(145,690,20);
+ drawStar(935,760,22);
+ drawStar(235,940,14);
+ drawStar(850,930,14);
 
  drawBurst(145,275,48);
  drawBurst(935,300,38);
+ drawBurst(145,870,42);
+ drawBurst(935,850,42);
 
- // TEXT SETTINGS
  ctx.textAlign="center";
+ ctx.textBaseline="alphabetic";
 
- // PROJECT TITLE
- ctx.fillStyle="#8e713e";
- ctx.font="bold 27px Arial";
- ctx.fillText("A THOUSAND WISHES",540,105);
+ // MAIN HEADLINE
+ ctx.fillStyle="#966b2e";
+ ctx.font="bold 40px Arial";
+ ctx.fillText("A NEW BEGINNING WITH",540,105);
+ ctx.fillText("THOUSANDS OF WISHES",540,150);
 
- ctx.font="18px Arial";
- ctx.fillStyle="#a68b5b";
- ctx.fillText("✦  A NEW BEGINNING  ✦",540,145);
+ // GOLD DIVIDER
+ ctx.beginPath();
+ ctx.moveTo(170,175);
+ ctx.lineTo(910,175);
+ ctx.strokeStyle="#c99c4f";
+ ctx.lineWidth=2;
+ ctx.stroke();
 
- // NEW YEAR GREETING
+ drawStar(540,175,13);
+
+ // WELCOME TO
  ctx.fillStyle="#26304b";
- ctx.font="bold 43px Georgia";
- ctx.fillText("WELCOME TO",540,215);
+ ctx.font="bold 54px Georgia";
+ ctx.fillText("WELCOME TO",540,245);
 
  // LARGE 2027
- const yearGradient=ctx.createLinearGradient(250,230,830,370);
+ const yearGradient=ctx.createLinearGradient(250,260,830,430);
  yearGradient.addColorStop(0,"#a77b35");
  yearGradient.addColorStop(.5,"#e1bd77");
  yearGradient.addColorStop(1,"#a77b35");
 
  ctx.fillStyle=yearGradient;
- ctx.font="bold 165px Georgia";
- ctx.shadowColor="rgba(185,140,62,.2)";
- ctx.shadowBlur=16;
- ctx.fillText("2027",540,365);
+ ctx.font="bold 210px Georgia";
+ ctx.shadowColor="rgba(185,140,62,.22)";
+ ctx.shadowBlur=18;
+ ctx.fillText("2027",540,425);
  ctx.shadowBlur=0;
 
  // GOLDEN HORIZON
- const horizon=ctx.createRadialGradient(540,400,10,540,400,350);
+ const horizon=ctx.createRadialGradient(540,430,10,540,430,400);
  horizon.addColorStop(0,"rgba(225,185,105,.35)");
  horizon.addColorStop(1,"rgba(225,185,105,0)");
 
  ctx.fillStyle=horizon;
- ctx.fillRect(120,365,840,100);
+ ctx.fillRect(100,400,880,100);
 
  ctx.beginPath();
- ctx.moveTo(120,405);
- ctx.quadraticCurveTo(540,365,960,405);
- ctx.strokeStyle="rgba(190,148,76,.65)";
+ ctx.moveTo(110,445);
+ ctx.quadraticCurveTo(540,385,970,445);
+ ctx.strokeStyle="rgba(190,148,76,.8)";
  ctx.lineWidth=3;
  ctx.stroke();
 
- // NEW YEAR MESSAGE
- ctx.fillStyle="#a77b35";
- ctx.font="italic 34px Georgia";
- ctx.fillText("A new year. A thousand possibilities.",540,475);
+ // FIRST MESSAGE — ONE LINE
+ ctx.fillStyle="#26304b";
+ ctx.font="italic 36px Georgia";
+ ctx.fillText(
+  "Every wish is a star. Every star tells a story.",
+  540,505,940
+ );
 
- ctx.fillStyle="#596078";
- ctx.font="25px Georgia";
- ctx.fillText("Every wish is a star.",540,520);
- ctx.fillText("Every star tells a story.",540,555);
+ // SECOND MESSAGE — ONE LINE
+ ctx.save();
+
+ ctx.beginPath();
+ ctx.roundRect(105,535,870,70,35);
+ ctx.strokeStyle="#d4a34f";
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ ctx.fillStyle="#986522";
+ ctx.font="italic 29px Georgia";
+ ctx.fillText(
+  "Create a wish. Share a little hope. Be part of the universe.",
+  540,580,810
+ );
+
+ ctx.restore();
 
  // PERSONAL UNIVERSE NAME
  ctx.fillStyle="#26304b";
- ctx.font="italic 45px Georgia";
- ctx.fillText(universeName+"'s Universe",540,635,930);
+ ctx.font="italic 64px Georgia";
+ ctx.fillText(universeName+"'s Universe",540,685,930);
 
+ // SHARE A WISH
  ctx.fillStyle="#a77b35";
- ctx.font="bold 24px Arial";
- ctx.fillText("SHARE A WISH FOR 2027",540,680);
+ ctx.font="bold 34px Georgia";
+ ctx.fillText("SHARE A WISH FOR 2027",540,755);
 
- // GENERATE DYNAMIC QR CODE
+ // DYNAMIC QR CODE
  if(typeof QRCode==="undefined"){
   throw new Error("QR code library did not load.");
  }
@@ -776,8 +804,8 @@ async function generatePoster(){
 
  new QRCode(qrBox,{
   text:shareURL,
-  width:180,
-  height:180,
+  width:220,
+  height:220,
   colorDark:"#172039",
   colorLight:"#ffffff",
   correctLevel:QRCode.CorrectLevel.H
@@ -806,20 +834,20 @@ async function generatePoster(){
   throw new Error("QR code could not be generated.");
  }
 
- // QR FRAME
+ // WHITE QR FRAME
  ctx.save();
  ctx.shadowColor="rgba(70,55,30,.15)";
  ctx.shadowBlur=18;
  ctx.fillStyle="#ffffff";
- ctx.fillRect(420,710,240,240);
+ ctx.fillRect(420,780,240,240);
  ctx.restore();
 
- ctx.drawImage(qrSource,450,740,180,180);
+ ctx.drawImage(qrSource,440,800,200,200);
 
- // CALL TO ACTION
+ // BOTTOM CALL TO ACTION
  ctx.fillStyle="#a77b35";
- ctx.font="bold 27px Georgia";
- ctx.fillText("SCAN TO SEND A WISH",540,990);
+ ctx.font="bold 32px Georgia";
+ ctx.fillText("SCAN TO SEND A WISH",540,1035);
 
  return canvas;
 }
