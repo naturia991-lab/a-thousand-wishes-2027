@@ -262,14 +262,27 @@ function draw() {
 
     ctx.fillStyle = `rgba(210,220,255,${Math.max(0.1, glow)})`;
     ctx.beginPath();
-ctx.moveTo(s.x, s.y - s.radius * 3);
-ctx.lineTo(s.x + s.radius * 0.35, s.y - s.radius * 0.35);
-ctx.lineTo(s.x + s.radius * 3, s.y);
-ctx.lineTo(s.x + s.radius * 0.35, s.y + s.radius * 0.35);
-ctx.lineTo(s.x, s.y + s.radius * 3);
-ctx.lineTo(s.x - s.radius * 0.35, s.y + s.radius * 0.35);
-ctx.lineTo(s.x - s.radius * 3, s.y);
-ctx.lineTo(s.x - s.radius * 0.35, s.y - s.radius * 0.35);
+
+ctx.moveTo(0, -r * 3);
+ctx.lineTo(r * 0.35, -r * 0.65);
+ctx.lineTo(r * 2.12, -r * 2.12);
+ctx.lineTo(r * 0.65, -r * 0.35);
+
+ctx.lineTo(r * 3, 0);
+ctx.lineTo(r * 0.65, r * 0.35);
+ctx.lineTo(r * 2.12, r * 2.12);
+ctx.lineTo(r * 0.35, r * 0.65);
+
+ctx.lineTo(0, r * 3);
+ctx.lineTo(-r * 0.35, r * 0.65);
+ctx.lineTo(-r * 2.12, r * 2.12);
+ctx.lineTo(-r * 0.65, r * 0.35);
+
+ctx.lineTo(-r * 3, 0);
+ctx.lineTo(-r * 0.65, -r * 0.35);
+ctx.lineTo(-r * 2.12, -r * 2.12);
+ctx.lineTo(-r * 0.35, -r * 0.65);
+
 ctx.closePath();
 ctx.fill();
   });
