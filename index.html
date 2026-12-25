@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Thousand Wishes | 2027</title>
+<meta name="description" content="Every star holds a wish. Every wish begins a new story. Welcome 2027.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050817;color:#f8f1df;
+ font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;
+}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.glow{
+ position:fixed;width:70vw;height:70vw;max-width:700px;max-height:700px;
+ border-radius:50%;filter:blur(100px);opacity:.13;pointer-events:none;z-index:0;
+}
+.glow.one{background:#344e9c;top:-30%;left:-20%}
+.glow.two{background:#9c6a9c;bottom:-40%;right:-20%}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:25px 7%;font-size:12px;letter-spacing:3px;color:#c9c2b4;
+}
+.brand{color:#e8d6a8;font-size:13px;letter-spacing:4px}
+.hero{
+ flex:1;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;padding:65px 20px 90px;
+}
+.eyebrow{font-size:11px;letter-spacing:5px;color:#d9bd82;text-transform:uppercase}
+h1{
+ font-family:'Cormorant Garamond',serif;font-weight:400;
+ font-size:clamp(58px,12vw,112px);line-height:.95;
+ margin:28px 0 20px;color:#f8f0dc;
+}
+h1 span{color:#e2c68e;font-style:italic}
+.subtitle{font-size:14px;line-height:1.9;color:#b5b4c5;max-width:440px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:38px}
+button{
+ font-family:inherit;cursor:pointer;border:0;transition:.25s;
+}
+.primary{
+ background:#ddc18a;color:#151523;padding:15px 27px;
+ border-radius:3px;font-size:12px;letter-spacing:1.5px;
+}
+.primary:hover{background:#f3dca9;transform:translateY(-2px)}
+.secondary{
+ background:transparent;color:#e9dfc9;padding:14px 25px;
+ border:1px solid #77728a;border-radius:3px;font-size:12px;letter-spacing:1.5px;
+}
+.secondary:hover{border-color:#e2c68e;color:#e2c68e}
+.hint{margin-top:55px;font-size:11px;letter-spacing:2px;color:#89899e}
+.star-symbol{color:#e8d29f;font-size:20px;margin-bottom:22px}
+footer{
+ text-align:center;padding:22px;font-size:10px;letter-spacing:2px;
+ color:#77788d;border-top:1px solid #ffffff12;
+}
+.modal{
+ display:none;position:fixed;inset:0;z-index:5;background:#02040bdc;
+ align-items:center;justify-content:center;padding:20px;
+}
+.modal.show{display:flex}
+.panel{
+ width:100%;max-width:430px;background:#10152a;
+ border:1px solid #c8ad7444;padding:30px 25px;
+ box-shadow:0 20px 80px #0009;
+}
+.panel h2{
+ font:400 36px 'Cormorant Garamond',serif;margin:0 0 8px;color:#ead5a5;
+}
+.panel p{font-size:13px;line-height:1.7;color:#aeb0c3}
+input,textarea{
+ width:100%;margin-top:12px;padding:14px;background:#080d1c;
+ border:1px solid #ffffff25;color:white;font:14px 'DM Sans',sans-serif;
+ border-radius:2px;outline:none;
+}
+input:focus,textarea:focus{border-color:#d9bd82}
+textarea{height:110px;resize:vertical}
+.panel-buttons{display:flex;gap:10px;margin-top:17px}
+.panel-buttons button{flex:1}
+.close{
+ float:right;background:transparent;color:#aaa;font-size:23px;
+}
+#message{color:#e6cc91;min-height:20px;font-size:12px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="glow one"></div><div class="glow two"></div>
+
+<main>
+<nav>
+ <div class="brand">✦ A THOUSAND WISHES</div>
+ <div>2027</div>
+</nav>
+
+<section class="hero">
+ <div class="star-symbol">✧</div>
+ <div class="eyebrow">A new year · A new beginning</div>
+ <h1>A Thousand<br><span>Wishes</span></h1>
+ <p class="subtitle">
+ Every star holds a wish. Every wish begins a new story.
+ Let us fill the night sky with hopes, dreams and beautiful beginnings.
+ </p>
+ <div class="actions">
+  <button class="primary" onclick="openWish()">MAKE A WISH ✦</button>
+  <button class="secondary" onclick="showRandomWish()">EXPLORE THE STARS</button>
+ </div>
+ <div class="hint">✧ &nbsp; TAP A STAR TO DISCOVER A WISH &nbsp; ✧</div>
+</section>
+
+<footer>MADE OF DREAMS · WELCOMING 2027</footer>
+</main>
+
+<div class="modal" id="wishModal">
+ <div class="panel">
+  <button class="close" onclick="closeModal()">×</button>
+  <h2 id="modalTitle">Make a wish</h2>
+  <p id="modalDescription">Leave a little hope in the universe. Your wish will become a star.</p>
+  <div id="wishForm">
+   <input id="visitorName" maxlength="35" placeholder="Your name (optional)">
+   <textarea id="wishText" maxlength="240" placeholder="Write your wish for 2027..." required></textarea>
+   <div id="message"></div>
+   <div class="panel-buttons">
+    <button class="primary" onclick="submitWish()">RELEASE MY WISH ✦</button>
+    <button class="secondary" onclick="closeModal()">CLOSE</button>
+   </div>
+  </div>
+  <div id="wishDisplay" style="display:none">
+   <p id="displayText" style="font:italic 25px 'Cormorant Garamond',serif;color:#f1dfb8"></p>
+   <p id="displayName"></p>
+   <button class="secondary" onclick="closeModal()">BACK TO THE SKY</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const canvas=document.getElementById('sky');
+const ctx=canvas.getContext('2d');
+let stars=[];
+let wishes=[
+ {text:"May this year bring courage to follow our dreams.",name:"A dreamer"},
+ {text:"May every new beginning lead to something beautiful.",name:"Anonymous"},
+ {text:"Wishing peace, love and happiness for everyone.",name:"A friend"},
+ {text:"May we find light even on our darkest days.",name:"A dreamer"}
+];
+
+function resize(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ stars=[];
+ for(let i=0;i<Math.min(170,Math.floor(innerWidth*innerHeight/5000));i++){
+  stars.push({
+   x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+   r:Math.random()*1.5+.3,a:Math.random(),speed:Math.random()*.018+.004
+  });
+ }
+}
+function draw(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ stars.forEach(s=>{
+  s.a+=s.speed;
+  let opacity=.25+(Math.sin(s.a)*.5+.5)*.65;
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(238,220,177,${opacity})`;ctx.fill();
+ });
+ requestAnimationFrame(draw);
+}
+resize();draw();addEventListener('resize',resize);
+
+let wishStars=[];
+function addWishStar(){
+ wishStars.push({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  wish:wishes[wishes.length-1]
+ });
+}
+for(let i=0;i<12;i++)addWishStar();
+
+function renderWishStars(){
+ wishStars.forEach(s=>{
+  ctx.save();
+  ctx.shadowBlur=13;ctx.shadowColor='#f1d99b';
+  ctx.fillStyle='#f4dba0';
+  ctx.beginPath();ctx.arc(s.x,s.y,3,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+ });
+}
+function animateWishStars(){
+ renderWishStars();
+ requestAnimationFrame(animateWishStars);
+}
+animateWishStars();
+
+canvas.addEventListener('click',e=>{
+ const rect=canvas.getBoundingClientRect();
+ let x=e.clientX-rect.left,y=e.clientY-rect.top;
+ let nearest=null,dist=24;
+ wishStars.forEach(s=>{
+  let d=Math.hypot(s.x-x,s.y-y);
+  if(d<dist){dist=d;nearest=s;}
+ });
+ if(nearest)showWish(nearest.wish);
+});
+
+function openWish(){
+ document.getElementById('wishForm').style.display='block';
+ document.getElementById('wishDisplay').style.display='none';
+ document.getElementById('modalTitle').textContent='Make a wish';
+ document.getElementById('modalDescription').textContent='Leave a little hope in the universe. Your wish will become a star.';
+ document.getElementById('wishModal').classList.add('show');
+}
+function showWish(wish){
+ document.getElementById('wishForm').style.display='none';
+ document.getElementById('wishDisplay').style.display='block';
+ document.getElementById('modalTitle').textContent='A wish from the universe';
+ document.getElementById('modalDescription').textContent='Someone left this little light in the sky.';
+ document.getElementById('displayText').textContent='“'+wish.text+'”';
+ document.getElementById('displayName').textContent='— '+(wish.name||'Anonymous');
+ document.getElementById('wishModal').classList.add('show');
+}
+function showRandomWish(){
+ showWish(wishes[Math.floor(Math.random()*wishes.length)]);
+}
+function closeModal(){
+ document.getElementById('wishModal').classList.remove('show');
+}
+function submitWish(){
+ let text=document.getElementById('wishText').value.trim();
+ let name=document.getElementById('visitorName').value.trim()||'Anonymous';
+ if(!text){
+  document.getElementById('message').textContent='Please write your wish first.';
+  return;
+ }
+ let wish={text,name};
+ wishes.push(wish);
+ wishStars.push({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*(.2+Math.random()*.6),wish});
+ document.getElementById('wishText').value='';
+ document.getElementById('visitorName').value='';
+ document.getElementById('message').textContent='';
+ showWish(wish);
+}
+document.getElementById('wishModal').addEventListener('click',e=>{
+ if(e.target.id==='wishModal')closeModal();
+});
+</script>
+</body>
+</html>
