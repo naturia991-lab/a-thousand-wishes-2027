@@ -571,7 +571,7 @@ async function loadWishes() {
 
 // AUTOMATIC REFRESH
 
-setInterval(loadWishes, 15000);
+
 
 
 // OPEN WISH WHEN TOUCHING A STAR
@@ -639,7 +639,50 @@ document.getElementById("modal").addEventListener(
 
 // START
 
-loadWishes();
+// OFFICIAL OPENING DATE
+
+const openingDate =
+  new Date("2027-01-01T00:00:00+05:30");
+
+let universeUnlocked = false;
+
+function checkOpeningDate() {
+
+  if (universeUnlocked) return;
+
+  if (new Date() >= openingDate) {
+
+    universeUnlocked = true;
+
+    document.getElementById("launchMessage")
+      .classList.remove("show");
+
+    document.getElementById("sky").style.display = "block";
+
+    loadWishes();
+
+    setInterval(loadWishes, 15000);
+
+  } else {
+
+    document.getElementById("sky").style.display = "none";
+
+    document.getElementById("launchMessage")
+      .classList.add("show");
+
+    document.getElementById("status").textContent = "";
+
+    document.getElementById("count").textContent = "";
+
+  }
+
+}
+
+// Check immediately and periodically
+
+checkOpeningDate();
+
+setInterval(checkOpeningDate, 30000);
 
 </script>
 
