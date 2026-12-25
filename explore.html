@@ -445,7 +445,7 @@ function draw() {
     );
 
     const twinkle = 0.75 + 0.25 * pulse;
-    const r = 2 * (0.92 + 0.08 * pulse);
+    const r = 3 * (0.92 + 0.08 * pulse);
 
     ctx.save();
 
@@ -453,7 +453,7 @@ function draw() {
     ctx.translate(s.x, s.y);
 
     ctx.shadowBlur =
-  3 + 1 * (0.5 + 0.5 * pulse);
+  4 + 2 * (0.5 + 0.5 * pulse);
 
     ctx.shadowColor = "#ffd76a";
     ctx.fillStyle = "#fff0bd";
