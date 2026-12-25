@@ -178,6 +178,59 @@ body {
   padding: 11px 25px;
   font-size: 13px;
 }
+.launch-message {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    #17213b,
+    #050817 75%
+  );
+}
+
+.launch-message.show {
+  display: flex;
+  animation: modalFade 1s ease;
+}
+
+.launch-card {
+  max-width: 380px;
+  border: 1px solid #8b7449;
+  border-radius: 20px;
+  padding: 35px 25px;
+  background: #10172b;
+  box-shadow: 0 0 35px #b18a3c33;
+}
+
+.launch-card .symbol {
+  font-size: 42px;
+  color: #f4d58b;
+  text-shadow: 0 0 20px #eac36d;
+}
+
+.launch-card h2 {
+  font-weight: normal;
+  font-size: 27px;
+  color: #f4d58b;
+  letter-spacing: 2px;
+}
+
+.launch-card p {
+  font: 14px/1.8 Arial, sans-serif;
+  color: #c2c5d5;
+}
+
+.launch-card .date {
+  color: #f4d58b;
+  font: 22px Georgia, serif;
+  margin: 25px 0;
+}
 </style>
 </head>
 
@@ -191,6 +244,31 @@ body {
 </div>
 
 <canvas id="sky"></canvas>
+  <div class="launch-message" id="launchMessage">
+  <div class="launch-card">
+    <div class="symbol">✧</div>
+
+    <h2>The Stars Are Waiting</h2>
+
+    <p>
+      The universe of wishes is not ready
+      to be explored just yet.
+    </p>
+
+    <div class="date">
+      1 January 2027
+    </div>
+
+    <p>
+      Come back on New Year's Day to discover
+      the wishes written beneath the stars.
+    </p>
+
+    <p>
+      A new year. A thousand possibilities.
+    </p>
+  </div>
+  </div>
 
 <div id="status">Loading wishes...</div>
 <div class="count" id="count">0 WISHES IN THE SKY</div>
