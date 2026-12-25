@@ -617,7 +617,6 @@ textarea {
 /* SUPABASE CONNECTION */
 
 const SUPABASE_URL = "https://oafvebluabzpctgklwiu.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
 
 const API = SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
@@ -628,6 +627,13 @@ const headers = {
   "Content-Type": "application/json"
 };
 
+/* OFFICIAL OPENING DATE */
+
+const openingDate = new Date("2027-01-01T00:00:00+05:30");
+
+let universeUnlocked = false;
+let refreshTimer = null;
+
 /* CANVAS SETUP */
 
 const canvas = document.getElementById("sky");
@@ -637,20 +643,13 @@ let stars = [];
 let wishStars = [];
 let wishes = [];
 
-/* BACKGROUND STARS */
-
 function resize() {
-  canvas.width = innerWidth * devicePixelRatio;
-  canvas.height = innerHeight * devicePixelRatio;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  ctx.setTransform(
-    devicePixelRatio,
-    0,
-    0,
-    devicePixelRatio,
-    0,
-    0
-  );
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   stars = [];
 
@@ -669,33 +668,27 @@ function resize() {
   }
 }
 
-/* EIGHT-POINTED STAR SHAPE */
+/* EIGHT-POINTED STAR */
 
 function drawEightPointStar(x, y, outerRadius, innerRadius) {
   ctx.beginPath();
 
   for (let i = 0; i < 16; i++) {
     const angle = -Math.PI / 2 + i * Math.PI / 8;
-
-    const radius = i % 2 === 0
-      ? outerRadius
-      : innerRadius;
+    const radius = i % 2 === 0 ? outerRadius : innerRadius;
 
     const px = x + Math.cos(angle) * radius;
     const py = y + Math.sin(angle) * radius;
 
-    if (i === 0) {
-      ctx.moveTo(px, py);
-    } else {
-      ctx.lineTo(px, py);
-    }
+    if (i === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
   }
 
   ctx.closePath();
   ctx.fill();
 }
 
-/* ADD A WISH STAR */
+/* ADD WISH STAR */
 
 function addWishStar(wish) {
   wishStars.push({
@@ -712,8 +705,6 @@ function addWishStar(wish) {
 function draw() {
   ctx.clearRect(0, 0, innerWidth, innerHeight);
 
-  // Background twinkling stars
-
   stars.forEach(s => {
     s.a += s.speed;
 
@@ -726,8 +717,6 @@ function draw() {
     ctx.fill();
   });
 
-  // Golden eight-pointed wish stars
-
   wishStars.forEach(s => {
     s.alpha = Math.min(1, s.alpha + .015);
     s.phase += .025;
@@ -735,7 +724,6 @@ function draw() {
     const pulse = 1 + Math.sin(s.phase) * .12;
 
     ctx.save();
-
     ctx.globalAlpha = s.alpha;
     ctx.translate(s.x, s.y);
     ctx.scale(pulse, pulse);
@@ -752,20 +740,24 @@ function draw() {
   requestAnimationFrame(draw);
 }
 
-/* START CANVAS */
-
 resize();
 draw();
 
 addEventListener("resize", resize);
 
-/* LOAD WISHES */
+/* LOAD PUBLIC WISHES */
+/* Only called after the official opening date */
 
 async function loadWishes() {
+  if (!universeUnlocked) return;
+
   try {
     const response = await fetch(
       API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=150",
-      { headers }
+      {
+        headers,
+        cache: "no-store"
+      }
     );
 
     if (!response.ok) {
@@ -781,24 +773,25 @@ async function loadWishes() {
     }));
 
     wishStars = [];
-
     wishes.forEach(addWishStar);
 
   } catch (error) {
     console.error("Wish loading failed:", error);
-
-    document.getElementById("message").textContent =
-      "Unable to load wishes. Please try again later.";
   }
 }
 
-/* AUTOMATICALLY CHECK FOR NEW WISHES */
+/* CHECK FOR NEW WISHES */
 
 async function checkForNewWishes() {
+  if (!universeUnlocked) return;
+
   try {
     const response = await fetch(
       API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=150",
-      { headers }
+      {
+        headers,
+        cache: "no-store"
+      }
     );
 
     if (!response.ok) {
@@ -813,7 +806,6 @@ async function checkForNewWishes() {
 
     data.reverse().forEach(item => {
       if (!knownIds.has(String(item.id))) {
-
         const newWish = {
           id: item.id,
           text: item.wish,
@@ -830,18 +822,37 @@ async function checkForNewWishes() {
   }
 }
 
+/* UNLOCK UNIVERSE ON JANUARY 1 */
+
+function checkOpeningDate() {
+  if (universeUnlocked) return;
+
+  if (new Date() >= openingDate) {
+    universeUnlocked = true;
+
+    loadWishes();
+
+    refreshTimer = setInterval(checkForNewWishes, 15000);
+
+    clearInterval(openingCheckTimer);
+  }
+}
+
+const openingCheckTimer = setInterval(checkOpeningDate, 30000);
+
+checkOpeningDate();
+
 /* WELCOME SCREEN */
 
 function enterUniverse() {
-  document
-    .getElementById("welcomeScreen")
-    .classList.add("hidden");
+  document.getElementById("welcomeScreen").classList.add("hidden");
 }
 
 /* CLICK A WISH STAR */
 
 document.addEventListener("click", e => {
   if (e.target.closest("button, input, textarea, a")) return;
+  if (!universeUnlocked) return;
 
   const rect = canvas.getBoundingClientRect();
   const x = e.clientX - rect.left;
@@ -899,11 +910,32 @@ function showWish(wish) {
   document.getElementById("wishModal").classList.add("show");
 }
 
+/* SUBMISSION CONFIRMATION */
+
+function showSubmissionConfirmation() {
+  document.getElementById("wishForm").style.display = "none";
+  document.getElementById("wishDisplay").style.display = "block";
+
+  document.getElementById("modalTitle").textContent =
+    "Your wish is safe";
+
+  document.getElementById("modalDescription").textContent =
+    "A little light has been added to the universe.";
+
+  document.getElementById("displayText").textContent =
+    "Your wish has been received. It will join the stars when the universe opens.";
+
+  document.getElementById("displayName").textContent =
+    "See you on 1 January 2027 ✨";
+
+  document.getElementById("wishModal").classList.add("show");
+}
+
 /* RANDOM WISH */
 
 function showRandomWish() {
-  if (!wishes.length) {
-    alert("No wishes available yet. Be the first to make one!");
+  if (!universeUnlocked || !wishes.length) {
+    alert("The universe is waiting for its wishes.");
     return;
   }
 
@@ -946,7 +978,7 @@ async function submitWish() {
       method: "POST",
       headers: {
         ...headers,
-        Prefer: "return=representation"
+        Prefer: "return=minimal"
       },
       body: JSON.stringify({
         visitor_name: name,
@@ -958,26 +990,19 @@ async function submitWish() {
       throw new Error(await response.text());
     }
 
-    const result = await response.json();
-
-    const saved = {
-      id: result[0].id,
-      text: result[0].wish,
-      name: result[0].visitor_name || "Anonymous"
-    };
-
-    wishes.unshift(saved);
-
-    addWishStar(saved);
-
     document.getElementById("wishText").value = "";
     document.getElementById("visitorName").value = "";
 
-    showWish(saved);
+    message.textContent = "";
+
+    if (universeUnlocked) {
+      await loadWishes();
+    }
+
+    showSubmissionConfirmation();
 
   } catch (error) {
     console.error(error);
-
     message.textContent =
       "Could not save your wish: " + error.message;
 
@@ -987,7 +1012,7 @@ async function submitWish() {
   }
 }
 
-/* CLOSE MODAL WHEN TAPPING OUTSIDE */
+/* CLOSE MODAL OUTSIDE */
 
 document.getElementById("wishModal").addEventListener("click", e => {
   if (e.target.id === "wishModal") {
@@ -995,13 +1020,8 @@ document.getElementById("wishModal").addEventListener("click", e => {
   }
 });
 
-/* INITIAL LOAD AND AUTOMATIC REFRESH */
-
-loadWishes();
-
-setInterval(checkForNewWishes, 15000);
-
 </script>
+
 
 </body>
 </html>
