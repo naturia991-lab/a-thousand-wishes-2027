@@ -242,7 +242,6 @@ async function loadWishes() {
     document.getElementById("message").textContent =
       "Unable to load wishes. Please try again later.";
   }
-} 
  async function checkForNewWishes() {
   try {
     const response = await fetch(
@@ -275,6 +274,7 @@ async function loadWishes() {
 }
 
 setInterval(checkForNewWishes, 15000);
+} 
 
 
 // Click a star
