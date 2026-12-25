@@ -286,8 +286,16 @@ ctx.fill();
     ctx.fillStyle = "#f7dfa8";
 
     ctx.beginPath();
-    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-    ctx.fill();
+ctx.moveTo(s.x, s.y - s.radius * 3);
+ctx.lineTo(s.x + s.radius * 0.35, s.y - s.radius * 0.35);
+ctx.lineTo(s.x + s.radius * 3, s.y);
+ctx.lineTo(s.x + s.radius * 0.35, s.y + s.radius * 0.35);
+ctx.lineTo(s.x, s.y + s.radius * 3);
+ctx.lineTo(s.x - s.radius * 0.35, s.y + s.radius * 0.35);
+ctx.lineTo(s.x - s.radius * 3, s.y);
+ctx.lineTo(s.x - s.radius * 0.35, s.y - s.radius * 0.35);
+ctx.closePath();
+ctx.fill();
 
     ctx.restore();
   });
