@@ -234,6 +234,9 @@ resize();
 
 // CREATE A STAR FOR EACH WISH
 
+
+// CREATE A STAR FOR EACH WISH
+
 function createStar(item) {
 
   if (
@@ -241,6 +244,21 @@ function createStar(item) {
       s => String(s.wish.id) === String(item.id)
     )
   ) return;
+
+  // Generate repeatable random numbers from wish ID
+
+  let seed = 0;
+
+  const str = String(item.id);
+
+  for (let i = 0; i < str.length; i++) {
+    seed = (seed * 31 + str.charCodeAt(i)) >>> 0;
+  }
+
+  function random() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
 
   const margin = 45;
   const topSpace = Math.min(190, innerHeight * 0.22);
@@ -258,6 +276,36 @@ function createStar(item) {
 
   let x, y;
   let suitable = false;
+
+  // Find a position away from existing stars
+
+  for (let attempt = 0; attempt < 200; attempt++) {
+
+    x = margin + random() * usableWidth;
+
+    y = topSpace + random() * usableHeight;
+
+    suitable = stars.every(s =>
+      Math.hypot(s.x - x, s.y - y) >= 75
+    );
+
+    if (suitable) break;
+  }
+
+  stars.push({
+    x: x,
+    y: y,
+    alpha: 0,
+    phase: random() * Math.PI * 2,
+
+    wish: {
+      id: item.id,
+      text: item.text,
+      name: item.name
+    }
+  });
+}
+
 
   // Try to keep stars separated
 
