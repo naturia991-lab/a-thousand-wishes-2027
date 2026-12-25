@@ -515,7 +515,41 @@ footer{
  </div>
 
 </div>
+<div id="personalLaunchModal" class="modal hidden"
+ onclick="if(event.target===this)hide('personalLaunchModal')">
 
+ <div class="modal-content">
+
+  <div class="star-symbol">✧</div>
+
+  <h2>The Stars Are Waiting</h2>
+
+  <p class="subtitle">
+   Your universe is gathering its stars.
+   The wishes written by your friends are
+   not ready to be discovered just yet.
+  </p>
+
+  <h2 style="margin:25px 0">
+   1 January 2027
+  </h2>
+
+  <p class="subtitle">
+   Come back on New Year's Day to discover
+   the wishes written beneath your stars.
+  </p>
+
+  <p class="subtitle">
+   A new year. A thousand possibilities.
+  </p>
+
+  <button class="secondary" type="button"
+   onclick="hide('personalLaunchModal')">
+   Return to the Stars
+  </button>
+
+ </div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
@@ -832,7 +866,51 @@ async function sendWish(){
 
 }
 
+/* PERSONAL UNIVERSE DECORATIVE STARS */
 
+let personalStars = [];
+
+function createPersonalStars() {
+
+ const sky = document.getElementById("wishSky");
+
+ sky.innerHTML = "";
+ personalStars = [];
+
+ show("wishSky");
+
+ const positions = [
+  [12,12],[65,10],[38,35],[83,42],
+  [15,65],[53,72],[78,82],[30,88],
+  [48,15],[90,25],[22,42],[65,52]
+ ];
+
+ positions.forEach(position => {
+
+  const star = document.createElement("button");
+
+  star.className = "wish-star";
+  star.textContent = "✴";
+
+  star.style.left = position[0] + "%";
+  star.style.top = position[1] + "%";
+
+  star.onclick = function() {
+
+   if (new Date() < openingDate) {
+    show("personalLaunchModal");
+   } else {
+    loadOwnerWishes();
+   }
+
+  };
+
+  sky.appendChild(star);
+  personalStars.push(star);
+
+ });
+
+}
 /* OWNER WISH COLLECTION */
 
 async function loadOwnerWishes(){
@@ -841,14 +919,19 @@ async function loadOwnerWishes(){
 
  if(new Date()<openingDate){
 
-  document.getElementById("ownerMessage").textContent=
-   "Your universe is gathering its stars. Come back on 1 January 2027 to discover your friends' wishes.";
+ document.getElementById("ownerMessage").textContent=
+  "Your universe is gathering its stars. Touch a star to discover when your wishes will be revealed.";
 
-  status.textContent="The stars are waiting...";
+ document.getElementById("wishStats").textContent=
+  "YOUR WISHES WILL BE REVEALED ON 1 JANUARY 2027";
 
-  return;
+ createPersonalStars();
 
- }
+ status.textContent="Touch a star to discover what's waiting.";
+
+ return;
+
+  }
 
  status.textContent="Discovering your wishes...";
 
