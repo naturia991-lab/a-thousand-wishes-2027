@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#050817">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -75,6 +77,16 @@ body {
   pointer-events: none;
 }
 
+#status {
+  position: fixed;
+  bottom: 55px;
+  width: 100%;
+  text-align: center;
+  font: 12px Arial, sans-serif;
+  color: #aeb3c7;
+  pointer-events: none;
+}
+
 .modal {
   display: none;
   position: fixed;
@@ -86,7 +98,9 @@ body {
   padding: 20px;
 }
 
-.modal.show { display: flex; }
+.modal.show {
+  display: flex;
+}
 
 .card {
   width: 100%;
@@ -95,7 +109,11 @@ body {
   text-align: center;
   border: 1px solid #b99a5c;
   border-radius: 18px;
-  background: radial-gradient(ellipse at top, #202744, #090e20 75%);
+  background: radial-gradient(
+    ellipse at top,
+    #202744,
+    #090e20 75%
+  );
   box-shadow: 0 0 40px #b18a3c33;
 }
 
@@ -134,16 +152,6 @@ body {
   padding: 11px 25px;
   font-size: 13px;
 }
-
-#status {
-  position: fixed;
-  bottom: 55px;
-  width: 100%;
-  text-align: center;
-  font: 12px Arial, sans-serif;
-  color: #aeb3c7;
-  pointer-events: none;
-}
 </style>
 </head>
 
@@ -167,31 +175,66 @@ body {
     <h2>A WISH FOR 2027</h2>
     <div id="wishText"></div>
     <div id="wishName"></div>
-    <button class="close" onclick="closeWish()">Return to the stars</button>
+    <button class="close" onclick="closeWish()">
+      Return to the stars
+    </button>
   </div>
 </div>
 
 <script>
 
-// ENTER THE SAME SUPABASE DETAILS USED IN index.html
+// SUPABASE CONNECTION
 
-const SUPABASE_URL = "https://oafvebluabzpctgklwiu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+const SUPABASE_URL =
+  "https://oafvebluabzpctgklwiu.supabase.co";
 
-const API = SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
+const SUPABASE_KEY =
+  "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+
+const API =
+  SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
 
 const headers = {
   apikey: SUPABASE_KEY,
   Authorization: "Bearer " + SUPABASE_KEY
 };
 
+// CANVAS SETUP
+
 const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 
 let stars = [];
 let backgroundStars = [];
+let shootingStars = [];
 let selectedWish = null;
-  let shootingStars = [];
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+
+  canvas.style.width = innerWidth + "px";
+  canvas.style.height = innerHeight + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  backgroundStars = Array.from(
+    { length: 130 },
+    () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: Math.random() * 1.4,
+      phase: Math.random() * Math.PI * 2
+    })
+  );
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+// SHOOTING STARS
 
 function createShootingStar() {
   shootingStars.push({
@@ -204,31 +247,12 @@ function createShootingStar() {
 }
 
 setInterval(() => {
-  if (Math.random() > 0.4) createShootingStar();
+  if (Math.random() > 0.4) {
+    createShootingStar();
+  }
 }, 3500);
 
-function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  canvas.width = innerWidth * dpr;
-  canvas.height = innerHeight * dpr;
-  canvas.style.width = innerWidth + "px";
-  canvas.style.height = innerHeight + "px";
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  backgroundStars = Array.from({length: 130}, () => ({
-    x: Math.random() * innerWidth,
-    y: Math.random() * innerHeight,
-    r: Math.random() * 1.4,
-    phase: Math.random() * Math.PI * 2
-  }));
-}
-
-window.addEventListener("resize", resize);
-resize();
-
-// Give each wish a repeatable position
+// REPEATABLE STAR POSITIONS
 
 function hash(value) {
   let h = 0;
@@ -241,8 +265,14 @@ function hash(value) {
   return Math.abs(h);
 }
 
+// CREATE A STAR FOR EACH WISH
+
 function createStar(item) {
-  if (stars.some(s => String(s.wish.id) === String(item.id))) return;
+  if (
+    stars.some(
+      s => String(s.wish.id) === String(item.id)
+    )
+  ) return;
 
   const seed = hash(item.id);
 
@@ -250,15 +280,26 @@ function createStar(item) {
   const topSpace = Math.min(190, innerHeight * 0.22);
   const bottomSpace = 100;
 
-  const usableWidth = Math.max(1, innerWidth - margin * 2);
-  const usableHeight = Math.max(1, innerHeight - topSpace - bottomSpace);
+  const usableWidth = Math.max(
+    1,
+    innerWidth - margin * 2
+  );
+
+  const usableHeight = Math.max(
+    1,
+    innerHeight - topSpace - bottomSpace
+  );
 
   stars.push({
     x: margin + (seed % 10000) / 10000 * usableWidth,
-    y: topSpace + ((Math.floor(seed / 10000) % 10000) / 10000) * usableHeight,
-    radius: 3 + (seed % 3),
+
+    y: topSpace +
+      ((Math.floor(seed / 10000) % 10000) / 10000)
+      * usableHeight,
+
     alpha: 0,
     phase: seed % 100,
+
     wish: {
       id: item.id,
       text: item.text,
@@ -267,119 +308,120 @@ function createStar(item) {
   });
 }
 
-// Draw the universe
+// DRAW THE UNIVERSE
 
 function draw() {
   ctx.clearRect(0, 0, innerWidth, innerHeight);
 
+  // Background stars
+
   backgroundStars.forEach(s => {
-    const glow = 0.25 + 0.45 * Math.sin(Date.now() / 1000 + s.phase);
+    const glow = 0.25 +
+      0.45 * Math.sin(Date.now() / 1000 + s.phase);
 
-    ctx.fillStyle = `rgba(210,220,255,${Math.max(0.1, glow)})`;
+    ctx.fillStyle =
+      `rgba(210,220,255,${Math.max(0.1, glow)})`;
+
     ctx.beginPath();
-
-ctx.moveTo(0, -r * 3);
-ctx.lineTo(r * 0.35, -r * 0.65);
-ctx.lineTo(r * 2.12, -r * 2.12);
-ctx.lineTo(r * 0.65, -r * 0.35);
-
-ctx.lineTo(r * 3, 0);
-ctx.lineTo(r * 0.65, r * 0.35);
-ctx.lineTo(r * 2.12, r * 2.12);
-ctx.lineTo(r * 0.35, r * 0.65);
-
-ctx.lineTo(0, r * 3);
-ctx.lineTo(-r * 0.35, r * 0.65);
-ctx.lineTo(-r * 2.12, r * 2.12);
-ctx.lineTo(-r * 0.65, r * 0.35);
-
-ctx.lineTo(-r * 3, 0);
-ctx.lineTo(-r * 0.65, -r * 0.35);
-ctx.lineTo(-r * 2.12, -r * 2.12);
-ctx.lineTo(-r * 0.35, -r * 0.65);
-
-ctx.closePath();
-ctx.fill();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
   });
 
+  // Eight-pointed wish stars
+
   stars.forEach(s => {
-  s.alpha = Math.min(1, s.alpha + 0.015);
+    s.alpha = Math.min(1, s.alpha + 0.015);
 
-  const pulse = Math.sin(Date.now() / 900 + s.phase);
+    const pulse = Math.sin(
+      Date.now() / 900 + s.phase
+    );
 
-const twinkle = 0.75 + 0.25 * pulse;
-const r = 12 * (0.92 + 0.08 * pulse);
+    const twinkle = 0.75 + 0.25 * pulse;
+    const r = 12 * (0.92 + 0.08 * pulse);
 
-  ctx.save();
-  ctx.globalAlpha = s.alpha * twinkle;
-  ctx.translate(s.x, s.y);
+    ctx.save();
+    ctx.globalAlpha = s.alpha * twinkle;
+    ctx.translate(s.x, s.y);
 
-  ctx.shadowBlur = 12 + 8 * (0.5 + 0.5 * pulse);
-  ctx.shadowColor = "#ffd76a";
-  ctx.fillStyle = "#fff0bd";
+    ctx.shadowBlur =
+      12 + 8 * (0.5 + 0.5 * pulse);
 
-  ctx.beginPath();
+    ctx.shadowColor = "#ffd76a";
+    ctx.fillStyle = "#fff0bd";
 
-ctx.moveTo(0, -r * 3);
-ctx.lineTo(r * 0.35, -r * 0.65);
-ctx.lineTo(r * 2.12, -r * 2.12);
-ctx.lineTo(r * 0.65, -r * 0.35);
+    ctx.beginPath();
 
-ctx.lineTo(r * 3, 0);
-ctx.lineTo(r * 0.65, r * 0.35);
-ctx.lineTo(r * 2.12, r * 2.12);
-ctx.lineTo(r * 0.35, r * 0.65);
+    ctx.moveTo(0, -r * 3);
+    ctx.lineTo(r * 0.35, -r * 0.65);
+    ctx.lineTo(r * 2.12, -r * 2.12);
+    ctx.lineTo(r * 0.65, -r * 0.35);
 
-ctx.lineTo(0, r * 3);
-ctx.lineTo(-r * 0.35, r * 0.65);
-ctx.lineTo(-r * 2.12, r * 2.12);
-ctx.lineTo(-r * 0.65, r * 0.35);
+    ctx.lineTo(r * 3, 0);
+    ctx.lineTo(r * 0.65, r * 0.35);
+    ctx.lineTo(r * 2.12, r * 2.12);
+    ctx.lineTo(r * 0.35, r * 0.65);
 
-ctx.lineTo(-r * 3, 0);
-ctx.lineTo(-r * 0.65, -r * 0.35);
-ctx.lineTo(-r * 2.12, -r * 2.12);
-ctx.lineTo(-r * 0.35, -r * 0.65);
+    ctx.lineTo(0, r * 3);
+    ctx.lineTo(-r * 0.35, r * 0.65);
+    ctx.lineTo(-r * 2.12, r * 2.12);
+    ctx.lineTo(-r * 0.65, r * 0.35);
 
-ctx.closePath();
-ctx.fill();
+    ctx.lineTo(-r * 3, 0);
+    ctx.lineTo(-r * 0.65, -r * 0.35);
+    ctx.lineTo(-r * 2.12, -r * 2.12);
+    ctx.lineTo(-r * 0.35, -r * 0.65);
 
-  ctx.restore();
-});
-shootingStars.forEach((s, i) => {
-  ctx.save();
+    ctx.closePath();
+    ctx.fill();
 
-  ctx.globalAlpha = s.alpha;
-  ctx.strokeStyle = "#ffe5a3";
-  ctx.lineWidth = 2;
-  ctx.shadowBlur = 12;
-  ctx.shadowColor = "#ffd36b";
+    ctx.restore();
+  });
 
-  ctx.beginPath();
-  ctx.moveTo(s.x, s.y);
-  ctx.lineTo(s.x - s.length, s.y + s.length * 0.35);
-  ctx.stroke();
+  // Shooting stars
 
-  ctx.restore();
+  shootingStars.forEach((s, i) => {
+    ctx.save();
 
-  s.x += s.speed;
-  s.y += s.speed * 0.35;
-  s.alpha -= 0.012;
+    ctx.globalAlpha = s.alpha;
+    ctx.strokeStyle = "#ffe5a3";
+    ctx.lineWidth = 2;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#ffd36b";
 
-  if (s.alpha <= 0 || s.x > innerWidth + s.length) {
-    shootingStars.splice(i, 1);
-  }
-});
+    ctx.beginPath();
+    ctx.moveTo(s.x, s.y);
+    ctx.lineTo(
+      s.x - s.length,
+      s.y + s.length * 0.35
+    );
+    ctx.stroke();
+
+    ctx.restore();
+
+    s.x += s.speed;
+    s.y += s.speed * 0.35;
+    s.alpha -= 0.012;
+
+    if (
+      s.alpha <= 0 ||
+      s.x > innerWidth + s.length
+    ) {
+      shootingStars.splice(i, 1);
+    }
+  });
+
   requestAnimationFrame(draw);
 }
 
 draw();
 
-// Load public wishes from Supabase
+// LOAD WISHES FROM SUPABASE
 
 async function loadWishes() {
   try {
     const response = await fetch(
-      API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=500",
+      API +
+      "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=500",
       { headers }
     );
 
@@ -389,39 +431,46 @@ async function loadWishes() {
 
     const data = await response.json();
 
-    data.forEach(item => createStar({
-      id: item.id,
-      text: item.wish,
-      name: item.visitor_name || "Anonymous"
-    }));
+    data.forEach(item => {
+      createStar({
+        id: item.id,
+        text: item.wish,
+        name: item.visitor_name || "Anonymous"
+      });
+    });
 
     document.getElementById("count").textContent =
       stars.length + " WISHES IN THE SKY";
 
     document.getElementById("status").textContent =
-      stars.length ? "Touch a star to discover a wish" : "The sky is waiting for its first wishes.";
+      stars.length
+        ? "Touch a star to discover a wish"
+        : "The sky is waiting for its first wishes.";
 
   } catch (error) {
     console.error("Loading wishes failed:", error);
+
     document.getElementById("status").textContent =
       "Unable to load wishes. Please try again later.";
   }
 }
 
-// Automatically discover new wishes
+// AUTOMATIC REFRESH
 
 async function refreshWishes() {
   await loadWishes();
+
   document.getElementById("count").textContent =
     stars.length + " WISHES IN THE SKY";
 }
 
 setInterval(refreshWishes, 15000);
 
-// Open a wish when a star is touched
+// OPEN WISH WHEN TOUCHING A STAR
 
 canvas.addEventListener("pointerdown", function(event) {
   const rect = canvas.getBoundingClientRect();
+
   const x = event.clientX - rect.left;
   const y = event.clientY - rect.top;
 
@@ -429,7 +478,10 @@ canvas.addEventListener("pointerdown", function(event) {
   let shortest = 25;
 
   stars.forEach(s => {
-    const distance = Math.hypot(s.x - x, s.y - y);
+    const distance = Math.hypot(
+      s.x - x,
+      s.y - y
+    );
 
     if (distance < shortest) {
       shortest = distance;
@@ -450,15 +502,22 @@ canvas.addEventListener("pointerdown", function(event) {
   }
 });
 
+// CLOSE WISH
+
 function closeWish() {
   document.getElementById("modal").classList.remove("show");
 }
 
-document.getElementById("modal").addEventListener("click", function(event) {
-  if (event.target === this) closeWish();
-});
+document.getElementById("modal").addEventListener(
+  "click",
+  function(event) {
+    if (event.target === this) {
+      closeWish();
+    }
+  }
+);
 
-// Start
+// START
 
 loadWishes();
 
