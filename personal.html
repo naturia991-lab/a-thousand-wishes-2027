@@ -398,11 +398,25 @@ EVERY WISH BEGINS A NEW STORY
  onclick="if(event.target===this)closeWish()">
 
  <div class="modal-content">
-  <div class="star-symbol">✧</div>
+  <div class="star-symbol">✴</div>
+
   <h2>A Wish From Your Universe</h2>
+
+  <p id="wishCounter" class="small"></p>
+
   <p id="modalWish" class="subtitle"></p>
+
   <p id="modalSender" class="small"></p>
-  <button class="secondary" onclick="closeWish()">Return to the Stars</button>
+
+  <button onclick="nextWish()">
+    Discover Next Star ✨
+  </button>
+
+  <br>
+
+  <button class="secondary" onclick="closeWish()">
+    Return to the Stars
+  </button>
  </div>
 </div>
 
@@ -679,21 +693,44 @@ async function loadOwnerWishes(){
  }
 }
 
-/* REVEAL ONE WISH */
-function openWish(index){
- const item=wishesData[index];
+/* REVEAL WISHES */
+let currentWishIndex = 0;
 
- document.getElementById("modalWish").textContent=item.wish;
- document.getElementById("modalSender").textContent=
-  "With love, from "+(item.sender_name||"Anonymous");
+function openWish(index) {
+  if (!wishesData.length) return;
 
- show("wishModal");
+  currentWishIndex = index;
+  displayWish();
 }
 
-function closeWish(){
- hide("wishModal");
+function displayWish() {
+  const item = wishesData[currentWishIndex];
+
+  document.getElementById("modalWish").textContent =
+    item.wish;
+
+  document.getElementById("modalSender").textContent =
+    "With love, from " + (item.sender_name || "Anonymous");
+
+  document.getElementById("wishCounter").textContent =
+    "Wish " + (currentWishIndex + 1) +
+    " of " + wishesData.length;
+
+  show("wishModal");
 }
 
+function nextWish() {
+  if (!wishesData.length) return;
+
+  currentWishIndex =
+    (currentWishIndex + 1) % wishesData.length;
+
+  displayWish();
+}
+
+function closeWish() {
+  hide("wishModal");
+}
 /* OPEN THE CORRECT PAGE */
 if(shareCode){
  hide("createSection");
