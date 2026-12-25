@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
 
 * {
   box-sizing: border-box;
@@ -115,8 +115,6 @@ nav {
   color: #d9bd82;
   text-transform: uppercase;
 }
-
-/* NEW LARGE 2027 HEADING */
 
 .hero-year {
   font-family: 'Cormorant Garamond', serif;
@@ -356,7 +354,7 @@ textarea {
   font-size: 12px;
 }
 
-/* CINEMATIC WELCOME SCREEN */
+/* NEW YEAR WELCOME SCREEN */
 
 .welcome-screen {
   position: fixed;
@@ -373,7 +371,7 @@ textarea {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 25px;
+  padding: 25px 20px;
   overflow: hidden;
   transition: opacity 1.4s ease, visibility 1.4s ease;
 }
@@ -408,31 +406,55 @@ textarea {
 
 .welcome-star {
   color: #f1d69b;
-  font-size: 43px;
-  margin-bottom: 30px;
+  font-size: 40px;
+  margin-bottom: 24px;
   text-shadow: 0 0 25px #eac36d;
   animation: welcomeGlow 3s ease-in-out infinite;
 }
 
+.welcome-year {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(100px, 27vw, 165px);
+  font-weight: 600;
+  line-height: .78;
+  letter-spacing: 3px;
+  margin: 0 0 32px;
+  background: linear-gradient(
+    135deg,
+    #f5e5bd 0%,
+    #d9b66f 45%,
+    #f4dfaa 70%,
+    #b9914e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px #d9b66f33);
+  animation: yearGlow 4s ease-in-out infinite;
+}
+
+.welcome-year span {
+  display: block;
+}
+
 .welcome-title {
-  font: 400 clamp(39px, 9vw, 68px) 'Cormorant Garamond', serif;
+  font: 500 clamp(29px, 7vw, 43px) 'Cormorant Garamond', serif;
   color: #f8f0dc;
+  letter-spacing: 3px;
   line-height: 1.15;
   margin: 0;
   animation: welcomeRise 1.8s ease both;
 }
 
-.welcome-title span {
-  color: #e2c68e;
-  font-style: italic;
-}
-
 .welcome-message {
   max-width: 370px;
-  margin: 25px 0 35px;
+  margin: 20px 0 34px;
   color: #b9b7ca;
-  font-size: 13px;
-  line-height: 2;
+  font-size: 14px;
+  line-height: 1.9;
   letter-spacing: 1px;
   animation: welcomeRise 2.2s ease both;
 }
@@ -441,7 +463,7 @@ textarea {
   background: transparent;
   border: 1px solid #c7a96c;
   color: #ead5a5;
-  padding: 15px 30px;
+  padding: 17px 34px;
   font: 12px 'DM Sans', sans-serif;
   letter-spacing: 3px;
   transition: .35s;
@@ -452,15 +474,6 @@ textarea {
   background: #ddc18a;
   color: #101426;
   box-shadow: 0 0 30px #ddc18a55;
-}
-
-.welcome-footer {
-  position: absolute;
-  bottom: 30px;
-  color: #77788d;
-  font-size: 10px;
-  letter-spacing: 3px;
-  z-index: 1;
 }
 
 @keyframes welcomeGlow {
@@ -505,16 +518,34 @@ textarea {
     letter-spacing: 3px;
   }
 
+  .panel {
+    padding: 25px 20px;
+  }
+
+  .welcome-star {
+    font-size: 34px;
+    margin-bottom: 22px;
+  }
+
+  .welcome-year {
+    font-size: clamp(105px, 29vw, 135px);
+    margin-bottom: 28px;
+  }
+
   .welcome-title {
-    font-size: 43px;
+    font-size: 32px;
+    letter-spacing: 2px;
   }
 
   .welcome-message {
-    font-size: 12px;
+    font-size: 13px;
+    margin: 17px 0 30px;
   }
 
-  .panel {
-    padding: 25px 20px;
+  .enter-button {
+    padding: 16px 27px;
+    font-size: 11px;
+    letter-spacing: 2px;
   }
 }
 
@@ -530,19 +561,22 @@ textarea {
 
 <body>
 
-<!-- WELCOME SCREEN -->
+<!-- NEW YEAR WELCOME SCREEN -->
 
 <div class="welcome-screen" id="welcomeScreen">
+
   <div class="welcome-star">✧</div>
 
+  <div class="welcome-year">
+    <span>20</span>
+    <span>27</span>
+  </div>
+
   <h1 class="welcome-title">
-    A New Year.<br>
-    <span>A Thousand Possibilities.</span>
+    HAPPY NEW YEAR
   </h1>
 
   <p class="welcome-message">
-    One universe of wishes.<br>
-    One thousand beautiful beginnings.<br>
     Let your dreams find their stars.
   </p>
 
@@ -550,7 +584,6 @@ textarea {
     ENTER THE UNIVERSE ✦
   </button>
 
-  <div class="welcome-footer">WELCOMING 2027</div>
 </div>
 
 <canvas id="sky"></canvas>
@@ -568,8 +601,6 @@ textarea {
 
   <section class="hero">
     <div class="star-symbol">✧</div>
-
-    <!-- LARGE 2027 ADDED HERE -->
 
     <div class="hero-year">2027</div>
 
