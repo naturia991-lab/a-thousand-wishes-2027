@@ -231,17 +231,24 @@ function createStar(item) {
 
   const seed = hash(item.id);
 
-  const margin = 25;
+  const margin = 40;
+  const topSpace = Math.min(190, innerHeight * 0.22);
+  const bottomSpace = 100;
+
   const usableWidth = Math.max(1, innerWidth - margin * 2);
-  const usableHeight = Math.max(1, innerHeight - margin * 2);
+  const usableHeight = Math.max(1, innerHeight - topSpace - bottomSpace);
 
   stars.push({
     x: margin + (seed % 10000) / 10000 * usableWidth,
-    y: margin + ((Math.floor(seed / 10000) % 10000) / 10000) * usableHeight,
-    radius: 2 + (seed % 3),
+    y: topSpace + ((Math.floor(seed / 10000) % 10000) / 10000) * usableHeight,
+    radius: 5 + (seed % 3),
     alpha: 0,
     phase: seed % 100,
-    wish: item
+    wish: {
+      id: item.id,
+      text: item.text,
+      name: item.name
+    }
   });
 }
 
