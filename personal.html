@@ -603,7 +603,7 @@ async function generatePoster(){
  }
 
  canvas.width=1080;
- canvas.height=1350;
+canvas.height=1080;
 
  // PEARL WHITE BACKGROUND
  const bg=ctx.createLinearGradient(0,0,1080,1350);
@@ -615,7 +615,7 @@ async function generatePoster(){
  ctx.fillRect(0,0,1080,1350);
 
  // SOFT GOLDEN CENTRAL GLOW
- const glow=ctx.createRadialGradient(540,620,20,540,620,650);
+ const glow=ctx.createRadialGradient(540,570,20,540,570,580);
  glow.addColorStop(0,"rgba(222,184,105,.22)");
  glow.addColorStop(1,"rgba(222,184,105,0)");
 
@@ -626,7 +626,7 @@ async function generatePoster(){
  for(let i=0;i<150;i++){
 
   const x=Math.random()*1080;
-  const y=Math.random()*1350;
+  const y=Math.random()*1080;
   const r=Math.random()*2.2+.5;
 
   ctx.beginPath();
@@ -675,7 +675,8 @@ async function generatePoster(){
 
  // TOP DECORATIVE STARS
  // Large glowing star beside the username
-drawStar(145,215,72);
+drawStar(145,195,72);
+drawStar(900,235,25);
 
 // Small decorative star on the opposite side
 drawStar(900,235,25);
@@ -684,7 +685,7 @@ drawStar(900,235,25);
  ctx.textAlign="center";
  ctx.fillStyle="#82704e";
  ctx.font="24px Arial";
- ctx.fillText("A THOUSAND WISHES · 2027",540,95);
+ ctx.fillText(universeName,540,220,900);
 
  // PERSONALIZED NAME
  ctx.fillStyle="#26304b";
@@ -698,8 +699,8 @@ drawStar(900,235,25);
  ctx.fillStyle="#b58a42";
  ctx.font="bold 43px Georgia";
  ctx.fillText(
-  universeName+"'s Universe Awaits Your Wishes",
-  540,315,1000
+ universeName+"'s Universe Awaits Your Wishes",
+ 540,315,1000
  );
 
  // SUPPORTING TEXT
@@ -720,17 +721,17 @@ for(let i=0;i<12;i++){
   );
 }
 
- // ORBITING STARS
- for(let i=0;i<12;i++){
+ // STARS SURROUNDING THE LOWER QR CODE
+for(let i=0;i<12;i++){
 
-  const angle=i*Math.PI/6;
+ const angle=i*Math.PI/6;
 
-  drawStar(
-   540+Math.cos(angle)*185,
-   625+Math.sin(angle)*185,
-   12
-  );
- }
+ drawStar(
+  540+Math.cos(angle)*215,
+  665+Math.sin(angle)*215,
+  14
+ );
+}
 
  // QR CODE
  if(typeof QRCode==="undefined"){
@@ -776,27 +777,25 @@ for(let i=0;i<12;i++){
  ctx.shadowColor="rgba(80,65,40,.16)";
  ctx.shadowBlur=22;
  ctx.fillStyle="#ffffff";
- ctx.fillRect(375,460,330,330);
- ctx.restore();
-
- ctx.drawImage(qrSource,425,510,230,230);
+ ctx.fillRect(375,500,330,330);
+ctx.drawImage(qrSource,425,550,230,230);
 
  // QR INVITATION
  ctx.fillStyle="#a77b35";
  ctx.font="bold 34px Georgia";
- ctx.fillText("SCAN TO LEAVE A WISH",540,1230);
+ ctx.fillText("SCAN TO LEAVE A WISH",540,930);
 
  ctx.fillStyle="#62677a";
  ctx.font="22px Arial";
  ctx.fillText(
   "Join this universe and leave a little magic.",
-  540,1275
+  540,980
  );
 
  // SHARING URL
  ctx.fillStyle="#8a8190";
  ctx.font="15px Arial";
- ctx.fillText(shareURL,540,1325,1000);
+ ctx.fillText(shareURL,540,1030,1000);
 
  return canvas;
 }
