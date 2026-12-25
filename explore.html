@@ -25,7 +25,9 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  display: none;
+  display: block;
+  pointer-events: auto;
+  touch-action: manipulation;
 }
 
 .header {
@@ -179,34 +181,38 @@ body {
   padding: 11px 25px;
   font-size: 13px;
 }
+
 .launch-message {
   position: fixed;
   inset: 0;
-  z-index: 4;
+  z-index: 11;
   display: none;
   align-items: center;
   justify-content: center;
   padding: 30px;
   text-align: center;
-  background: radial-gradient(
-    ellipse at center,
-    #17213b,
-    #050817 75%
-  );
+  background: rgba(1,4,15,.90);
+  backdrop-filter: blur(9px);
 }
 
 .launch-message.show {
   display: flex;
-  animation: modalFade 1s ease;
+  animation: modalFade .45s ease;
 }
 
 .launch-card {
   max-width: 380px;
+  width: 100%;
   border: 1px solid #8b7449;
   border-radius: 20px;
   padding: 35px 25px;
-  background: #10172b;
+  background: radial-gradient(
+    ellipse at top,
+    #202744,
+    #090e20 75%
+  );
   box-shadow: 0 0 35px #b18a3c33;
+  animation: wishReveal .65s cubic-bezier(.2,.8,.2,1);
 }
 
 .launch-card .symbol {
@@ -217,7 +223,7 @@ body {
 
 .launch-card h2 {
   font-weight: normal;
-  font-size: 27px;
+  font-size: 25px;
   color: #f4d58b;
   letter-spacing: 2px;
 }
@@ -232,10 +238,16 @@ body {
   font: 22px Georgia, serif;
   margin: 25px 0;
 }
-  #sky {
-  pointer-events: auto;
-  touch-action: manipulation;
-    }
+
+.launch-close {
+  margin-top: 15px;
+  background: transparent;
+  border: 1px solid #b99a5c;
+  color: #f2dfb6;
+  border-radius: 25px;
+  padding: 12px 24px;
+  font-size: 13px;
+}
 </style>
 </head>
 
@@ -249,8 +261,13 @@ body {
 </div>
 
 <canvas id="sky"></canvas>
-  <div class="launch-message" id="launchMessage">
+
+<!-- MESSAGE SHOWN WHEN A STAR IS TOUCHED BEFORE NEW YEAR -->
+
+<div class="launch-message" id="launchMessage">
+
   <div class="launch-card">
+
     <div class="symbol">✧</div>
 
     <h2>The Stars Are Waiting</h2>
@@ -272,22 +289,38 @@ body {
     <p>
       A new year. A thousand possibilities.
     </p>
+
+    <button class="launch-close" onclick="closeLaunchMessage()">
+      Return to the Stars
+    </button>
+
   </div>
-  </div>
+
+</div>
 
 <div id="status">Loading wishes...</div>
 <div class="count" id="count">0 WISHES IN THE SKY</div>
 
+<!-- ACTUAL WISH MODAL -->
+
 <div class="modal" id="modal">
+
   <div class="card">
+
     <div class="star">✦</div>
+
     <h2>A WISH FOR 2027</h2>
+
     <div id="wishText"></div>
+
     <div id="wishName"></div>
+
     <button class="close" onclick="closeWish()">
       Return to the stars
     </button>
+
   </div>
+
 </div>
 
 <script>
@@ -307,6 +340,7 @@ const headers = {
   apikey: SUPABASE_KEY
 };
 
+
 // CANVAS SETUP
 
 const canvas = document.getElementById("sky");
@@ -315,6 +349,16 @@ const ctx = canvas.getContext("2d");
 let stars = [];
 let backgroundStars = [];
 let selectedWish = null;
+
+const openingDate =
+  new Date("2027-01-01T00:00:00+05:30");
+
+function isUniverseUnlocked() {
+  return new Date() >= openingDate;
+}
+
+
+// RESIZE CANVAS
 
 function resize() {
 
@@ -356,8 +400,6 @@ function createStar(item) {
       s => String(s.wish.id) === String(item.id)
     )
   ) return;
-
-  // Generate repeatable random numbers from wish ID
 
   let seed = 0;
 
@@ -423,8 +465,6 @@ function draw() {
 
   ctx.clearRect(0, 0, innerWidth, innerHeight);
 
-  // Background stars
-
   backgroundStars.forEach(s => {
 
     const glow = 0.25 +
@@ -439,7 +479,8 @@ function draw() {
 
   });
 
-  // Eight-pointed golden wish stars
+
+  // EIGHT-POINTED GOLDEN WISH STARS
 
   stars.forEach(s => {
 
@@ -458,7 +499,7 @@ function draw() {
     ctx.translate(s.x, s.y);
 
     ctx.shadowBlur =
-  4 + 2 * (0.5 + 0.5 * pulse);
+      4 + 2 * (0.5 + 0.5 * pulse);
 
     ctx.shadowColor = "#ffd76a";
     ctx.fillStyle = "#fff0bd";
@@ -516,18 +557,19 @@ async function loadWishes() {
   try {
 
     const response = await fetch(
-  SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/get_public_wishes",
-  {
-    method: "POST",
-    headers: {
-      ...headers,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({}),
-    signal: controller.signal,
-    cache: "no-store"
-  }
-);
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_public_wishes",
+      {
+        method: "POST",
+        headers: {
+          ...headers,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({}),
+        signal: controller.signal,
+        cache: "no-store"
+      }
+    );
 
     clearTimeout(timeout);
 
@@ -577,12 +619,8 @@ async function loadWishes() {
 
 }
 
-// AUTOMATIC REFRESH
 
-
-
-
-// OPEN WISH WHEN TOUCHING A STAR
+// OPEN A STAR
 
 canvas.addEventListener("pointerdown", function(event) {
 
@@ -608,28 +646,59 @@ canvas.addEventListener("pointerdown", function(event) {
 
   });
 
-  if (nearest) {
+  if (!nearest) return;
 
-    selectedWish = nearest.wish;
+  // BEFORE 1 JANUARY: SHOW THE WAITING MESSAGE
 
-    document.getElementById("wishText").textContent =
-      selectedWish.text;
+  if (!isUniverseUnlocked()) {
 
-    document.getElementById("wishName").textContent =
-      "— " + selectedWish.name;
+    document.getElementById("launchMessage")
+      .classList.add("show");
 
-    document.getElementById("modal").classList.add("show");
+    return;
 
   }
 
+  // FROM 1 JANUARY: SHOW THE ACTUAL WISH
+
+  selectedWish = nearest.wish;
+
+  document.getElementById("wishText").textContent =
+    selectedWish.text;
+
+  document.getElementById("wishName").textContent =
+    "— " + selectedWish.name;
+
+  document.getElementById("modal").classList.add("show");
+
 });
+
+
+// CLOSE LAUNCH MESSAGE
+
+function closeLaunchMessage() {
+
+  document.getElementById("launchMessage")
+    .classList.remove("show");
+
+}
+
+document.getElementById("launchMessage")
+  .addEventListener("click", function(event) {
+
+    if (event.target === this) {
+      closeLaunchMessage();
+    }
+
+  });
 
 
 // CLOSE WISH
 
 function closeWish() {
 
-  document.getElementById("modal").classList.remove("show");
+  document.getElementById("modal")
+    .classList.remove("show");
 
 }
 
@@ -647,50 +716,13 @@ document.getElementById("modal").addEventListener(
 
 // START
 
-// OFFICIAL OPENING DATE
+// LOAD STARS IMMEDIATELY, EVEN BEFORE NEW YEAR
 
-const openingDate =
-  new Date("2027-01-01T00:00:00+05:30");
+loadWishes();
 
-let universeUnlocked = false;
+// AUTOMATIC REFRESH EVERY 15 SECONDS
 
-function checkOpeningDate() {
-
-  if (universeUnlocked) return;
-
-  if (new Date() >= openingDate) {
-
-    universeUnlocked = true;
-
-    document.getElementById("launchMessage")
-      .classList.remove("show");
-
-    document.getElementById("sky").style.display = "block";
-
-    loadWishes();
-
-    setInterval(loadWishes, 15000);
-
-  } else {
-
-    document.getElementById("sky").style.display = "none";
-
-    document.getElementById("launchMessage")
-      .classList.add("show");
-
-    document.getElementById("status").textContent = "";
-
-    document.getElementById("count").textContent = "";
-
-  }
-
-}
-
-// Check immediately and periodically
-
-checkOpeningDate();
-
-setInterval(checkOpeningDate, 30000);
+setInterval(loadWishes, 15000);
 
 </script>
 
