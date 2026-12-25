@@ -86,10 +86,144 @@ textarea{height:110px;resize:vertical}
  float:right;background:transparent;color:#aaa;font-size:23px;
 }
 #message{color:#e6cc91;min-height:20px;font-size:12px}
+
+/* CINEMATIC WELCOME SCREEN */
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: radial-gradient(
+    ellipse at center,
+    #111b38 0%,
+    #080e22 48%,
+    #02040d 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  transition: opacity 1.4s ease, visibility 1.4s ease;
+}
+
+.welcome-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-star {
+  color: #f1d69b;
+  font-size: 43px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 25px #eac36d;
+  animation: welcomeGlow 3s ease-in-out infinite;
+}
+
+.welcome-title {
+  font: 400 clamp(39px, 9vw, 68px) 'Cormorant Garamond', serif;
+  color: #f8f0dc;
+  line-height: 1.15;
+  margin: 0;
+  animation: welcomeRise 1.8s ease both;
+}
+
+.welcome-title span {
+  color: #e2c68e;
+  font-style: italic;
+}
+
+.welcome-message {
+  max-width: 370px;
+  margin: 25px 0 35px;
+  color: #b9b7ca;
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: 1px;
+  animation: welcomeRise 2.2s ease both;
+}
+
+.enter-button {
+  background: transparent;
+  border: 1px solid #c7a96c;
+  color: #ead5a5;
+  padding: 15px 30px;
+  font: 12px 'DM Sans', sans-serif;
+  letter-spacing: 3px;
+  transition: .35s;
+  animation: welcomeRise 2.6s ease both;
+}
+
+.enter-button:hover {
+  background: #ddc18a;
+  color: #101426;
+  box-shadow: 0 0 30px #ddc18a55;
+}
+
+.welcome-footer {
+  position: absolute;
+  bottom: 30px;
+  color: #77788d;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+@keyframes welcomeGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: .7;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes welcomeRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 </style>
 </head>
+
 <body>
+
+<div class="welcome-screen" id="welcomeScreen">
+
+  <div class="welcome-star">✧</div>
+
+  <h1 class="welcome-title">
+    A New Year.<br>
+    <span>A Thousand Possibilities.</span>
+  </h1>
+
+  <p class="welcome-message">
+    One universe of wishes.<br>
+    One thousand beautiful beginnings.<br>
+    Let your dreams find their stars.
+  </p>
+
+  <button class="enter-button" onclick="enterUniverse()">
+    ENTER THE UNIVERSE ✦
+  </button>
+
+  <div class="welcome-footer">
+    WELCOMING 2027
+  </div>
+
+</div>
+
 <canvas id="sky"></canvas>
+
 <div class="glow one"></div><div class="glow two"></div>
 
 <main>
@@ -278,6 +412,14 @@ async function loadWishes() {
 setInterval(checkForNewWishes, 15000);
 } 
 
+
+// ENTER THE UNIVERSE
+
+function enterUniverse() {
+  document
+    .getElementById("welcomeScreen")
+    .classList.add("hidden");
+}
 
 // Click a star
 canvas.addEventListener("click", e => {
