@@ -343,7 +343,7 @@ async function submitWish() {
 
   } catch (error) {
     console.error(error);
-    message.textContent = "Could not save your wish. Please try again.";
+    message.textContent = "Could not save your wish: " + error.message;
   } finally {
     button.disabled = false;
     button.textContent = "RELEASE MY WISH ✦";
