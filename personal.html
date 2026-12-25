@@ -658,6 +658,9 @@ async function loadOwnerWishes(){
   });
 
   wishesData=wishes;
+  document.getElementById("wishStats").textContent =
+  wishes.length + " Wishes Received · " +
+  wishes.length + " Stars Shining ✨";
 
   const sky=document.getElementById("wishSky");
   sky.innerHTML="";
