@@ -48,7 +48,29 @@ button{
  border-radius:3px;font-size:12px;letter-spacing:1.5px;
 }
 .primary:hover{background:#f3dca9;transform:translateY(-2px)}
-.secondary{
+/* GOLDEN GLOW - MAKE A WISH */
+.primary {
+  box-shadow:
+    0 0 12px #ddc18a55,
+    0 0 25px #ddc18a25;
+  animation: goldenGlow 3s ease-in-out infinite;
+}
+
+.primary:hover {
+  box-shadow:
+    0 0 18px #ddc18a99,
+    0 0 35px #ddc18a55;
+}
+
+@keyframes goldenGlow {
+  0%, 100% {
+    box-shadow: 0 0 12px #ddc18a44, 0 0 22px #ddc18a22;
+  }
+  50% {
+    box-shadow: 0 0 18px #ddc18a88, 0 0 32px #ddc18a44;
+  }
+}
+ .secondary{
  background:transparent;color:#e9dfc9;padding:14px 25px;
  border:1px solid #77728a;border-radius:3px;font-size:12px;letter-spacing:1.5px;
 }
@@ -357,9 +379,23 @@ function draw() {
   stars.forEach(s => {
     s.a += s.speed;
     ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(238,220,177,${.25 + (Math.sin(s.a) * .5 + .5) * .65})`;
-    ctx.fill();
+
+for (let i = 0; i < 16; i++) {
+  const angle = -Math.PI / 2 + i * Math.PI / 8;
+  const radius = i % 2 === 0 ? 8 : 2.8;
+
+  const x = s.x + Math.cos(angle) * radius;
+  const y = s.y + Math.sin(angle) * radius;
+
+  if (i === 0) {
+    ctx.moveTo(x, y);
+  } else {
+    ctx.lineTo(x, y);
+  }
+}
+
+ctx.closePath();
+ctx.fill();
   });
 
   wishStars.forEach(s => {
@@ -371,9 +407,23 @@ function draw() {
   ctx.shadowColor = "#f1d99b";
   ctx.fillStyle = "#f4dba0";
   ctx.beginPath();
-  ctx.arc(s.x, s.y, 3, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
+
+for (let i = 0; i < 16; i++) {
+  const angle = -Math.PI / 2 + i * Math.PI / 8;
+  const radius = i % 2 === 0 ? 8 : 2.8;
+
+  const x = s.x + Math.cos(angle) * radius;
+  const y = s.y + Math.sin(angle) * radius;
+
+  if (i === 0) {
+    ctx.moveTo(x, y);
+  } else {
+    ctx.lineTo(x, y);
+  }
+}
+
+ctx.closePath();
+ctx.fill();
 });
   requestAnimationFrame(draw);
 }
