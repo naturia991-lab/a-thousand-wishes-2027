@@ -191,6 +191,21 @@ const ctx = canvas.getContext("2d");
 let stars = [];
 let backgroundStars = [];
 let selectedWish = null;
+  let shootingStars = [];
+
+function createShootingStar() {
+  shootingStars.push({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight * 0.4,
+    length: 90 + Math.random() * 100,
+    speed: 7 + Math.random() * 5,
+    alpha: 1
+  });
+}
+
+setInterval(() => {
+  if (Math.random() > 0.4) createShootingStar();
+}, 3500);
 
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -330,7 +345,30 @@ ctx.fill();
 
   ctx.restore();
 });
+shootingStars.forEach((s, i) => {
+  ctx.save();
 
+  ctx.globalAlpha = s.alpha;
+  ctx.strokeStyle = "#ffe5a3";
+  ctx.lineWidth = 2;
+  ctx.shadowBlur = 12;
+  ctx.shadowColor = "#ffd36b";
+
+  ctx.beginPath();
+  ctx.moveTo(s.x, s.y);
+  ctx.lineTo(s.x - s.length, s.y + s.length * 0.35);
+  ctx.stroke();
+
+  ctx.restore();
+
+  s.x += s.speed;
+  s.y += s.speed * 0.35;
+  s.alpha -= 0.012;
+
+  if (s.alpha <= 0 || s.x > innerWidth + s.length) {
+    shootingStars.splice(i, 1);
+  }
+});
   requestAnimationFrame(draw);
 }
 
