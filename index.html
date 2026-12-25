@@ -139,116 +139,223 @@ textarea{height:110px;resize:vertical}
 </div>
 
 <script>
-const canvas=document.getElementById('sky');
-const ctx=canvas.getContext('2d');
-let stars=[];
-let wishes=[
- {text:"May this year bring courage to follow our dreams.",name:"A dreamer"},
- {text:"May every new beginning lead to something beautiful.",name:"Anonymous"},
- {text:"Wishing peace, love and happiness for everyone.",name:"A friend"},
- {text:"May we find light even on our darkest days.",name:"A dreamer"}
-];
 
-function resize(){
- canvas.width=innerWidth*devicePixelRatio;
- canvas.height=innerHeight*devicePixelRatio;
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- stars=[];
- for(let i=0;i<Math.min(170,Math.floor(innerWidth*innerHeight/5000));i++){
-  stars.push({
-   x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-   r:Math.random()*1.5+.3,a:Math.random(),speed:Math.random()*.018+.004
+const SUPABASE_URL = "https://oafvebluabzpctgklwiu.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+
+const API = SUPABASE_URL + "/rest/v1/wishes";
+
+const headers = {
+  apikey: SUPABASE_KEY,
+  Authorization: "Bearer " + SUPABASE_KEY,
+  "Content-Type": "application/json"
+};
+
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let wishStars = [];
+let wishes = [];
+
+function resize() {
+  canvas.width = innerWidth * devicePixelRatio;
+  canvas.height = innerHeight * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+
+  stars = [];
+
+  for (let i = 0; i < Math.min(170, Math.floor(innerWidth * innerHeight / 5000)); i++) {
+    stars.push({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: Math.random() * 1.5 + .3,
+      a: Math.random() * 6,
+      speed: Math.random() * .018 + .004
+    });
+  }
+}
+
+function addWishStar(wish) {
+  wishStars.push({
+    x: 20 + Math.random() * (innerWidth - 40),
+    y: 20 + Math.random() * (innerHeight - 40),
+    wish
   });
- }
 }
-function draw(){
- ctx.clearRect(0,0,innerWidth,innerHeight);
- stars.forEach(s=>{
-  s.a+=s.speed;
-  let opacity=.25+(Math.sin(s.a)*.5+.5)*.65;
-  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-  ctx.fillStyle=`rgba(238,220,177,${opacity})`;ctx.fill();
- });
- requestAnimationFrame(draw);
-}
-resize();draw();addEventListener('resize',resize);
 
-let wishStars=[];
-function addWishStar(){
- wishStars.push({
-  x:Math.random()*innerWidth,
-  y:Math.random()*innerHeight,
-  wish:wishes[wishes.length-1]
- });
-}
-for(let i=0;i<12;i++)addWishStar();
+function draw() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
 
-function renderWishStars(){
- wishStars.forEach(s=>{
-  ctx.save();
-  ctx.shadowBlur=13;ctx.shadowColor='#f1d99b';
-  ctx.fillStyle='#f4dba0';
-  ctx.beginPath();ctx.arc(s.x,s.y,3,0,Math.PI*2);ctx.fill();
-  ctx.restore();
- });
-}
-function animateWishStars(){
- renderWishStars();
- requestAnimationFrame(animateWishStars);
-}
-animateWishStars();
+  stars.forEach(s => {
+    s.a += s.speed;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(238,220,177,${.25 + (Math.sin(s.a) * .5 + .5) * .65})`;
+    ctx.fill();
+  });
 
-canvas.addEventListener('click',e=>{
- const rect=canvas.getBoundingClientRect();
- let x=e.clientX-rect.left,y=e.clientY-rect.top;
- let nearest=null,dist=24;
- wishStars.forEach(s=>{
-  let d=Math.hypot(s.x-x,s.y-y);
-  if(d<dist){dist=d;nearest=s;}
- });
- if(nearest)showWish(nearest.wish);
+  wishStars.forEach(s => {
+    ctx.save();
+    ctx.shadowBlur = 13;
+    ctx.shadowColor = "#f1d99b";
+    ctx.fillStyle = "#f4dba0";
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
+  requestAnimationFrame(draw);
+}
+
+resize();
+draw();
+addEventListener("resize", resize);
+
+// Load wishes from the shared database
+async function loadWishes() {
+  try {
+    const response = await fetch(
+      API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=150",
+      { headers }
+    );
+
+    if (!response.ok) throw new Error(await response.text());
+
+    const data = await response.json();
+
+    wishes = data.map(item => ({
+      id: item.id,
+      text: item.wish,
+      name: item.visitor_name || "Anonymous"
+    }));
+
+    wishStars = [];
+    wishes.forEach(addWishStar);
+
+  } catch (error) {
+    console.error(error);
+    document.getElementById("message").textContent =
+      "Unable to load wishes. Please try again later.";
+  }
+}
+
+// Click a star
+canvas.addEventListener("click", e => {
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  let nearest = null;
+  let distance = 25;
+
+  wishStars.forEach(s => {
+    const d = Math.hypot(s.x - x, s.y - y);
+    if (d < distance) {
+      distance = d;
+      nearest = s;
+    }
+  });
+
+  if (nearest) showWish(nearest.wish);
 });
 
-function openWish(){
- document.getElementById('wishForm').style.display='block';
- document.getElementById('wishDisplay').style.display='none';
- document.getElementById('modalTitle').textContent='Make a wish';
- document.getElementById('modalDescription').textContent='Leave a little hope in the universe. Your wish will become a star.';
- document.getElementById('wishModal').classList.add('show');
+function openWish() {
+  document.getElementById("wishForm").style.display = "block";
+  document.getElementById("wishDisplay").style.display = "none";
+  document.getElementById("modalTitle").textContent = "Make a wish";
+  document.getElementById("modalDescription").textContent =
+    "Leave a little hope in the universe. Your wish will become a star.";
+  document.getElementById("message").textContent = "";
+  document.getElementById("wishModal").classList.add("show");
 }
-function showWish(wish){
- document.getElementById('wishForm').style.display='none';
- document.getElementById('wishDisplay').style.display='block';
- document.getElementById('modalTitle').textContent='A wish from the universe';
- document.getElementById('modalDescription').textContent='Someone left this little light in the sky.';
- document.getElementById('displayText').textContent='“'+wish.text+'”';
- document.getElementById('displayName').textContent='— '+(wish.name||'Anonymous');
- document.getElementById('wishModal').classList.add('show');
+
+function showWish(wish) {
+  document.getElementById("wishForm").style.display = "none";
+  document.getElementById("wishDisplay").style.display = "block";
+  document.getElementById("modalTitle").textContent = "A wish from the universe";
+  document.getElementById("modalDescription").textContent =
+    "Someone left this little light in the sky.";
+  document.getElementById("displayText").textContent = "“" + wish.text + "”";
+  document.getElementById("displayName").textContent =
+    "— " + (wish.name || "Anonymous");
+  document.getElementById("wishModal").classList.add("show");
 }
-function showRandomWish(){
- showWish(wishes[Math.floor(Math.random()*wishes.length)]);
+
+function showRandomWish() {
+  if (!wishes.length) {
+    alert("No wishes available yet. Be the first to make one!");
+    return;
+  }
+  showWish(wishes[Math.floor(Math.random() * wishes.length)]);
 }
-function closeModal(){
- document.getElementById('wishModal').classList.remove('show');
+
+function closeModal() {
+  document.getElementById("wishModal").classList.remove("show");
 }
-function submitWish(){
- let text=document.getElementById('wishText').value.trim();
- let name=document.getElementById('visitorName').value.trim()||'Anonymous';
- if(!text){
-  document.getElementById('message').textContent='Please write your wish first.';
-  return;
- }
- let wish={text,name};
- wishes.push(wish);
- wishStars.push({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*(.2+Math.random()*.6),wish});
- document.getElementById('wishText').value='';
- document.getElementById('visitorName').value='';
- document.getElementById('message').textContent='';
- showWish(wish);
+
+async function submitWish() {
+  const text = document.getElementById("wishText").value.trim();
+  const name = document.getElementById("visitorName").value.trim() || "Anonymous";
+  const message = document.getElementById("message");
+
+  if (!text) {
+    message.textContent = "Please write your wish first.";
+    return;
+  }
+
+  if (text.length > 240 || name.length > 35) {
+    message.textContent = "Your wish or name is too long.";
+    return;
+  }
+
+  const button = document.querySelector("#wishForm .primary");
+  button.disabled = true;
+  button.textContent = "SENDING...";
+
+  try {
+    const response = await fetch(API, {
+      method: "POST",
+      headers: { ...headers, Prefer: "return=representation" },
+      body: JSON.stringify({
+        visitor_name: name,
+        wish: text
+      })
+    });
+
+    if (!response.ok) throw new Error(await response.text());
+
+    const result = await response.json();
+    const saved = {
+      id: result[0].id,
+      text: result[0].wish,
+      name: result[0].visitor_name || "Anonymous"
+    };
+
+    wishes.unshift(saved);
+    addWishStar(saved);
+
+    document.getElementById("wishText").value = "";
+    document.getElementById("visitorName").value = "";
+
+    showWish(saved);
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Could not save your wish. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "RELEASE MY WISH ✦";
+  }
 }
-document.getElementById('wishModal').addEventListener('click',e=>{
- if(e.target.id==='wishModal')closeModal();
+
+document.getElementById("wishModal").addEventListener("click", e => {
+  if (e.target.id === "wishModal") closeModal();
 });
+
+loadWishes();
+
 </script>
 </body>
 </html>
