@@ -516,15 +516,18 @@ async function loadWishes() {
   try {
 
     const response = await fetch(
-      API +
-      "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=500",
-      {
-        method: "GET",
-        headers: headers,
-        signal: controller.signal,
-        cache: "no-store"
-      }
-    );
+  SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/get_public_wishes",
+  {
+    method: "POST",
+    headers: {
+      ...headers,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({}),
+    signal: controller.signal,
+    cache: "no-store"
+  }
+);
 
     clearTimeout(timeout);
 
