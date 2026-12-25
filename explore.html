@@ -420,13 +420,30 @@ draw();
 
 async function loadWishes() {
 
+  const status = document.getElementById("status");
+
+  status.textContent = "Connecting to the universe...";
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 12000);
+
   try {
 
     const response = await fetch(
       API +
       "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=500",
-      { headers }
+      {
+        method: "GET",
+        headers: headers,
+        signal: controller.signal,
+        cache: "no-store"
+      }
     );
+
+    clearTimeout(timeout);
 
     if (!response.ok) {
       throw new Error(
@@ -451,22 +468,28 @@ async function loadWishes() {
     document.getElementById("count").textContent =
       stars.length + " WISHES IN THE SKY";
 
-    document.getElementById("status").textContent =
+    status.textContent =
       stars.length
         ? "Touch a star to discover a wish"
         : "The sky is waiting for its first wishes.";
 
   } catch (error) {
 
+    clearTimeout(timeout);
+
     console.error("Loading wishes failed:", error);
 
-    document.getElementById("status").textContent =
-      "Unable to load wishes. Please try again later.";
+    if (error.name === "AbortError") {
+      status.textContent =
+        "Connection timed out. Please check your internet.";
+    } else {
+      status.textContent =
+        "Unable to load wishes: " + error.message;
+    }
 
   }
 
 }
-
 
 // AUTOMATIC REFRESH
 
