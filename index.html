@@ -753,12 +753,17 @@ async function loadWishes() {
 
   try {
     const response = await fetch(
-      API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=150",
-      {
-        headers,
-        cache: "no-store"
-      }
-    );
+  SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/get_public_wishes",
+  {
+    method: "POST",
+    headers: {
+      ...headers,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({}),
+    cache: "no-store"
+  }
+);
 
     if (!response.ok) {
       throw new Error(await response.text());
