@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore the Stars | A Thousand Wishes</title>
+<meta name="theme-color" content="#050817">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #050817;
+  color: #f7e7bd;
+  font-family: Georgia, serif;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.header {
+  position: fixed;
+  top: 25px;
+  left: 15px;
+  right: 15px;
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.header h1 {
+  font-size: clamp(25px, 6vw, 42px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin: 0 0 9px;
+  text-shadow: 0 0 18px #d9b66d;
+}
+
+.header p {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #b9b7ca;
+}
+
+.back {
+  position: fixed;
+  top: 20px;
+  left: 15px;
+  z-index: 5;
+  color: #e8d19c;
+  text-decoration: none;
+  font: 13px Arial, sans-serif;
+  border: 1px solid #8b7449;
+  padding: 10px 13px;
+  border-radius: 25px;
+  background: #10172b;
+}
+
+.count {
+  position: fixed;
+  bottom: 22px;
+  width: 100%;
+  text-align: center;
+  color: #c6b995;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(1, 4, 15, .88);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.show { display: flex; }
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  padding: 35px 25px;
+  text-align: center;
+  border: 1px solid #b99a5c;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at top, #202744, #090e20 75%);
+  box-shadow: 0 0 40px #b18a3c33;
+}
+
+.card .star {
+  color: #f4d58b;
+  font-size: 35px;
+  text-shadow: 0 0 20px #eac36d;
+}
+
+.card h2 {
+  font-weight: normal;
+  letter-spacing: 3px;
+  font-size: 19px;
+  color: #e9d5a6;
+}
+
+#wishText {
+  font-size: 21px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  color: #fff5dc;
+  margin: 25px 0;
+}
+
+#wishName {
+  color: #c6b995;
+  font: 13px Arial, sans-serif;
+}
+
+.close {
+  margin-top: 25px;
+  background: transparent;
+  border: 1px solid #b99a5c;
+  color: #f2dfb6;
+  border-radius: 25px;
+  padding: 11px 25px;
+  font-size: 13px;
+}
+
+#status {
+  position: fixed;
+  bottom: 55px;
+  width: 100%;
+  text-align: center;
+  font: 12px Arial, sans-serif;
+  color: #aeb3c7;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<a class="back" href="index.html">← Home</a>
+
+<div class="header">
+  <h1>Explore the Stars</h1>
+  <p>EVERY STAR HOLDS A WISH</p>
+</div>
+
+<canvas id="sky"></canvas>
+
+<div id="status">Loading wishes...</div>
+<div class="count" id="count">0 WISHES IN THE SKY</div>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <div class="star">✦</div>
+    <h2>A WISH FOR 2027</h2>
+    <div id="wishText"></div>
+    <div id="wishName"></div>
+    <button class="close" onclick="closeWish()">Return to the stars</button>
+  </div>
+</div>
+
+<script>
+
+// ENTER THE SAME SUPABASE DETAILS USED IN index.html
+
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const API = SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
+
+const headers = {
+  apikey: SUPABASE_KEY,
+  Authorization: "Bearer " + SUPABASE_KEY
+};
+
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let backgroundStars = [];
+let selectedWish = null;
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + "px";
+  canvas.style.height = innerHeight + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  backgroundStars = Array.from({length: 130}, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 1.4,
+    phase: Math.random() * Math.PI * 2
+  }));
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+// Give each wish a repeatable position
+
+function hash(value) {
+  let h = 0;
+  const str = String(value);
+
+  for (let i = 0; i < str.length; i++) {
+    h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+  }
+
+  return Math.abs(h);
+}
+
+function createStar(item) {
+  if (stars.some(s => String(s.wish.id) === String(item.id))) return;
+
+  const seed = hash(item.id);
+
+  const margin = 25;
+  const usableWidth = Math.max(1, innerWidth - margin * 2);
+  const usableHeight = Math.max(1, innerHeight - margin * 2);
+
+  stars.push({
+    x: margin + (seed % 10000) / 10000 * usableWidth,
+    y: margin + ((Math.floor(seed / 10000) % 10000) / 10000) * usableHeight,
+    radius: 2 + (seed % 3),
+    alpha: 0,
+    phase: seed % 100,
+    wish: item
+  });
+}
+
+// Draw the universe
+
+function draw() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+  backgroundStars.forEach(s => {
+    const glow = 0.25 + 0.45 * Math.sin(Date.now() / 1000 + s.phase);
+
+    ctx.fillStyle = `rgba(210,220,255,${Math.max(0.1, glow)})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  stars.forEach(s => {
+    s.alpha = Math.min(1, s.alpha + 0.015);
+
+    const twinkle = 0.75 + 0.25 * Math.sin(Date.now() / 600 + s.phase);
+
+    ctx.save();
+    ctx.globalAlpha = s.alpha * twinkle;
+    ctx.shadowBlur = 18;
+    ctx.shadowColor = "#f1d99b";
+    ctx.fillStyle = "#f7dfa8";
+
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  });
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+
+// Load public wishes from Supabase
+
+async function loadWishes() {
+  try {
+    const response = await fetch(
+      API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=500",
+      { headers }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+
+    data.forEach(item => createStar({
+      id: item.id,
+      text: item.wish,
+      name: item.visitor_name || "Anonymous"
+    }));
+
+    document.getElementById("count").textContent =
+      stars.length + " WISHES IN THE SKY";
+
+    document.getElementById("status").textContent =
+      stars.length ? "Touch a star to discover a wish" : "The sky is waiting for its first wishes.";
+
+  } catch (error) {
+    console.error("Loading wishes failed:", error);
+    document.getElementById("status").textContent =
+      "Unable to load wishes. Please try again later.";
+  }
+}
+
+// Automatically discover new wishes
+
+async function refreshWishes() {
+  await loadWishes();
+  document.getElementById("count").textContent =
+    stars.length + " WISHES IN THE SKY";
+}
+
+setInterval(refreshWishes, 15000);
+
+// Open a wish when a star is touched
+
+canvas.addEventListener("pointerdown", function(event) {
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  let nearest = null;
+  let shortest = 25;
+
+  stars.forEach(s => {
+    const distance = Math.hypot(s.x - x, s.y - y);
+
+    if (distance < shortest) {
+      shortest = distance;
+      nearest = s;
+    }
+  });
+
+  if (nearest) {
+    selectedWish = nearest.wish;
+
+    document.getElementById("wishText").textContent =
+      selectedWish.text;
+
+    document.getElementById("wishName").textContent =
+      "— " + selectedWish.name;
+
+    document.getElementById("modal").classList.add("show");
+  }
+});
+
+function closeWish() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("modal").addEventListener("click", function(event) {
+  if (event.target === this) closeWish();
+});
+
+// Start
+
+loadWishes();
+
+</script>
+</body>
+</html>
