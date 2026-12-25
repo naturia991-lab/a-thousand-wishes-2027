@@ -674,8 +674,11 @@ async function generatePoster(){
  }
 
  // TOP DECORATIVE STARS
- drawStar(170,310,28);
- drawStar(890,350,25);
+ // Large glowing star beside the username
+drawStar(145,215,72);
+
+// Small decorative star on the opposite side
+drawStar(900,235,25);
 
  // BRAND
  ctx.textAlign="center";
@@ -705,8 +708,17 @@ async function generatePoster(){
  ctx.fillText("Every wish is a star.",540,390);
  ctx.fillText("Every star tells a story.",540,435);
 
- // CENTRAL CELESTIAL STAR
- drawStar(540,625,105);
+ // STARS SURROUNDING THE QR CODE
+for(let i=0;i<12;i++){
+
+  const angle=i*Math.PI/6;
+
+  drawStar(
+   540+Math.cos(angle)*245,
+   625+Math.sin(angle)*245,
+   14
+  );
+}
 
  // ORBITING STARS
  for(let i=0;i<12;i++){
@@ -764,10 +776,10 @@ async function generatePoster(){
  ctx.shadowColor="rgba(80,65,40,.16)";
  ctx.shadowBlur=22;
  ctx.fillStyle="#ffffff";
- ctx.fillRect(375,850,330,330);
+ ctx.fillRect(375,460,330,330);
  ctx.restore();
 
- ctx.drawImage(qrSource,425,900,230,230);
+ ctx.drawImage(qrSource,425,510,230,230);
 
  // QR INVITATION
  ctx.fillStyle="#a77b35";
