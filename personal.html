@@ -263,7 +263,42 @@ footer{
  font-size:10px;
  letter-spacing:2px;
  line-height:2;
+} 
+/* BOTTOM NAVIGATION */
+
+.bottom-actions {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 30px);
+  max-width: 560px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom);
 }
+
+.bottom-actions button {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  line-height: 1.5;
+}
+
+body {
+  padding-bottom: 90px;
+}
+
+@media (max-width: 380px) {
+  .bottom-actions button {
+    font-size: 9px;
+    letter-spacing: .5px;
+  }
+} 
+
 </style>
 </head>
 
@@ -435,7 +470,19 @@ footer{
  EVERY STAR HOLDS A WISH<br>
  EVERY WISH BEGINS A NEW STORY
 </footer>
+<div class="bottom-actions">
 
+  <button class="secondary"
+    onclick="window.location.href='personal.html'">
+    ✨ MAIN UNIVERSE
+  </button>
+
+  <button class="secondary"
+    onclick="window.location.href='explore.html'">
+    EXPLORE PUBLIC STARS ✦
+  </button>
+
+</div>
 </main>
 
 <div
