@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#050817">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -92,15 +90,13 @@ body {
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: rgba(1, 4, 15, .88);
+  background: rgba(1,4,15,.88);
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
 
-.modal.show {
-  display: flex;
-}
+.modal.show { display: flex; }
 
 .card {
   width: 100%;
@@ -109,11 +105,7 @@ body {
   text-align: center;
   border: 1px solid #b99a5c;
   border-radius: 18px;
-  background: radial-gradient(
-    ellipse at top,
-    #202744,
-    #090e20 75%
-  );
+  background: radial-gradient(ellipse at top,#202744,#090e20 75%);
   box-shadow: 0 0 40px #b18a3c33;
 }
 
@@ -189,7 +181,7 @@ const SUPABASE_URL =
   "https://oafvebluabzpctgklwiu.supabase.co";
 
 const SUPABASE_KEY =
-  "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+  "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
 const API =
   SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
@@ -199,14 +191,13 @@ const headers = {
   Authorization: "Bearer " + SUPABASE_KEY
 };
 
-// CANVAS SETUP
+// CANVAS
 
 const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 
 let stars = [];
 let backgroundStars = [];
-let shootingStars = [];
 let selectedWish = null;
 
 function resize() {
@@ -220,85 +211,65 @@ function resize() {
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  backgroundStars = Array.from(
-    { length: 130 },
-    () => ({
-      x: Math.random() * innerWidth,
-      y: Math.random() * innerHeight,
-      r: Math.random() * 1.4,
-      phase: Math.random() * Math.PI * 2
-    })
-  );
+  backgroundStars = Array.from({length:130}, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 1.4,
+    phase: Math.random() * Math.PI * 2
+  }));
 }
 
 window.addEventListener("resize", resize);
 resize();
 
-// SHOOTING STARS
-
-function createShootingStar() {
-  shootingStars.push({
-    x: Math.random() * innerWidth,
-    y: Math.random() * innerHeight * 0.4,
-    length: 90 + Math.random() * 100,
-    speed: 7 + Math.random() * 5,
-    alpha: 1
-  });
-}
-
-setInterval(() => {
-  if (Math.random() > 0.4) {
-    createShootingStar();
-  }
-}, 3500);
-
-// REPEATABLE STAR POSITIONS
-
-function hash(value) {
-  let h = 0;
-  const str = String(value);
-
-  for (let i = 0; i < str.length; i++) {
-    h = ((h << 5) - h + str.charCodeAt(i)) | 0;
-  }
-
-  return Math.abs(h);
-}
-
-// CREATE A STAR FOR EACH WISH
+// CREATE SEPARATE POSITIONS FOR WISHES
 
 function createStar(item) {
-  if (
-    stars.some(
-      s => String(s.wish.id) === String(item.id)
-    )
-  ) return;
 
-  const seed = hash(item.id);
+  if (stars.some(s => String(s.wish.id) === String(item.id))) {
+    return;
+  }
 
-  const margin = 40;
-  const topSpace = Math.min(190, innerHeight * 0.22);
-  const bottomSpace = 100;
+  const margin = 45;
+  const topSpace = Math.min(170, innerHeight * 0.24);
+  const bottomSpace = 105;
 
-  const usableWidth = Math.max(
-    1,
-    innerWidth - margin * 2
-  );
+  const minX = margin;
+  const maxX = Math.max(minX + 1, innerWidth - margin);
 
-  const usableHeight = Math.max(
-    1,
-    innerHeight - topSpace - bottomSpace
-  );
+  const minY = topSpace;
+  const maxY = Math.max(minY + 1, innerHeight - bottomSpace);
+
+  let x, y;
+  let attempts = 0;
+  let separated = false;
+
+  // Find a position away from existing wish-stars
+
+  while (attempts < 150 && !separated) {
+
+    x = minX + Math.random() * (maxX - minX);
+    y = minY + Math.random() * (maxY - minY);
+
+    separated = stars.every(existing => {
+      return Math.hypot(existing.x - x, existing.y - y) > 75;
+    });
+
+    attempts++;
+  }
+
+  // If the sky is crowded, use the best available random position
+
+  if (!separated) {
+    x = minX + Math.random() * (maxX - minX);
+    y = minY + Math.random() * (maxY - minY);
+  }
 
   stars.push({
-    x: margin + (seed % 10000) / 10000 * usableWidth,
-
-    y: topSpace +
-      ((Math.floor(seed / 10000) % 10000) / 10000)
-      * usableHeight,
-
+    x: x,
+    y: y,
     alpha: 0,
-    phase: seed % 100,
+    phase: Math.random() * Math.PI * 2,
 
     wish: {
       id: item.id,
@@ -308,14 +279,16 @@ function createStar(item) {
   });
 }
 
-// DRAW THE UNIVERSE
+// DRAW THE SKY
 
 function draw() {
+
   ctx.clearRect(0, 0, innerWidth, innerHeight);
 
   // Background stars
 
   backgroundStars.forEach(s => {
+
     const glow = 0.25 +
       0.45 * Math.sin(Date.now() / 1000 + s.phase);
 
@@ -327,25 +300,23 @@ function draw() {
     ctx.fill();
   });
 
-  // Eight-pointed wish stars
+  // Eight-pointed golden wish-stars
 
   stars.forEach(s => {
+
     s.alpha = Math.min(1, s.alpha + 0.015);
 
-    const pulse = Math.sin(
-      Date.now() / 900 + s.phase
-    );
+    const pulse = Math.sin(Date.now() / 900 + s.phase);
 
     const twinkle = 0.75 + 0.25 * pulse;
     const r = 12 * (0.92 + 0.08 * pulse);
 
     ctx.save();
+
     ctx.globalAlpha = s.alpha * twinkle;
     ctx.translate(s.x, s.y);
 
-    ctx.shadowBlur =
-      12 + 8 * (0.5 + 0.5 * pulse);
-
+    ctx.shadowBlur = 12 + 8 * (0.5 + 0.5 * pulse);
     ctx.shadowColor = "#ffd76a";
     ctx.fillStyle = "#fff0bd";
 
@@ -377,52 +348,20 @@ function draw() {
     ctx.restore();
   });
 
-  // Shooting stars
-
-  shootingStars.forEach((s, i) => {
-    ctx.save();
-
-    ctx.globalAlpha = s.alpha;
-    ctx.strokeStyle = "#ffe5a3";
-    ctx.lineWidth = 2;
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = "#ffd36b";
-
-    ctx.beginPath();
-    ctx.moveTo(s.x, s.y);
-    ctx.lineTo(
-      s.x - s.length,
-      s.y + s.length * 0.35
-    );
-    ctx.stroke();
-
-    ctx.restore();
-
-    s.x += s.speed;
-    s.y += s.speed * 0.35;
-    s.alpha -= 0.012;
-
-    if (
-      s.alpha <= 0 ||
-      s.x > innerWidth + s.length
-    ) {
-      shootingStars.splice(i, 1);
-    }
-  });
-
   requestAnimationFrame(draw);
 }
 
 draw();
 
-// LOAD WISHES FROM SUPABASE
+// LOAD PUBLIC WISHES
 
 async function loadWishes() {
+
   try {
+
     const response = await fetch(
-      API +
-      "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=500",
-      { headers }
+      API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=500",
+      {headers}
     );
 
     if (!response.ok) {
@@ -432,11 +371,13 @@ async function loadWishes() {
     const data = await response.json();
 
     data.forEach(item => {
+
       createStar({
         id: item.id,
         text: item.wish,
         name: item.visitor_name || "Anonymous"
       });
+
     });
 
     document.getElementById("count").textContent =
@@ -447,7 +388,8 @@ async function loadWishes() {
         ? "Touch a star to discover a wish"
         : "The sky is waiting for its first wishes.";
 
-  } catch (error) {
+  } catch(error) {
+
     console.error("Loading wishes failed:", error);
 
     document.getElementById("status").textContent =
@@ -458,6 +400,7 @@ async function loadWishes() {
 // AUTOMATIC REFRESH
 
 async function refreshWishes() {
+
   await loadWishes();
 
   document.getElementById("count").textContent =
@@ -466,9 +409,10 @@ async function refreshWishes() {
 
 setInterval(refreshWishes, 15000);
 
-// OPEN WISH WHEN TOUCHING A STAR
+// OPEN WISH WHEN TAPPED
 
 canvas.addEventListener("pointerdown", function(event) {
+
   const rect = canvas.getBoundingClientRect();
 
   const x = event.clientX - rect.left;
@@ -478,10 +422,8 @@ canvas.addEventListener("pointerdown", function(event) {
   let shortest = 25;
 
   stars.forEach(s => {
-    const distance = Math.hypot(
-      s.x - x,
-      s.y - y
-    );
+
+    const distance = Math.hypot(s.x - x, s.y - y);
 
     if (distance < shortest) {
       shortest = distance;
@@ -490,6 +432,7 @@ canvas.addEventListener("pointerdown", function(event) {
   });
 
   if (nearest) {
+
     selectedWish = nearest.wish;
 
     document.getElementById("wishText").textContent =
