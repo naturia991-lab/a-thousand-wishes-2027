@@ -840,9 +840,10 @@ function enterUniverse() {
 
 /* CLICK A WISH STAR */
 
-canvas.addEventListener("click", e => {
-  const rect = canvas.getBoundingClientRect();
+document.addEventListener("click", e => {
+  if (e.target.closest("button, input, textarea, a")) return;
 
+  const rect = canvas.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
 
@@ -858,9 +859,7 @@ canvas.addEventListener("click", e => {
     }
   });
 
-  if (nearest) {
-    showWish(nearest.wish);
-  }
+  if (nearest) showWish(nearest.wish);
 });
 
 /* OPEN WISH FORM */
