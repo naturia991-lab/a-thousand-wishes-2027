@@ -275,30 +275,33 @@ ctx.fill();
   });
 
   stars.forEach(s => {
-    s.alpha = Math.min(1, s.alpha + 0.015);
+  s.alpha = Math.min(1, s.alpha + 0.015);
 
-    const twinkle = 0.75 + 0.25 * Math.sin(Date.now() / 600 + s.phase);
+  const twinkle = 0.8 + 0.2 * Math.sin(Date.now() / 600 + s.phase);
+  const r = 12;
 
-    ctx.save();
-    ctx.globalAlpha = s.alpha * twinkle;
-    ctx.shadowBlur = 18;
-    ctx.shadowColor = "#f1d99b";
-    ctx.fillStyle = "#f7dfa8";
+  ctx.save();
+  ctx.globalAlpha = s.alpha * twinkle;
+  ctx.translate(s.x, s.y);
 
-    ctx.beginPath();
-ctx.moveTo(s.x, s.y - s.radius * 3);
-ctx.lineTo(s.x + s.radius * 0.35, s.y - s.radius * 0.35);
-ctx.lineTo(s.x + s.radius * 3, s.y);
-ctx.lineTo(s.x + s.radius * 0.35, s.y + s.radius * 0.35);
-ctx.lineTo(s.x, s.y + s.radius * 3);
-ctx.lineTo(s.x - s.radius * 0.35, s.y + s.radius * 0.35);
-ctx.lineTo(s.x - s.radius * 3, s.y);
-ctx.lineTo(s.x - s.radius * 0.35, s.y - s.radius * 0.35);
-ctx.closePath();
-ctx.fill();
+  ctx.shadowBlur = 12;
+  ctx.shadowColor = "#ffd76a";
+  ctx.fillStyle = "#fff0bd";
 
-    ctx.restore();
-  });
+  ctx.beginPath();
+  ctx.moveTo(0, -r * 3);
+  ctx.lineTo(r * 0.45, -r * 0.45);
+  ctx.lineTo(r * 3, 0);
+  ctx.lineTo(r * 0.45, r * 0.45);
+  ctx.lineTo(0, r * 3);
+  ctx.lineTo(-r * 0.45, r * 0.45);
+  ctx.lineTo(-r * 3, 0);
+  ctx.lineTo(-r * 0.45, -r * 0.45);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.restore();
+});
 
   requestAnimationFrame(draw);
 }
