@@ -6,60 +6,158 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Thousand Wishes | 2027</title>
 <meta name="description" content="Every star holds a wish. Every wish begins a new story. Welcome 2027.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
 
-*{box-sizing:border-box}
-body{
- margin:0;background:#050817;color:#f8f1df;
- font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;
+* {
+  box-sizing: border-box;
 }
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.glow{
- position:fixed;width:70vw;height:70vw;max-width:700px;max-height:700px;
- border-radius:50%;filter:blur(100px);opacity:.13;pointer-events:none;z-index:0;
+
+body {
+  margin: 0;
+  background: #050817;
+  color: #f8f1df;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
-.glow.one{background:#344e9c;top:-30%;left:-20%}
-.glow.two{background:#9c6a9c;bottom:-40%;right:-20%}
-main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
-nav{
- display:flex;justify-content:space-between;align-items:center;
- padding:25px 7%;font-size:12px;letter-spacing:3px;color:#c9c2b4;
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: auto;
 }
-.brand{color:#e8d6a8;font-size:13px;letter-spacing:4px}
-.hero{
- flex:1;display:flex;flex-direction:column;align-items:center;
- justify-content:center;text-align:center;padding:65px 20px 90px;
+
+.glow {
+  position: fixed;
+  width: 70vw;
+  height: 70vw;
+  max-width: 700px;
+  max-height: 700px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .13;
+  pointer-events: none;
+  z-index: 0;
 }
-.eyebrow{font-size:11px;letter-spacing:5px;color:#d9bd82;text-transform:uppercase}
-h1{
- font-family:'Cormorant Garamond',serif;font-weight:400;
- font-size:clamp(58px,12vw,112px);line-height:.95;
- margin:28px 0 20px;color:#f8f0dc;
+
+.glow.one {
+  background: #344e9c;
+  top: -30%;
+  left: -20%;
 }
-h1 span{color:#e2c68e;font-style:italic}
-.subtitle{font-size:14px;line-height:1.9;color:#b5b4c5;max-width:440px}
-.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:38px}
-button{
- font-family:inherit;cursor:pointer;border:0;transition:.25s;
+
+.glow.two {
+  background: #9c6a9c;
+  bottom: -40%;
+  right: -20%;
 }
-.primary{
- background:#ddc18a;color:#151523;padding:15px 27px;
- border-radius:3px;font-size:12px;letter-spacing:1.5px;
+
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
-.primary:hover{background:#f3dca9;transform:translateY(-2px)}
-/* GOLDEN GLOW - MAKE A WISH */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #c9c2b4;
+}
+
+.brand {
+  color: #e8d6a8;
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 65px 20px 90px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #d9bd82;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(58px, 12vw, 112px);
+  line-height: .95;
+  margin: 28px 0 20px;
+  color: #f8f0dc;
+}
+
+h1 span {
+  color: #e2c68e;
+  font-style: italic;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #b5b4c5;
+  max-width: 440px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 38px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 0;
+  transition: .25s;
+}
+
 .primary {
-  box-shadow:
-    0 0 12px #ddc18a55,
-    0 0 25px #ddc18a25;
+  background: #ddc18a;
+  color: #151523;
+  padding: 15px 27px;
+  border-radius: 3px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  box-shadow: 0 0 12px #ddc18a55, 0 0 25px #ddc18a25;
   animation: goldenGlow 3s ease-in-out infinite;
 }
 
 .primary:hover {
-  box-shadow:
-    0 0 18px #ddc18a99,
-    0 0 35px #ddc18a55;
+  background: #f3dca9;
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px #ddc18a99, 0 0 35px #ddc18a55;
+}
+
+.primary:disabled {
+  opacity: .6;
+  cursor: wait;
+  animation: none;
 }
 
 @keyframes goldenGlow {
@@ -70,44 +168,146 @@ button{
     box-shadow: 0 0 18px #ddc18a88, 0 0 32px #ddc18a44;
   }
 }
- .secondary{
- background:transparent;color:#e9dfc9;padding:14px 25px;
- border:1px solid #77728a;border-radius:3px;font-size:12px;letter-spacing:1.5px;
+
+.secondary {
+  background: transparent;
+  color: #e9dfc9;
+  padding: 14px 25px;
+  border: 1px solid #77728a;
+  border-radius: 3px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
 }
-.secondary:hover{border-color:#e2c68e;color:#e2c68e}
-.hint{margin-top:55px;font-size:11px;letter-spacing:2px;color:#89899e}
-.star-symbol{color:#e8d29f;font-size:20px;margin-bottom:22px}
-footer{
- text-align:center;padding:22px;font-size:10px;letter-spacing:2px;
- color:#77788d;border-top:1px solid #ffffff12;
+
+.secondary:hover {
+  border-color: #e2c68e;
+  color: #e2c68e;
 }
-.modal{
- display:none;position:fixed;inset:0;z-index:5;background:#02040bdc;
- align-items:center;justify-content:center;padding:20px;
+
+.hint {
+  margin-top: 55px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #89899e;
 }
-.modal.show{display:flex}
-.panel{
- width:100%;max-width:430px;background:#10152a;
- border:1px solid #c8ad7444;padding:30px 25px;
- box-shadow:0 20px 80px #0009;
+
+.star-symbol {
+  color: #e8d29f;
+  font-size: 20px;
+  margin-bottom: 22px;
 }
-.panel h2{
- font:400 36px 'Cormorant Garamond',serif;margin:0 0 8px;color:#ead5a5;
+
+footer {
+  text-align: center;
+  padding: 22px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #77788d;
+  border-top: 1px solid #ffffff12;
 }
-.panel p{font-size:13px;line-height:1.7;color:#aeb0c3}
-input,textarea{
- width:100%;margin-top:12px;padding:14px;background:#080d1c;
- border:1px solid #ffffff25;color:white;font:14px 'DM Sans',sans-serif;
- border-radius:2px;outline:none;
+
+/* WISH MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #02040bdc;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
-input:focus,textarea:focus{border-color:#d9bd82}
-textarea{height:110px;resize:vertical}
-.panel-buttons{display:flex;gap:10px;margin-top:17px}
-.panel-buttons button{flex:1}
-.close{
- float:right;background:transparent;color:#aaa;font-size:23px;
+
+.modal.show {
+  display: flex;
+  animation: modalFade .4s ease forwards;
 }
-#message{color:#e6cc91;min-height:20px;font-size:12px}
+
+.panel {
+  width: 100%;
+  max-width: 430px;
+  background: #10152a;
+  border: 1px solid #c8ad7444;
+  padding: 30px 25px;
+  box-shadow: 0 20px 80px #0009;
+}
+
+.modal.show .panel {
+  animation: wishReveal .55s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes modalFade {
+  from { background: rgba(2,4,11,0); }
+  to { background: rgba(2,4,11,.86); }
+}
+
+@keyframes wishReveal {
+  from {
+    opacity: 0;
+    transform: scale(.92) translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.panel h2 {
+  font: 400 36px 'Cormorant Garamond', serif;
+  margin: 0 0 8px;
+  color: #ead5a5;
+}
+
+.panel p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #aeb0c3;
+}
+
+input, textarea {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  background: #080d1c;
+  border: 1px solid #ffffff25;
+  color: white;
+  font: 14px 'DM Sans', sans-serif;
+  border-radius: 2px;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #d9bd82;
+}
+
+textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+.panel-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.panel-buttons button {
+  flex: 1;
+}
+
+.close {
+  float: right;
+  background: transparent;
+  color: #aaa;
+  font-size: 23px;
+}
+
+#message {
+  color: #e6cc91;
+  min-height: 20px;
+  font-size: 12px;
+}
 
 /* CINEMATIC WELCOME SCREEN */
 
@@ -127,6 +327,7 @@ textarea{height:110px;resize:vertical}
   justify-content: center;
   text-align: center;
   padding: 25px;
+  overflow: hidden;
   transition: opacity 1.4s ease, visibility 1.4s ease;
 }
 
@@ -134,6 +335,28 @@ textarea{height:110px;resize:vertical}
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+.welcome-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #f5dfad 70%, transparent),
+    radial-gradient(1.5px 1.5px at 25% 75%, #ffffff 70%, transparent),
+    radial-gradient(2px 2px at 45% 15%, #e9d4a0 70%, transparent),
+    radial-gradient(1px 1px at 65% 60%, #ffffff 70%, transparent),
+    radial-gradient(2px 2px at 80% 30%, #f5dfad 70%, transparent),
+    radial-gradient(1.5px 1.5px at 90% 80%, #ffffff 70%, transparent);
+  background-size: 100% 100%;
+  animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+
+.welcome-screen > * {
+  position: relative;
+  z-index: 1;
 }
 
 .welcome-star {
@@ -190,6 +413,7 @@ textarea{height:110px;resize:vertical}
   color: #77788d;
   font-size: 10px;
   letter-spacing: 3px;
+  z-index: 1;
 }
 
 @keyframes welcomeGlow {
@@ -213,44 +437,41 @@ textarea{height:110px;resize:vertical}
     transform: translateY(0);
   }
 }
-/* GENTLE TWINKLING STARS */
-.welcome-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    radial-gradient(2px 2px at 10% 20%, #f5dfad 70%, transparent),
-    radial-gradient(1.5px 1.5px at 25% 75%, #ffffff 70%, transparent),
-    radial-gradient(2px 2px at 45% 15%, #e9d4a0 70%, transparent),
-    radial-gradient(1px 1px at 65% 60%, #ffffff 70%, transparent),
-    radial-gradient(2px 2px at 80% 30%, #f5dfad 70%, transparent),
-    radial-gradient(1.5px 1.5px at 90% 80%, #ffffff 70%, transparent);
-  background-size: 100% 100%;
-  animation: starTwinkle 4s ease-in-out infinite alternate;
-}
-
-.welcome-screen > :not(.welcome-footer) {
-  position: relative;
-  z-index: 1;
-}
-
-.welcome-footer {
-  z-index: 1;
-}
 
 @keyframes starTwinkle {
-  from { opacity: 0.25; }
+  from { opacity: .25; }
   to { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .welcome-title {
+    font-size: 43px;
+  }
+
+  .welcome-message {
+    font-size: 12px;
+  }
+
+  .panel {
+    padding: 25px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="welcome-screen" id="welcomeScreen">
+<!-- WELCOME SCREEN -->
 
+<div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-star">✧</div>
 
   <h1 class="welcome-title">
@@ -268,67 +489,114 @@ textarea{height:110px;resize:vertical}
     ENTER THE UNIVERSE ✦
   </button>
 
-  <div class="welcome-footer">
-    WELCOMING 2027
-  </div>
-
+  <div class="welcome-footer">WELCOMING 2027</div>
 </div>
 
 <canvas id="sky"></canvas>
 
-<div class="glow one"></div><div class="glow two"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- HOMEPAGE -->
 
 <main>
-<nav>
- <div class="brand">✦ A THOUSAND WISHES</div>
- <div>2027</div>
-</nav>
+  <nav>
+    <div class="brand">✦ A THOUSAND WISHES</div>
+    <div>2027</div>
+  </nav>
 
-<section class="hero">
- <div class="star-symbol">✧</div>
- <div class="eyebrow">A new year · A new beginning</div>
- <h1>A Thousand<br><span>Wishes</span></h1>
- <p class="subtitle">
- Every star holds a wish. Every wish begins a new story.
- Let us fill the night sky with hopes, dreams and beautiful beginnings.
- </p>
- <div class="actions">
-  <button class="primary" onclick="openWish()">MAKE A WISH ✦</button>
-  <button class="secondary" onclick="window.location.href='explore.html'">
-  EXPLORE THE STARS
-</button>
- </div>
- <div class="hint">✧ &nbsp; TAP A STAR TO DISCOVER A WISH &nbsp; ✧</div>
-</section>
+  <section class="hero">
+    <div class="star-symbol">✧</div>
 
-<footer>MADE OF DREAMS · WELCOMING 2027</footer>
+    <div class="eyebrow">A new year · A new beginning</div>
+
+    <h1>A Thousand<br><span>Wishes</span></h1>
+
+    <p class="subtitle">
+      Every star holds a wish. Every wish begins a new story.
+      Let us fill the night sky with hopes, dreams and beautiful beginnings.
+    </p>
+
+    <div class="actions">
+      <button class="primary" onclick="openWish()">
+        MAKE A WISH ✦
+      </button>
+
+      <button class="secondary" onclick="window.location.href='explore.html'">
+        EXPLORE THE STARS
+      </button>
+    </div>
+
+    <div class="hint">
+      ✧ &nbsp; TAP A STAR TO DISCOVER A WISH &nbsp; ✧
+    </div>
+  </section>
+
+  <footer>MADE OF DREAMS · WELCOMING 2027</footer>
 </main>
 
+<!-- WISH MODAL -->
+
 <div class="modal" id="wishModal">
- <div class="panel">
-  <button class="close" onclick="closeModal()">×</button>
-  <h2 id="modalTitle">Make a wish</h2>
-  <p id="modalDescription">Leave a little hope in the universe. Your wish will become a star.</p>
-  <div id="wishForm">
-   <input id="visitorName" maxlength="35" placeholder="Your name (optional)">
-   <textarea id="wishText" maxlength="240" placeholder="Write your wish for 2027..." required></textarea>
-   <div id="message"></div>
-   <div class="panel-buttons">
-    <button class="primary" onclick="submitWish()">RELEASE MY WISH ✦</button>
-    <button class="secondary" onclick="closeModal()">CLOSE</button>
-   </div>
+  <div class="panel">
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <h2 id="modalTitle">Make a wish</h2>
+
+    <p id="modalDescription">
+      Leave a little hope in the universe. Your wish will become a star.
+    </p>
+
+    <div id="wishForm">
+      <input
+        id="visitorName"
+        maxlength="35"
+        placeholder="Your name (optional)"
+      >
+
+      <textarea
+        id="wishText"
+        maxlength="240"
+        placeholder="Write your wish for 2027..."
+        required
+      ></textarea>
+
+      <div id="message"></div>
+
+      <div class="panel-buttons">
+        <button class="primary" onclick="submitWish()">
+          RELEASE MY WISH ✦
+        </button>
+
+        <button class="secondary" onclick="closeModal()">
+          CLOSE
+        </button>
+      </div>
+    </div>
+
+    <div id="wishDisplay" style="display:none">
+      <p
+        id="displayText"
+        style="font:italic 25px 'Cormorant Garamond',serif;color:#f1dfb8"
+      ></p>
+
+      <p id="displayName"></p>
+
+      <button class="secondary" onclick="closeModal()">
+        BACK TO THE SKY
+      </button>
+    </div>
+
   </div>
-  <div id="wishDisplay" style="display:none">
-   <p id="displayText" style="font:italic 25px 'Cormorant Garamond',serif;color:#f1dfb8"></p>
-   <p id="displayName"></p>
-   <button class="secondary" onclick="closeModal()">BACK TO THE SKY</button>
-  </div>
- </div>
 </div>
 
 <script>
 
+/* SUPABASE CONNECTION */
+
 const SUPABASE_URL = "https://oafvebluabzpctgklwiu.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
 
 const API = SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
@@ -339,6 +607,8 @@ const headers = {
   "Content-Type": "application/json"
 };
 
+/* CANVAS SETUP */
+
 const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 
@@ -346,14 +616,28 @@ let stars = [];
 let wishStars = [];
 let wishes = [];
 
+/* BACKGROUND STARS */
+
 function resize() {
   canvas.width = innerWidth * devicePixelRatio;
   canvas.height = innerHeight * devicePixelRatio;
-  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+
+  ctx.setTransform(
+    devicePixelRatio,
+    0,
+    0,
+    devicePixelRatio,
+    0,
+    0
+  );
 
   stars = [];
 
-  for (let i = 0; i < Math.min(170, Math.floor(innerWidth * innerHeight / 5000)); i++) {
+  for (
+    let i = 0;
+    i < Math.min(170, Math.floor(innerWidth * innerHeight / 5000));
+    i++
+  ) {
     stars.push({
       x: Math.random() * innerWidth,
       y: Math.random() * innerHeight,
@@ -364,75 +648,98 @@ function resize() {
   }
 }
 
+/* EIGHT-POINTED STAR SHAPE */
+
+function drawEightPointStar(x, y, outerRadius, innerRadius) {
+  ctx.beginPath();
+
+  for (let i = 0; i < 16; i++) {
+    const angle = -Math.PI / 2 + i * Math.PI / 8;
+
+    const radius = i % 2 === 0
+      ? outerRadius
+      : innerRadius;
+
+    const px = x + Math.cos(angle) * radius;
+    const py = y + Math.sin(angle) * radius;
+
+    if (i === 0) {
+      ctx.moveTo(px, py);
+    } else {
+      ctx.lineTo(px, py);
+    }
+  }
+
+  ctx.closePath();
+  ctx.fill();
+}
+
+/* ADD A WISH STAR */
+
 function addWishStar(wish) {
   wishStars.push({
-    x: 20 + Math.random() * (innerWidth - 40),
-    y: 20 + Math.random() * (innerHeight - 40),
+    x: 20 + Math.random() * Math.max(1, innerWidth - 40),
+    y: 20 + Math.random() * Math.max(1, innerHeight - 40),
     wish,
-    alpha: 0
+    alpha: 0,
+    phase: Math.random() * Math.PI * 2
   });
 }
+
+/* ANIMATION */
 
 function draw() {
   ctx.clearRect(0, 0, innerWidth, innerHeight);
 
+  // Background twinkling stars
+
   stars.forEach(s => {
     s.a += s.speed;
+
+    const opacity = .25 + (Math.sin(s.a) + 1) * .3;
+
     ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
 
-for (let i = 0; i < 16; i++) {
-  const angle = -Math.PI / 2 + i * Math.PI / 8;
-  const radius = i % 2 === 0 ? 8 : 2.8;
-
-  const x = s.x + Math.cos(angle) * radius;
-  const y = s.y + Math.sin(angle) * radius;
-
-  if (i === 0) {
-    ctx.moveTo(x, y);
-  } else {
-    ctx.lineTo(x, y);
-  }
-}
-
-ctx.closePath();
-ctx.fill();
+    ctx.fillStyle = `rgba(238,220,177,${opacity})`;
+    ctx.fill();
   });
 
+  // Golden eight-pointed wish stars
+
   wishStars.forEach(s => {
-  s.alpha = Math.min(1, (s.alpha || 0) + 0.015);
+    s.alpha = Math.min(1, s.alpha + .015);
+    s.phase += .025;
 
-  ctx.save();
-  ctx.globalAlpha = s.alpha;
-  ctx.shadowBlur = 13;
-  ctx.shadowColor = "#f1d99b";
-  ctx.fillStyle = "#f4dba0";
-  ctx.beginPath();
+    const pulse = 1 + Math.sin(s.phase) * .12;
 
-for (let i = 0; i < 16; i++) {
-  const angle = -Math.PI / 2 + i * Math.PI / 8;
-  const radius = i % 2 === 0 ? 8 : 2.8;
+    ctx.save();
 
-  const x = s.x + Math.cos(angle) * radius;
-  const y = s.y + Math.sin(angle) * radius;
+    ctx.globalAlpha = s.alpha;
+    ctx.translate(s.x, s.y);
+    ctx.scale(pulse, pulse);
 
-  if (i === 0) {
-    ctx.moveTo(x, y);
-  } else {
-    ctx.lineTo(x, y);
-  }
-}
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = "#f1d99b";
+    ctx.fillStyle = "#f4dba0";
 
-ctx.closePath();
-ctx.fill();
-});
+    drawEightPointStar(0, 0, 9, 3.1);
+
+    ctx.restore();
+  });
+
   requestAnimationFrame(draw);
 }
 
+/* START CANVAS */
+
 resize();
 draw();
+
 addEventListener("resize", resize);
 
-// Load wishes from the shared database
+/* LOAD WISHES */
+
 async function loadWishes() {
   try {
     const response = await fetch(
@@ -440,7 +747,9 @@ async function loadWishes() {
       { headers }
     );
 
-    if (!response.ok) throw new Error(await response.text());
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
 
     const data = await response.json();
 
@@ -451,28 +760,39 @@ async function loadWishes() {
     }));
 
     wishStars = [];
+
     wishes.forEach(addWishStar);
 
   } catch (error) {
-    console.error(error);
+    console.error("Wish loading failed:", error);
+
     document.getElementById("message").textContent =
       "Unable to load wishes. Please try again later.";
   }
- async function checkForNewWishes() {
+}
+
+/* AUTOMATICALLY CHECK FOR NEW WISHES */
+
+async function checkForNewWishes() {
   try {
     const response = await fetch(
       API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=150",
       { headers }
     );
 
-    if (!response.ok) throw new Error(await response.text());
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
 
     const data = await response.json();
 
-    const knownIds = new Set(wishes.map(w => String(w.id)));
+    const knownIds = new Set(
+      wishes.map(w => String(w.id))
+    );
 
     data.reverse().forEach(item => {
       if (!knownIds.has(String(item.id))) {
+
         const newWish = {
           id: item.id,
           text: item.wish,
@@ -489,11 +809,7 @@ async function loadWishes() {
   }
 }
 
-setInterval(checkForNewWishes, 15000);
-} 
-
-
-// ENTER THE UNIVERSE
+/* WELCOME SCREEN */
 
 function enterUniverse() {
   document
@@ -501,9 +817,11 @@ function enterUniverse() {
     .classList.add("hidden");
 }
 
-// Click a star
+/* CLICK A WISH STAR */
+
 canvas.addEventListener("click", e => {
   const rect = canvas.getBoundingClientRect();
+
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
 
@@ -512,52 +830,80 @@ canvas.addEventListener("click", e => {
 
   wishStars.forEach(s => {
     const d = Math.hypot(s.x - x, s.y - y);
+
     if (d < distance) {
       distance = d;
       nearest = s;
     }
   });
 
-  if (nearest) showWish(nearest.wish);
+  if (nearest) {
+    showWish(nearest.wish);
+  }
 });
+
+/* OPEN WISH FORM */
 
 function openWish() {
   document.getElementById("wishForm").style.display = "block";
   document.getElementById("wishDisplay").style.display = "none";
+
   document.getElementById("modalTitle").textContent = "Make a wish";
+
   document.getElementById("modalDescription").textContent =
     "Leave a little hope in the universe. Your wish will become a star.";
+
   document.getElementById("message").textContent = "";
+
   document.getElementById("wishModal").classList.add("show");
 }
+
+/* DISPLAY A WISH */
 
 function showWish(wish) {
   document.getElementById("wishForm").style.display = "none";
   document.getElementById("wishDisplay").style.display = "block";
-  document.getElementById("modalTitle").textContent = "A wish from the universe";
+
+  document.getElementById("modalTitle").textContent =
+    "A wish from the universe";
+
   document.getElementById("modalDescription").textContent =
     "Someone left this little light in the sky.";
-  document.getElementById("displayText").textContent = "“" + wish.text + "”";
+
+  document.getElementById("displayText").textContent =
+    "“" + wish.text + "”";
+
   document.getElementById("displayName").textContent =
     "— " + (wish.name || "Anonymous");
+
   document.getElementById("wishModal").classList.add("show");
 }
+
+/* RANDOM WISH */
 
 function showRandomWish() {
   if (!wishes.length) {
     alert("No wishes available yet. Be the first to make one!");
     return;
   }
+
   showWish(wishes[Math.floor(Math.random() * wishes.length)]);
 }
+
+/* CLOSE MODAL */
 
 function closeModal() {
   document.getElementById("wishModal").classList.remove("show");
 }
 
+/* SUBMIT A WISH */
+
 async function submitWish() {
   const text = document.getElementById("wishText").value.trim();
-  const name = document.getElementById("visitorName").value.trim() || "Anonymous";
+
+  const name =
+    document.getElementById("visitorName").value.trim() || "Anonymous";
+
   const message = document.getElementById("message");
 
   if (!text) {
@@ -571,22 +917,29 @@ async function submitWish() {
   }
 
   const button = document.querySelector("#wishForm .primary");
+
   button.disabled = true;
   button.textContent = "SENDING...";
 
   try {
     const response = await fetch(API, {
       method: "POST",
-      headers: { ...headers, Prefer: "return=representation" },
+      headers: {
+        ...headers,
+        Prefer: "return=representation"
+      },
       body: JSON.stringify({
         visitor_name: name,
         wish: text
       })
     });
 
-    if (!response.ok) throw new Error(await response.text());
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
 
     const result = await response.json();
+
     const saved = {
       id: result[0].id,
       text: result[0].wish,
@@ -594,6 +947,7 @@ async function submitWish() {
     };
 
     wishes.unshift(saved);
+
     addWishStar(saved);
 
     document.getElementById("wishText").value = "";
@@ -603,19 +957,31 @@ async function submitWish() {
 
   } catch (error) {
     console.error(error);
-    message.textContent = "Could not save your wish: " + error.message;
+
+    message.textContent =
+      "Could not save your wish: " + error.message;
+
   } finally {
     button.disabled = false;
     button.textContent = "RELEASE MY WISH ✦";
   }
 }
 
+/* CLOSE MODAL WHEN TAPPING OUTSIDE */
+
 document.getElementById("wishModal").addEventListener("click", e => {
-  if (e.target.id === "wishModal") closeModal();
+  if (e.target.id === "wishModal") {
+    closeModal();
+  }
 });
+
+/* INITIAL LOAD AND AUTOMATIC REFRESH */
 
 loadWishes();
 
+setInterval(checkForNewWishes, 15000);
+
 </script>
+
 </body>
 </html>
