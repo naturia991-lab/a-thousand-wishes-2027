@@ -176,11 +176,13 @@ button:disabled{
  }
 }
 
+
 .wish-sky{
  position:relative;
  width:100%;
- min-height:380px;
- margin:25px auto;
+ height:320px;
+ min-height:320px;
+ margin:20px auto;
  overflow:hidden;
  border-radius:20px;
  background:radial-gradient(
@@ -192,19 +194,28 @@ button:disabled{
 
 .wish-star{
  position:absolute;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:44px;
+ height:44px;
  border:none;
  background:transparent;
  color:#f5d68f;
- font-size:35px;
- padding:8px;
+ font-size:29px;
+ line-height:1;
+ padding:0;
  margin:0;
+ transform:translate(-50%,-50%);
  cursor:pointer;
+ touch-action:manipulation;
  text-shadow:
   0 0 8px #f8dfa5,
   0 0 20px #d7a94e,
   0 0 35px #b88b4a;
  animation:wishTwinkle 2.8s infinite alternate;
 }
+
 
 @keyframes wishTwinkle{
  from{
