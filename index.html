@@ -1050,7 +1050,8 @@ textarea {
 
 const SUPABASE_URL = "https://oafvebluabzpctgklwiu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
-  /* PERSONAL UNIVERSE ACCESS RECOVERY */
+  
+/* PERSONAL UNIVERSE ACCESS RECOVERY */
 
 const SAVED_UNIVERSE_KEY = "thousand_wishes_saved_universe";
 
@@ -1069,17 +1070,71 @@ function getSavedUniverse() {
     }
 
     return null;
-
   } catch (error) {
     console.warn("Saved universe could not be read:", error);
     return null;
   }
 }
 
+/* CHECK WHETHER THE SAVED UNIVERSE STILL EXISTS */
+
+async function verifySavedUniverse() {
+  const saved = getSavedUniverse();
+
+  if (!saved) return false;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_universe_by_owner_token",
+      {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          p_owner_token: saved.owner_token
+        }),
+        cache: "no-store",
+        signal: controller.signal
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not verify saved universe.");
+    }
+
+    const result = await response.json();
+
+    if (!Array.isArray(result)) {
+      throw new Error("Unexpected server response.");
+    }
+
+    if (result.length === 0) {
+      localStorage.removeItem(SAVED_UNIVERSE_KEY);
+      updatePersonalUniverseButton();
+      return false;
+    }
+
+    return true;
+
+  } catch (error) {
+    console.warn("Universe verification unavailable:", error);
+    return null;
+
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 /* UPDATE THE EXISTING BUTTON */
 
 function updatePersonalUniverseButton() {
-
   const button = document.getElementById("createUniverseButton");
   if (!button) return;
 
@@ -1090,29 +1145,50 @@ function updatePersonalUniverseButton() {
     : "CREATE YOUR UNIVERSE ✨";
 }
 
-/* OPEN THE EXISTING OR CREATE A NEW UNIVERSE */
+/* VERIFY SAVED ACCESS WHEN THE HOMEPAGE LOADS */
 
-function openPersonalUniverse() {
+async function checkPersonalUniverseAccess() {
+  updatePersonalUniverseButton();
 
-  const saved = getSavedUniverse();
-
-  if (saved) {
-
-    window.location.href =
-      "personal.html?owner=" +
-      encodeURIComponent(saved.owner_token);
-
-  } else {
-
-    window.location.href = "personal.html";
-
+  if (getSavedUniverse()) {
+    await verifySavedUniverse();
   }
 
+  updatePersonalUniverseButton();
+}
+
+/* OPEN THE EXISTING OR CREATE A NEW UNIVERSE */
+
+async function openPersonalUniverse() {
+  const saved = getSavedUniverse();
+
+  if (!saved) {
+    window.location.href = "personal.html";
+    return;
+  }
+
+  const button = document.getElementById("createUniverseButton");
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "CHECKING YOUR UNIVERSE...";
+  }
+
+  const valid = await verifySavedUniverse();
+
+  if (valid === false) {
+    window.location.href = "personal.html";
+    return;
+  }
+
+  window.location.href =
+    "personal.html?owner=" +
+    encodeURIComponent(saved.owner_token);
 }
 
 /* CHECK WHEN THE HOMEPAGE LOADS */
 
-updatePersonalUniverseButton();
+checkPersonalUniverseAccess();
 
 const API = SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
 
