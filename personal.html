@@ -434,6 +434,15 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
   COPY PRIVATE OWNER LINK 🔐
 </button>
 
+   <button type="button"
+  id="refreshDashboardButton"
+  class="secondary"
+  onclick="refreshOwnerDashboard()">
+  ↻ REFRESH DASHBOARD
+</button>
+
+<p class="status" id="dashboardRefreshStatus"></p>
+
 <p class="small">
   Keep this link secret. Anyone with it can access your private universe.
 </p>
@@ -1306,7 +1315,45 @@ async function loadOwnerSharingDetails() {
   }
 }
 /* COPY PRIVATE OWNER ACCESS LINK */
+/* REFRESH PRIVATE OWNER DASHBOARD */
 
+async function refreshOwnerDashboard() {
+
+  const button =
+    document.getElementById("refreshDashboardButton");
+
+  const status =
+    document.getElementById("dashboardRefreshStatus");
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+  button.textContent = "REFRESHING... ✨";
+  status.textContent = "Updating your universe...";
+
+  try {
+
+    await loadOwnerWishes();
+    await loadOwnerSharingDetails();
+
+    status.textContent =
+      "Refresh finished. Your universe has been checked. ✨";
+
+  } catch (error) {
+
+    status.textContent =
+      "Unable to refresh. Please try again.";
+
+    console.error("Dashboard refresh:", error);
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "↻ REFRESH DASHBOARD";
+
+  }
+
+}
 async function copyPrivateOwnerLink() {
 
   const privateLink =
