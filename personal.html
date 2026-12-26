@@ -1397,6 +1397,28 @@ async function loadOwnerSharingDetails() {
   }
 }
 /* COPY PRIVATE OWNER ACCESS LINK */
+
+ /* UPDATE DASHBOARD LAST-CHECKED TIME */
+
+function updateDashboardLastUpdated() {
+
+  const element =
+    document.getElementById("dashboardLastUpdated");
+
+  if (!element) return;
+
+  element.textContent =
+    new Date().toLocaleString("en-LK", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+      timeZone: "Asia/Colombo"
+    }) + " (Sri Lanka time)";
+
+}
 /* REFRESH PRIVATE OWNER DASHBOARD */
 
 async function refreshOwnerDashboard() {
