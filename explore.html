@@ -1064,26 +1064,38 @@ function createStar(item) {
     innerWidth - margin * 2
   );
 
-  const usableHeight = Math.max(
-    1,
-    innerHeight - topSpace - bottomSpace
+  
+// Expand the universe as more wishes are added.
+const columns = Math.max(2, Math.floor(usableWidth / 85));
+const requiredRows = Math.ceil((stars.length + 1) / columns);
+
+const universeHeight = Math.max(
+  innerHeight,
+  topSpace + bottomSpace + requiredRows * 110
+);
+
+document.body.style.minHeight = universeHeight + "px";
+
+const usableHeight = Math.max(
+  1,
+  universeHeight - topSpace - bottomSpace
+);
+
+let x, y;
+let suitable = false;
+
+for (let attempt = 0; attempt < 200; attempt++) {
+
+  x = margin + random() * usableWidth;
+  y = topSpace + random() * usableHeight;
+
+  suitable = stars.every(s =>
+    Math.hypot(s.x - x, s.y - y) >= 75
   );
 
-  let x, y;
-  let suitable = false;
+  if (suitable) break;
 
-  for (let attempt = 0; attempt < 200; attempt++) {
-
-    x = margin + random() * usableWidth;
-    y = topSpace + random() * usableHeight;
-
-    suitable = stars.every(s =>
-      Math.hypot(s.x - x, s.y - y) >= 75
-    );
-
-    if (suitable) break;
-
-  }
+}
 
   stars.push({
 
