@@ -663,7 +663,15 @@ async function generatePoster(){
 
  /* Place QR inside the existing blank wooden sign.
     The original wooden sign and its wording remain untouched. */
- ctx.drawImage(qrSource,790,790,195,195);
+/* Slightly smaller QR code, tilted to match the wooden sign */
+ctx.save();
+
+ctx.translate(887.5, 887.5);
+ctx.rotate(4 * Math.PI / 180); // 4° clockwise
+
+ctx.drawImage(qrSource, -90, -90, 180, 180);
+
+ctx.restore();
 
  return canvas;
 }
