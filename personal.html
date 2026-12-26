@@ -325,6 +325,193 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
   margin-top: 8px !important;
   padding-top: 8px !important;
 }
+
+ 
+/* =====================================
+   3D GALAXY GLOBE — SKY OF WISHES
+===================================== */
+
+.galaxy-stage {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: 370px;
+  margin: 22px auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.galaxy-globe {
+  position: relative;
+  width: min(76vw, 290px);
+  height: min(76vw, 290px);
+  max-width: 290px;
+  max-height: 290px;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 32% 25%,
+      rgba(255,255,255,.3), transparent 13%),
+    radial-gradient(circle at 35% 30%,
+      #7656a8 0%, #30265f 38%,
+      #11152f 72%, #080b1d 100%);
+  border: 2px solid rgba(221,194,255,.8);
+  box-shadow:
+    inset -18px -15px 35px rgba(0,0,0,.65),
+    inset 10px 8px 24px rgba(255,255,255,.17),
+    0 0 18px rgba(164,115,255,.55),
+    0 0 48px rgba(126,83,220,.35);
+  transform-style: preserve-3d;
+  animation: galaxyFloat 5s ease-in-out infinite;
+}
+
+.galaxy-globe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(115deg,
+      rgba(255,255,255,.2),
+      transparent 30%,
+      transparent 70%,
+      rgba(0,0,0,.3));
+}
+
+.galaxy-nebula {
+  position: absolute;
+  inset: -15%;
+  z-index: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 30% 40%,
+      rgba(216,139,255,.5), transparent 35%),
+    radial-gradient(ellipse at 70% 65%,
+      rgba(87,117,255,.4), transparent 40%),
+    radial-gradient(ellipse at 50% 50%,
+      rgba(255,205,119,.18), transparent 55%);
+  filter: blur(12px);
+  animation: nebulaDrift 12s ease-in-out infinite alternate;
+}
+
+.galaxy-globe .wish-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.galaxy-globe .wish-star {
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+}
+
+.galaxy-globe .wish-star::before {
+  width: 18px;
+  height: 18px;
+}
+
+.galaxy-count {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: 94px;
+  height: 94px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: #ffe5a6;
+  font-size: 27px;
+  font-weight: bold;
+  text-shadow: 0 0 14px #ffd778;
+  background: radial-gradient(circle,
+    rgba(255,224,157,.22),
+    rgba(28,20,65,.65) 72%);
+  border: 1px solid rgba(255,220,151,.45);
+  box-shadow: 0 0 22px rgba(255,201,105,.25);
+  pointer-events: none;
+}
+
+.galaxy-orbit {
+  position: absolute;
+  z-index: 5;
+  width: min(94vw, 350px);
+  height: 105px;
+  border: 2px solid rgba(255,207,119,.72);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(255,190,87,.45);
+}
+
+.orbit-one {
+  transform: rotate(-17deg);
+}
+
+.orbit-two {
+  width: min(88vw, 325px);
+  height: 135px;
+  border-color: rgba(184,151,255,.48);
+  transform: rotate(25deg);
+}
+
+.galaxy-base {
+  position: absolute;
+  z-index: 1;
+  bottom: 19px;
+  width: 190px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg, #79502f, #f1d18a, #8a5b35
+  );
+  box-shadow:
+    0 7px 16px rgba(0,0,0,.55),
+    0 0 18px rgba(255,202,117,.3);
+}
+
+@keyframes galaxyFloat {
+  0%, 100% { transform: translateY(0) rotateX(2deg); }
+  50% { transform: translateY(-9px) rotateX(-2deg); }
+}
+
+@keyframes nebulaDrift {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(12deg) scale(1.12); }
+}
+
+@media (max-width: 380px) {
+  .galaxy-stage {
+    height: 330px;
+  }
+
+  .galaxy-base {
+    bottom: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-globe,
+  .galaxy-nebula {
+    animation: none;
+  }
+}
+
 </style>
 </head>
 
