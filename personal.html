@@ -590,6 +590,50 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
   }
 }
 
+/* =====================================
+   INDIVIDUAL GALAXY STAR PERSONALITY
+===================================== */
+
+/* Different natural brightness levels */
+.galaxy-globe .wish-star:nth-child(4n)::before {
+  filter:
+    brightness(1.3)
+    drop-shadow(0 0 5px #fff4ce)
+    drop-shadow(0 0 13px #ffd77c);
+}
+
+.galaxy-globe .wish-star:nth-child(5n)::before {
+  filter:
+    brightness(0.85)
+    drop-shadow(0 0 4px #d9c5ff)
+    drop-shadow(0 0 12px #987aff);
+}
+
+/* Gentle glow when a star is touched */
+.galaxy-globe .wish-star:active::before {
+  animation: none;
+  transform: scale(1.55);
+  opacity: 1;
+  filter:
+    brightness(1.5)
+    drop-shadow(0 0 7px #ffffff)
+    drop-shadow(0 0 18px #ffe29a)
+    drop-shadow(0 0 30px #b78aff);
+}
+
+/* Keyboard accessibility */
+.galaxy-globe .wish-star:focus-visible {
+  outline: 2px solid #ffe5a6;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-globe .wish-star:active::before {
+    transform: none;
+  }
+}
+
 </style>
 </head>
 
