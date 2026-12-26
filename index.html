@@ -29,9 +29,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -107,7 +105,7 @@ nav {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 45px 20px 90px;
+  padding: 45px 20px 65px;
 }
 
 .eyebrow {
@@ -124,13 +122,7 @@ nav {
   line-height: .85;
   letter-spacing: 3px;
   margin: 0 0 22px;
-  background: linear-gradient(
-    135deg,
-    #f5e5bd 0%,
-    #d9b66f 45%,
-    #f4dfaa 70%,
-    #b9914e 100%
-  );
+  background: linear-gradient(135deg,#f5e5bd 0%,#d9b66f 45%,#f4dfaa 70%,#b9914e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -139,12 +131,8 @@ nav {
 }
 
 @keyframes yearGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 12px #d9b66f22);
-  }
-  50% {
-    filter: drop-shadow(0 0 25px #d9b66f55);
-  }
+  0%,100% { filter: drop-shadow(0 0 12px #d9b66f22); }
+  50% { filter: drop-shadow(0 0 25px #d9b66f55); }
 }
 
 h1 {
@@ -207,12 +195,8 @@ button {
 }
 
 @keyframes goldenGlow {
-  0%, 100% {
-    box-shadow: 0 0 12px #ddc18a44, 0 0 22px #ddc18a22;
-  }
-  50% {
-    box-shadow: 0 0 18px #ddc18a88, 0 0 32px #ddc18a44;
-  }
+  0%,100% { box-shadow: 0 0 12px #ddc18a44,0 0 22px #ddc18a22; }
+  50% { box-shadow: 0 0 18px #ddc18a88,0 0 32px #ddc18a44; }
 }
 
 .secondary {
@@ -231,7 +215,7 @@ button {
 }
 
 .hint {
-  margin-top: 55px;
+  margin-top: 45px;
   font-size: 11px;
   letter-spacing: 2px;
   color: #89899e;
@@ -250,6 +234,144 @@ footer {
   letter-spacing: 2px;
   color: #77788d;
   border-top: 1px solid #ffffff12;
+}
+
+/* THOUSAND WISHES CHALLENGE */
+
+.challenge {
+  width: min(90%, 570px);
+  margin: 0 auto 65px;
+  padding: 30px 25px 28px;
+  text-align: center;
+  background: linear-gradient(145deg,#11182d99,#0a102399);
+  border: 1px solid #d9bd822b;
+  box-shadow: 0 15px 55px #0004, inset 0 0 35px #d9bd8208;
+  position: relative;
+  overflow: hidden;
+}
+
+.challenge::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: #d9bd82;
+  filter: blur(100px);
+  opacity: .07;
+  top: -150px;
+  left: calc(50% - 120px);
+  pointer-events: none;
+}
+
+.challenge-kicker {
+  color: #d9bd82;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.challenge h2 {
+  font: 400 clamp(27px,6vw,39px) 'Cormorant Garamond',serif;
+  color: #f4e7c8;
+  margin: 12px 0 7px;
+}
+
+.challenge-description {
+  color: #aaaec1;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 auto 22px;
+  max-width: 370px;
+}
+
+.challenge-number {
+  font: 500 clamp(35px,9vw,49px) 'Cormorant Garamond',serif;
+  color: #e9d09c;
+  text-shadow: 0 0 20px #d9bd8233;
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.challenge-number small {
+  font: 400 16px 'DM Sans',sans-serif;
+  color: #8d91a8;
+  letter-spacing: 1px;
+}
+
+.challenge-caption {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #9998ac;
+  margin: 4px 0 22px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 20px;
+  background: #ffffff12;
+  overflow: hidden;
+  border: 1px solid #ffffff12;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#a9854c,#e8d09b,#fff0c8);
+  box-shadow: 0 0 12px #e8c77b99;
+  transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #85869d;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-top: 9px;
+}
+
+.constellation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  max-width: 330px;
+  margin: 25px auto 20px;
+  min-height: 35px;
+}
+
+.constellation-star {
+  color: #454a66;
+  font-size: 17px;
+  transition: color .8s, text-shadow .8s, transform .8s;
+}
+
+.constellation-star.active {
+  color: #f1d99b;
+  text-shadow: 0 0 7px #f1d99b,0 0 18px #eac36d;
+  animation: constellationPulse 3s ease-in-out infinite;
+}
+
+@keyframes constellationPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.challenge-footer {
+  color: #b0adbd;
+  font: italic 18px 'Cormorant Garamond',serif;
+  margin: 0;
+}
+
+.challenge-status {
+  font-size: 10px;
+  color: #888ba1;
+  margin: 13px 0 0;
+  min-height: 15px;
 }
 
 /* WISH MODAL */
@@ -291,18 +413,12 @@ footer {
 }
 
 @keyframes wishReveal {
-  from {
-    opacity: 0;
-    transform: scale(.92) translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  from { opacity: 0; transform: scale(.92) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .panel h2 {
-  font: 400 36px 'Cormorant Garamond', serif;
+  font: 400 36px 'Cormorant Garamond',serif;
   margin: 0 0 8px;
   color: #ead5a5;
 }
@@ -313,21 +429,19 @@ footer {
   color: #aeb0c3;
 }
 
-input, textarea {
+input,textarea {
   width: 100%;
   margin-top: 12px;
   padding: 14px;
   background: #080d1c;
   border: 1px solid #ffffff25;
   color: white;
-  font: 14px 'DM Sans', sans-serif;
+  font: 14px 'DM Sans',sans-serif;
   border-radius: 2px;
   outline: none;
 }
 
-input:focus, textarea:focus {
-  border-color: #d9bd82;
-}
+input:focus,textarea:focus { border-color: #d9bd82; }
 
 textarea {
   height: 110px;
@@ -340,9 +454,7 @@ textarea {
   margin-top: 17px;
 }
 
-.panel-buttons button {
-  flex: 1;
-}
+.panel-buttons button { flex: 1; }
 
 .close {
   float: right;
@@ -369,7 +481,7 @@ textarea {
 
 .light-count {
   color: #e6d3a9;
-  font: 500 19px 'Cormorant Garamond', serif;
+  font: 500 19px 'Cormorant Garamond',serif;
   margin: 0 0 13px;
 }
 
@@ -383,7 +495,7 @@ textarea {
   max-width: 270px;
   padding: 13px 18px;
   color: #f2dcae;
-  background: linear-gradient(135deg, #28203a, #171b35);
+  background: linear-gradient(135deg,#28203a,#171b35);
   border: 1px solid #d9bd8270;
   border-radius: 30px;
   font-size: 11px;
@@ -410,9 +522,7 @@ textarea {
   text-shadow: 0 0 10px #f0a9a9;
 }
 
-.light-button.lit .heart {
-  animation: heartPulse .7s ease;
-}
+.light-button.lit .heart { animation: heartPulse .7s ease; }
 
 @keyframes heartPulse {
   0% { transform: scale(1); }
@@ -439,17 +549,9 @@ textarea {
 }
 
 @keyframes lightFloat {
-  0% {
-    opacity: 0;
-    transform: translateY(10px) scale(.5) rotate(0);
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-85px) scale(1.4) rotate(35deg);
-  }
+  0% { opacity: 0; transform: translateY(10px) scale(.5) rotate(0); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-85px) scale(1.4) rotate(35deg); }
 }
 
 /* NEW YEAR WELCOME SCREEN */
@@ -458,12 +560,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: radial-gradient(
-    ellipse at center,
-    #111b38 0%,
-    #080e22 48%,
-    #02040d 100%
-  );
+  background: radial-gradient(ellipse at center,#111b38 0%,#080e22 48%,#02040d 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -471,7 +568,7 @@ textarea {
   text-align: center;
   padding: 25px 20px;
   overflow: hidden;
-  transition: opacity 1.4s ease, visibility 1.4s ease;
+  transition: opacity 1.4s ease,visibility 1.4s ease;
 }
 
 .welcome-screen.hidden {
@@ -487,71 +584,35 @@ textarea {
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(2px 2px at 10% 20%, #f5dfad 70%, transparent),
-    radial-gradient(1.5px 1.5px at 25% 75%, #ffffff 70%, transparent),
-    radial-gradient(2px 2px at 45% 15%, #e9d4a0 70%, transparent),
-    radial-gradient(1px 1px at 65% 60%, #ffffff 70%, transparent),
-    radial-gradient(2px 2px at 80% 30%, #f5dfad 70%, transparent),
-    radial-gradient(1.5px 1.5px at 90% 80%, #ffffff 70%, transparent);
+    radial-gradient(2px 2px at 10% 20%,#f5dfad 70%,transparent),
+    radial-gradient(1.5px 1.5px at 25% 75%,#ffffff 70%,transparent),
+    radial-gradient(2px 2px at 45% 15%,#e9d4a0 70%,transparent),
+    radial-gradient(1px 1px at 65% 60%,#ffffff 70%,transparent),
+    radial-gradient(2px 2px at 80% 30%,#f5dfad 70%,transparent),
+    radial-gradient(1.5px 1.5px at 90% 80%,#ffffff 70%,transparent);
   background-size: 100% 100%;
   animation: starTwinkle 4s ease-in-out infinite alternate;
 }
 
-.welcome-screen > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* GLOWING DECORATIVE STARS */
+.welcome-screen > * { position: relative; z-index: 1; }
 
 .welcome-screen .glow-star {
   position: absolute;
   color: #f5dfad;
   pointer-events: none;
   z-index: 1;
-  text-shadow:
-    0 0 6px #f5dfad,
-    0 0 15px #eac36d,
-    0 0 30px #eac36d;
+  text-shadow: 0 0 6px #f5dfad,0 0 15px #eac36d,0 0 30px #eac36d;
   animation: floatingStar 3s ease-in-out infinite;
 }
 
-.glow-star.star-one {
-  top: 16%;
-  left: 15%;
-  font-size: 22px;
-}
-
-.glow-star.star-two {
-  top: 25%;
-  right: 13%;
-  font-size: 16px;
-  animation-delay: .8s;
-}
-
-.glow-star.star-three {
-  bottom: 24%;
-  left: 12%;
-  font-size: 18px;
-  animation-delay: 1.4s;
-}
-
-.glow-star.star-four {
-  bottom: 18%;
-  right: 16%;
-  font-size: 23px;
-  animation-delay: .5s;
-}
+.glow-star.star-one { top: 16%; left: 15%; font-size: 22px; }
+.glow-star.star-two { top: 25%; right: 13%; font-size: 16px; animation-delay: .8s; }
+.glow-star.star-three { bottom: 24%; left: 12%; font-size: 18px; animation-delay: 1.4s; }
+.glow-star.star-four { bottom: 18%; right: 16%; font-size: 23px; animation-delay: .5s; }
 
 @keyframes floatingStar {
-  0%, 100% {
-    opacity: .35;
-    transform: scale(.8);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.25);
-  }
+  0%,100% { opacity: .35; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.25); }
 }
 
 .welcome-star {
@@ -566,19 +627,13 @@ textarea {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: 'Bodoni Moda', serif;
-  font-size: clamp(100px, 27vw, 165px);
+  font-family: 'Bodoni Moda',serif;
+  font-size: clamp(100px,27vw,165px);
   font-weight: 600;
   line-height: .78;
   letter-spacing: 3px;
   margin: 0 0 32px;
-  background: linear-gradient(
-    135deg,
-    #f5e5bd 0%,
-    #d9b66f 45%,
-    #f4dfaa 70%,
-    #b9914e 100%
-  );
+  background: linear-gradient(135deg,#f5e5bd 0%,#d9b66f 45%,#f4dfaa 70%,#b9914e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -586,12 +641,10 @@ textarea {
   animation: yearGlow 4s ease-in-out infinite;
 }
 
-.welcome-year span {
-  display: block;
-}
+.welcome-year span { display: block; }
 
 .welcome-title {
-  font: 500 clamp(29px, 7vw, 43px) 'Cormorant Garamond', serif;
+  font: 500 clamp(29px,7vw,43px) 'Cormorant Garamond',serif;
   color: #f8f0dc;
   letter-spacing: 3px;
   line-height: 1.15;
@@ -614,7 +667,7 @@ textarea {
   border: 1px solid #c7a96c;
   color: #ead5a5;
   padding: 17px 34px;
-  font: 12px 'DM Sans', sans-serif;
+  font: 12px 'DM Sans',sans-serif;
   letter-spacing: 3px;
   transition: .35s;
   animation: welcomeRise 2.6s ease both;
@@ -627,25 +680,13 @@ textarea {
 }
 
 @keyframes welcomeGlow {
-  0%, 100% {
-    transform: scale(1);
-    opacity: .7;
-  }
-  50% {
-    transform: scale(1.18);
-    opacity: 1;
-  }
+  0%,100% { transform: scale(1); opacity: .7; }
+  50% { transform: scale(1.18); opacity: 1; }
 }
 
 @keyframes welcomeRise {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes starTwinkle {
@@ -653,64 +694,23 @@ textarea {
   to { opacity: 1; }
 }
 
-@media (max-width: 480px) {
-  .hero {
-    padding-top: 35px;
-  }
-
-  .hero-year {
-    font-size: clamp(85px, 23vw, 115px);
-    margin-bottom: 20px;
-  }
-
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: 3px;
-  }
-
-  .panel {
-    padding: 25px 20px;
-  }
-
-  .welcome-star {
-    font-size: 34px;
-    margin-bottom: 22px;
-  }
-
-  .welcome-year {
-    font-size: clamp(105px, 29vw, 135px);
-    margin-bottom: 28px;
-  }
-
-  .welcome-title {
-    font-size: 32px;
-    letter-spacing: 2px;
-  }
-
-  .welcome-message {
-    font-size: 13px;
-    margin: 17px 0 30px;
-  }
-
-  .enter-button {
-    padding: 16px 27px;
-    font-size: 11px;
-    letter-spacing: 2px;
-  }
-
-  .actions {
-    width: 100%;
-    max-width: 340px;
-    flex-direction: column;
-  }
-
-  .actions button {
-    width: 100%;
-  }
+@media (max-width:480px) {
+  .hero { padding-top: 35px; }
+  .hero-year { font-size: clamp(85px,23vw,115px); margin-bottom: 20px; }
+  .eyebrow { font-size: 10px; letter-spacing: 3px; }
+  .panel { padding: 25px 20px; }
+  .welcome-star { font-size: 34px; margin-bottom: 22px; }
+  .welcome-year { font-size: clamp(105px,29vw,135px); margin-bottom: 28px; }
+  .welcome-title { font-size: 32px; letter-spacing: 2px; }
+  .welcome-message { font-size: 13px; margin: 17px 0 30px; }
+  .enter-button { padding: 16px 27px; font-size: 11px; letter-spacing: 2px; }
+  .actions { width: 100%; max-width: 340px; flex-direction: column; }
+  .actions button { width: 100%; }
+  .challenge { padding: 27px 19px; margin-bottom: 45px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
@@ -721,15 +721,11 @@ textarea {
 
 <body>
 
-<!-- NEW YEAR WELCOME SCREEN -->
-
 <div class="welcome-screen" id="welcomeScreen">
-
   <div class="glow-star star-one">✦</div>
   <div class="glow-star star-two">✧</div>
   <div class="glow-star star-three">✦</div>
   <div class="glow-star star-four">✧</div>
-
   <div class="welcome-star">✧</div>
 
   <div class="welcome-year">
@@ -737,9 +733,7 @@ textarea {
     <span>27</span>
   </div>
 
-  <h1 class="welcome-title">
-    HAPPY NEW YEAR
-  </h1>
+  <h1 class="welcome-title">HAPPY NEW YEAR</h1>
 
   <p class="welcome-message">
     One universe of wishes.<br>
@@ -750,15 +744,12 @@ textarea {
   <button class="enter-button" onclick="enterUniverse()">
     ENTER THE UNIVERSE ✦
   </button>
-
 </div>
 
 <canvas id="sky"></canvas>
 
 <div class="glow one"></div>
 <div class="glow two"></div>
-
-<!-- HOMEPAGE -->
 
 <main>
 
@@ -770,9 +761,7 @@ textarea {
   <section class="hero">
 
     <div class="star-symbol">✧</div>
-
     <div class="hero-year">2027</div>
-
     <div class="eyebrow">A new year · A new beginning</div>
 
     <h1>A Thousand<br><span>Wishes</span></h1>
@@ -788,18 +777,15 @@ textarea {
         MAKE A WISH ✦
       </button>
 
-      <button class="secondary"
-        onclick="window.location.href='explore.html'">
+      <button class="secondary" onclick="window.location.href='explore.html'">
         EXPLORE THE STARS
       </button>
 
-      <button class="secondary"
-        onclick="showRandomWish()">
+      <button class="secondary" onclick="showRandomWish()">
         DISCOVER A RANDOM WISH ✨
       </button>
 
-      <button class="secondary"
-        onclick="window.location.href='personal.html'">
+      <button class="secondary" onclick="window.location.href='personal.html'">
         CREATE YOUR UNIVERSE ✨
       </button>
 
@@ -808,6 +794,68 @@ textarea {
     <div class="hint">
       ✧ &nbsp; TAP A STAR TO DISCOVER A WISH &nbsp; ✧
     </div>
+
+  </section>
+
+  <!-- THOUSAND WISHES CHALLENGE -->
+
+  <section class="challenge">
+
+    <div class="challenge-kicker">A COMMUNITY OF DREAMERS</div>
+
+    <h2>The Thousand Wishes Challenge</h2>
+
+    <p class="challenge-description">
+      One wish at a time. One thousand dreams together.
+      Every wish brings our universe a little closer.
+    </p>
+
+    <div class="challenge-number">
+      <span id="wishTotal">—</span>
+      <small> / 1,000</small>
+    </div>
+
+    <div class="challenge-caption">WISHES SHARED WITH THE UNIVERSE</div>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Progress towards one thousand wishes"
+      aria-valuemin="0"
+      aria-valuemax="1000"
+      aria-valuenow="0"
+      id="challengeProgress"
+    >
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="progress-labels">
+      <span>THE JOURNEY BEGINS</span>
+      <span>1,000 WISHES</span>
+    </div>
+
+    <div class="constellation" id="challengeStars" aria-hidden="true">
+      <span class="constellation-star">✦</span>
+      <span class="constellation-star">✧</span>
+      <span class="constellation-star">✦</span>
+      <span class="constellation-star">✧</span>
+      <span class="constellation-star">✦</span>
+      <span class="constellation-star">✧</span>
+      <span class="constellation-star">✦</span>
+      <span class="constellation-star">✧</span>
+      <span class="constellation-star">✦</span>
+      <span class="constellation-star">✧</span>
+      <span class="constellation-star">✦</span>
+      <span class="constellation-star">✧</span>
+    </div>
+
+    <p class="challenge-footer">
+      A thousand beautiful beginnings. An endless universe of possibilities.
+    </p>
+
+    <p class="challenge-status" id="challengeStatus">
+      Gathering wishes from across the universe...
+    </p>
 
   </section>
 
@@ -820,7 +868,6 @@ textarea {
 <!-- WISH MODAL -->
 
 <div class="modal" id="wishModal">
-
   <div class="panel">
 
     <button class="close" onclick="closeModal()">×</button>
@@ -833,57 +880,30 @@ textarea {
 
     <div id="wishForm">
 
-      <input
-        id="visitorName"
-        maxlength="35"
-        placeholder="Your name (optional)"
-      >
+      <input id="visitorName" maxlength="35" placeholder="Your name (optional)">
 
-      <textarea
-        id="wishText"
-        maxlength="240"
-        placeholder="Write your wish for 2027..."
-        required
-      ></textarea>
+      <textarea id="wishText" maxlength="240" placeholder="Write your wish for 2027..." required></textarea>
 
       <div id="message"></div>
 
       <div class="panel-buttons">
-
-        <button class="primary" onclick="submitWish()">
-          RELEASE MY WISH ✦
-        </button>
-
-        <button class="secondary" onclick="closeModal()">
-          CLOSE
-        </button>
-
+        <button class="primary" onclick="submitWish()">RELEASE MY WISH ✦</button>
+        <button class="secondary" onclick="closeModal()">CLOSE</button>
       </div>
 
     </div>
 
     <div id="wishDisplay" style="display:none">
 
-      <p
-        id="displayText"
-        style="font:italic 25px 'Cormorant Garamond',serif;color:#f1dfb8"
-      ></p>
+      <p id="displayText" style="font:italic 25px 'Cormorant Garamond',serif;color:#f1dfb8"></p>
 
       <p id="displayName"></p>
 
-      <!-- SEND A LITTLE LIGHT -->
-
       <div class="light-section" id="lightSection">
 
-        <p class="light-count" id="lightCount">
-          ✨ Loading appreciation...
-        </p>
+        <p class="light-count" id="lightCount">✨ Loading appreciation...</p>
 
-        <button
-          class="light-button"
-          id="lightButton"
-          onclick="sendLittleLight()"
-        >
+        <button class="light-button" id="lightButton" onclick="sendLittleLight()">
           <span class="heart">♥</span>
           SEND A LITTLE LIGHT
           <span>✦</span>
@@ -894,15 +914,12 @@ textarea {
       </div>
 
       <div style="margin-top:20px">
-        <button class="secondary" onclick="closeModal()">
-          BACK TO THE SKY
-        </button>
+        <button class="secondary" onclick="closeModal()">BACK TO THE SKY</button>
       </div>
 
     </div>
 
   </div>
-
 </div>
 
 <script>
@@ -926,18 +943,16 @@ const openingDate = new Date("2027-01-01T00:00:00+05:30");
 
 let universeUnlocked = false;
 let refreshTimer = null;
+let challengeTimer = null;
 let wishes = [];
 let wishStars = [];
-
 let selectedWish = null;
 let lightRequestInProgress = false;
 
 /* BROWSER REACTION IDENTITY */
 
 function createVisitorToken() {
-
   try {
-
     let token = localStorage.getItem("thousand_wishes_light_token");
 
     if (token) return token;
@@ -945,33 +960,124 @@ function createVisitorToken() {
     if (crypto.randomUUID) {
       token = crypto.randomUUID() + crypto.randomUUID();
     } else {
-      token = (
-        Date.now().toString(36) +
+      token = Date.now().toString(36) +
         Math.random().toString(36).slice(2) +
         Math.random().toString(36).slice(2) +
-        Math.random().toString(36).slice(2)
-      );
+        Math.random().toString(36).slice(2);
     }
 
     localStorage.setItem("thousand_wishes_light_token", token);
-
     return token;
 
   } catch (error) {
-
     console.warn("Browser storage unavailable:", error);
 
-    return (
-      Date.now().toString(36) +
+    return Date.now().toString(36) +
       Math.random().toString(36).slice(2) +
-      Math.random().toString(36).slice(2)
-    );
+      Math.random().toString(36).slice(2);
+  }
+}
 
+const visitorToken = createVisitorToken();
+
+/* THOUSAND WISHES CHALLENGE COUNTER */
+
+const CHALLENGE_TARGET = 1000;
+
+function formatWishNumber(number) {
+  return Number(number).toLocaleString("en-US");
+}
+
+function updateChallengeDisplay(count) {
+
+  const safeCount = Math.max(0, Number(count) || 0);
+
+  const percentage = Math.min(
+    100,
+    (safeCount / CHALLENGE_TARGET) * 100
+  );
+
+  document.getElementById("wishTotal").textContent =
+    formatWishNumber(safeCount);
+
+  document.getElementById("progressFill").style.width =
+    percentage + "%";
+
+  const progress = document.getElementById("challengeProgress");
+
+  progress.setAttribute(
+    "aria-valuenow",
+    Math.min(CHALLENGE_TARGET, safeCount)
+  );
+
+  const stars = document.querySelectorAll(".constellation-star");
+
+  const litStars = Math.min(
+    stars.length,
+    Math.floor(percentage / (100 / stars.length))
+  );
+
+  stars.forEach((star, index) => {
+    star.classList.toggle("active", index < litStars);
+  });
+
+  const status = document.getElementById("challengeStatus");
+
+  if (safeCount === 0) {
+    status.textContent = "The first star is waiting to be born...";
+  } else if (safeCount < CHALLENGE_TARGET) {
+    status.textContent =
+      formatWishNumber(CHALLENGE_TARGET - safeCount) +
+      " more wishes to reach our first thousand.";
+  } else {
+    status.textContent =
+      "We reached our first thousand wishes! The universe keeps growing. ✨";
   }
 
 }
 
-const visitorToken = createVisitorToken();
+async function loadChallengeCount() {
+
+  const status = document.getElementById("challengeStatus");
+
+  try {
+
+    const response = await fetch(
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_public_wish_count",
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({}),
+        cache: "no-store"
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+
+    const count = typeof data === "number"
+      ? data
+      : Number(data);
+
+    if (!Number.isFinite(count)) {
+      throw new Error("The server returned an invalid wish count.");
+    }
+
+    updateChallengeDisplay(count);
+
+  } catch (error) {
+
+    console.error("Challenge count loading failed:", error);
+
+    status.textContent = "Our wish counter will return shortly. ✨";
+
+  }
+
+}
 
 /* CANVAS SETUP */
 
@@ -996,7 +1102,6 @@ function resize() {
     i < Math.min(170, Math.floor(innerWidth * innerHeight / 5000));
     i++
   ) {
-
     stars.push({
       x: Math.random() * innerWidth,
       y: Math.random() * innerHeight,
@@ -1004,7 +1109,6 @@ function resize() {
       a: Math.random() * 6,
       speed: Math.random() * .018 + .004
     });
-
   }
 
 }
@@ -1019,9 +1123,7 @@ function drawEightPointStar(x, y, outerRadius, innerRadius) {
 
     const angle = -Math.PI / 2 + i * Math.PI / 8;
 
-    const radius = i % 2 === 0
-      ? outerRadius
-      : innerRadius;
+    const radius = i % 2 === 0 ? outerRadius : innerRadius;
 
     const px = x + Math.cos(angle) * radius;
     const py = y + Math.sin(angle) * radius;
@@ -1041,17 +1143,11 @@ function drawEightPointStar(x, y, outerRadius, innerRadius) {
 function addWishStar(wish) {
 
   wishStars.push({
-
     x: 20 + Math.random() * Math.max(1, innerWidth - 40),
-
     y: 20 + Math.random() * Math.max(1, innerHeight - 40),
-
     wish,
-
     alpha: 0,
-
     phase: Math.random() * Math.PI * 2
-
   });
 
 }
@@ -1069,11 +1165,8 @@ function draw() {
     const opacity = .25 + (Math.sin(s.a) + 1) * .3;
 
     ctx.beginPath();
-
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-
     ctx.fillStyle = `rgba(238,220,177,${opacity})`;
-
     ctx.fill();
 
   });
@@ -1081,23 +1174,16 @@ function draw() {
   wishStars.forEach(s => {
 
     s.alpha = Math.min(1, s.alpha + .015);
-
     s.phase += .025;
 
     const pulse = 1 + Math.sin(s.phase) * .12;
 
     ctx.save();
-
     ctx.globalAlpha = s.alpha;
-
     ctx.translate(s.x, s.y);
-
     ctx.scale(pulse, pulse);
-
     ctx.shadowBlur = 15;
-
     ctx.shadowColor = "#f1d99b";
-
     ctx.fillStyle = "#f4dba0";
 
     drawEightPointStar(0, 0, 9, 3.1);
@@ -1111,9 +1197,7 @@ function draw() {
 }
 
 resize();
-
 draw();
-
 addEventListener("resize", resize);
 
 /* LOAD PUBLIC WISHES */
@@ -1125,22 +1209,14 @@ async function loadWishes() {
   try {
 
     const response = await fetch(
-
       SUPABASE_URL.replace(/\/+$/, "") +
       "/rest/v1/rpc/get_public_wishes",
-
       {
-
         method: "POST",
-
         headers,
-
         body: JSON.stringify({}),
-
         cache: "no-store"
-
       }
-
     );
 
     if (!response.ok) {
@@ -1150,23 +1226,16 @@ async function loadWishes() {
     const data = await response.json();
 
     wishes = data.map(item => ({
-
       id: item.id,
-
       text: item.wish,
-
       name: item.visitor_name || "Anonymous"
-
     }));
 
     wishStars = [];
-
     wishes.forEach(addWishStar);
 
   } catch (error) {
-
     console.error("Wish loading failed:", error);
-
   }
 
 }
@@ -1180,22 +1249,14 @@ async function checkForNewWishes() {
   try {
 
     const response = await fetch(
-
       SUPABASE_URL.replace(/\/+$/, "") +
       "/rest/v1/rpc/get_public_wishes",
-
       {
-
         method: "POST",
-
         headers,
-
         body: JSON.stringify({}),
-
         cache: "no-store"
-
       }
-
     );
 
     if (!response.ok) {
@@ -1213,17 +1274,12 @@ async function checkForNewWishes() {
       if (!knownIds.has(String(item.id))) {
 
         const newWish = {
-
           id: item.id,
-
           text: item.wish,
-
           name: item.visitor_name || "Anonymous"
-
         };
 
         wishes.push(newWish);
-
         addWishStar(newWish);
 
       }
@@ -1231,9 +1287,7 @@ async function checkForNewWishes() {
     });
 
   } catch (error) {
-
     console.error("Public wish update failed:", error);
-
   }
 
 }
@@ -1262,30 +1316,31 @@ const openingCheckTimer = setInterval(checkOpeningDate, 30000);
 
 checkOpeningDate();
 
+/* START CHALLENGE COUNTER */
+
+loadChallengeCount();
+
+challengeTimer = setInterval(loadChallengeCount, 15000);
+
 /* WELCOME SCREEN */
 
 function enterUniverse() {
-
   document.getElementById("welcomeScreen").classList.add("hidden");
-
 }
 
 /* CLICK A WISH STAR */
 
 document.addEventListener("click", e => {
 
-  if (e.target.closest("button, input, textarea, a")) return;
-
+  if (e.target.closest("button,input,textarea,a")) return;
   if (!universeUnlocked) return;
 
   const rect = canvas.getBoundingClientRect();
 
   const x = e.clientX - rect.left;
-
   const y = e.clientY - rect.top;
 
   let nearest = null;
-
   let distance = 25;
 
   wishStars.forEach(s => {
@@ -1293,11 +1348,8 @@ document.addEventListener("click", e => {
     const d = Math.hypot(s.x - x, s.y - y);
 
     if (d < distance) {
-
       distance = d;
-
       nearest = s;
-
     }
 
   });
@@ -1313,9 +1365,7 @@ function openWish() {
   selectedWish = null;
 
   document.getElementById("lightSection").style.display = "none";
-
   document.getElementById("wishForm").style.display = "block";
-
   document.getElementById("wishDisplay").style.display = "none";
 
   document.getElementById("modalTitle").textContent = "Make a wish";
@@ -1334,17 +1384,13 @@ function openWish() {
 async function loadLightCount(wishId) {
 
   const countElement = document.getElementById("lightCount");
-
   const statusElement = document.getElementById("lightStatus");
-
   const button = document.getElementById("lightButton");
 
   countElement.textContent = "✨ Loading appreciation...";
-
   statusElement.textContent = "";
 
   button.disabled = false;
-
   button.classList.remove("lit");
 
   button.innerHTML =
@@ -1353,26 +1399,16 @@ async function loadLightCount(wishId) {
   try {
 
     const response = await fetch(
-
       SUPABASE_URL.replace(/\/+$/, "") +
       "/rest/v1/rpc/get_wish_light_counts",
-
       {
-
         method: "POST",
-
         headers,
-
         body: JSON.stringify({
-
           p_wish_ids: [Number(wishId)]
-
         }),
-
         cache: "no-store"
-
       }
-
     );
 
     if (!response.ok) {
@@ -1390,7 +1426,8 @@ async function loadLightCount(wishId) {
       const count = result ? Number(result.light_count) : 0;
 
       countElement.textContent =
-        "✧ " + count + (count === 1
+        "✧ " + count +
+        (count === 1
           ? " person sent a little light"
           : " people sent a little light");
 
@@ -1401,9 +1438,7 @@ async function loadLightCount(wishId) {
     console.error("Light count loading failed:", error);
 
     if (selectedWish && String(selectedWish.id) === String(wishId)) {
-
       countElement.textContent = "Appreciation count unavailable";
-
     }
 
   }
@@ -1417,7 +1452,6 @@ function showWish(wish) {
   selectedWish = wish;
 
   document.getElementById("wishForm").style.display = "none";
-
   document.getElementById("wishDisplay").style.display = "block";
 
   document.getElementById("modalTitle").textContent =
@@ -1432,9 +1466,7 @@ function showWish(wish) {
   document.getElementById("displayName").textContent =
     "— " + (wish.name || "Anonymous");
 
-  document.getElementById("lightSection").style.display =
-    "block";
-
+  document.getElementById("lightSection").style.display = "block";
   document.getElementById("wishModal").classList.add("show");
 
   loadLightCount(wish.id);
@@ -1448,40 +1480,26 @@ async function sendLittleLight() {
   if (!selectedWish || lightRequestInProgress) return;
 
   const button = document.getElementById("lightButton");
-
   const status = document.getElementById("lightStatus");
-
   const countElement = document.getElementById("lightCount");
 
   lightRequestInProgress = true;
-
   button.disabled = true;
-
   status.textContent = "Sending a little light...";
 
   try {
 
     const response = await fetch(
-
       SUPABASE_URL.replace(/\/+$/, "") +
       "/rest/v1/rpc/send_wish_light",
-
       {
-
         method: "POST",
-
         headers,
-
         body: JSON.stringify({
-
           p_wish_id: Number(selectedWish.id),
-
           p_visitor_token: visitorToken
-
         })
-
       }
-
     );
 
     if (!response.ok) {
@@ -1489,7 +1507,6 @@ async function sendLittleLight() {
     }
 
     const data = await response.json();
-
     const result = Array.isArray(data) ? data[0] : data;
 
     if (!result) {
@@ -1499,7 +1516,8 @@ async function sendLittleLight() {
     const count = Number(result.light_count);
 
     countElement.textContent =
-      "✧ " + count + (count === 1
+      "✧ " + count +
+      (count === 1
         ? " person sent a little light"
         : " people sent a little light");
 
@@ -1539,9 +1557,7 @@ async function sendLittleLight() {
     button.disabled = false;
 
   } finally {
-
     lightRequestInProgress = false;
-
   }
 
 }
@@ -1552,7 +1568,7 @@ function createLightAnimation(button) {
 
   const rect = button.getBoundingClientRect();
 
-  const symbols = ["♥", "✦", "✧", "⋆", "♥"];
+  const symbols = ["♥","✦","✧","⋆","♥"];
 
   for (let i = 0; i < 9; i++) {
 
@@ -1587,9 +1603,7 @@ function showSubmissionConfirmation() {
   selectedWish = null;
 
   document.getElementById("lightSection").style.display = "none";
-
   document.getElementById("wishForm").style.display = "none";
-
   document.getElementById("wishDisplay").style.display = "block";
 
   document.getElementById("modalTitle").textContent =
@@ -1617,9 +1631,7 @@ function showRandomWish() {
     selectedWish = null;
 
     document.getElementById("lightSection").style.display = "none";
-
     document.getElementById("wishForm").style.display = "none";
-
     document.getElementById("wishDisplay").style.display = "block";
 
     document.getElementById("modalTitle").textContent =
@@ -1645,9 +1657,7 @@ function showRandomWish() {
     selectedWish = null;
 
     document.getElementById("lightSection").style.display = "none";
-
     document.getElementById("wishForm").style.display = "none";
-
     document.getElementById("wishDisplay").style.display = "block";
 
     document.getElementById("modalTitle").textContent =
@@ -1677,9 +1687,7 @@ function showRandomWish() {
 /* CLOSE MODAL */
 
 function closeModal() {
-
   document.getElementById("wishModal").classList.remove("show");
-
 }
 
 /* SUBMIT A WISH */
@@ -1694,67 +1702,49 @@ async function submitWish() {
   const message = document.getElementById("message");
 
   if (!text) {
-
     message.textContent = "Please write your wish first.";
-
     return;
-
   }
 
   if (text.length > 240 || name.length > 35) {
-
     message.textContent = "Your wish or name is too long.";
-
     return;
-
   }
 
   const button = document.querySelector("#wishForm .primary");
 
   button.disabled = true;
-
   button.textContent = "SENDING...";
 
   try {
 
     const response = await fetch(API, {
-
       method: "POST",
-
       headers: {
-
         ...headers,
-
         Prefer: "return=minimal"
-
       },
-
       body: JSON.stringify({
-
         visitor_name: name,
-
         wish: text
-
       })
-
     });
 
     if (!response.ok) {
-
       throw new Error(await response.text());
-
     }
 
     document.getElementById("wishText").value = "";
-
     document.getElementById("visitorName").value = "";
 
     message.textContent = "";
 
+    /* UPDATE THE CHALLENGE COUNTER */
+
+    await loadChallengeCount();
+
     if (universeUnlocked) {
-
       await loadWishes();
-
     }
 
     showSubmissionConfirmation();
@@ -1769,7 +1759,6 @@ async function submitWish() {
   } finally {
 
     button.disabled = false;
-
     button.textContent = "RELEASE MY WISH ✦";
 
   }
@@ -1781,9 +1770,7 @@ async function submitWish() {
 document.getElementById("wishModal").addEventListener("click", e => {
 
   if (e.target.id === "wishModal") {
-
     closeModal();
-
   }
 
 });
