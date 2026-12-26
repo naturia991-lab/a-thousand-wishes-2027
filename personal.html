@@ -379,6 +379,65 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
   <p class="status" id="ownerStatus"></p>
 </section>
 
+<!-- PRIVATE OWNER DASHBOARD -->
+<section id="ownerDashboardSection" class="card hidden">
+
+  <div class="star-symbol">✧</div>
+
+  <h2>Private Owner Dashboard</h2>
+
+  <p class="subtitle">
+    Your personal space to manage the universe you created.
+  </p>
+
+  <div style="
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:24px 0;
+  ">
+
+    <div style="
+      background:rgba(255,255,255,.06);
+      border:1px solid #34334b;
+      border-radius:14px;
+      padding:18px 10px;
+    ">
+      <p class="small">WISHES RECEIVED</p>
+      <h2 id="dashboardWishCount">—</h2>
+    </div>
+
+    <div style="
+      background:rgba(255,255,255,.06);
+      border:1px solid #34334b;
+      border-radius:14px;
+      padding:18px 10px;
+    ">
+      <p class="small">APPRECIATION LIGHTS</p>
+      <h2 id="dashboardLightCount">—</h2>
+    </div>
+
+  </div>
+
+  <div style="
+    border-top:1px solid #34334b;
+    padding-top:20px;
+    text-align:left;
+  ">
+    <h3 style="text-align:center">Universe Management</h3>
+
+    <p class="subtitle">
+      Your management tools will appear here.
+    </p>
+
+    <p class="small" style="text-align:center">
+      ✦ PRIVATE OWNER ACCESS VERIFIED ✦
+    </p>
+  </div>
+
+</section>
+
+ 
 <!-- OWNER SHARING SECTION -->
 <section id="ownerShareSection" class="owner-share-section hidden">
 
@@ -1410,7 +1469,7 @@ if(shareCode){
      "This private access link is invalid or the universe no longer exists."
     );
    }
-
+show("ownerDashboardSection");
    const name=result[0].display_name||"Your";
 
    // Save and verify private access again.
