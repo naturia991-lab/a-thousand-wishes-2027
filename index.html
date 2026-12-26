@@ -466,19 +466,20 @@ textarea {
   width: 100%;
   max-width: 270px;
   padding: 13px 18px;
-  color: #f2dcae;
-  background: linear-gradient(135deg,#28203a,#171b35);
-  border: 1px solid #d9bd8270;
-  border-radius: 30px;
+  color: #171526;
+  background: linear-gradient(135deg,#e8d09b,#cba45f);
+  border: 1px solid #f5dfae;
+  border-radius: 18px;
   font-size: 11px;
   letter-spacing: 1.5px;
-  box-shadow: 0 0 14px #d9bd8215;
+  box-shadow: 0 4px 18px #d9b66f35;
   overflow: hidden;
+  transition: .3s ease;
 }
 
 .light-button:hover:not(:disabled) {
-  border-color: #f4dba0;
-  box-shadow: 0 0 20px #eac36d55;
+  background: linear-gradient(135deg,#f7e5bb,#dfbd7c);
+  box-shadow: 0 7px 22px #d9b66f55;
   transform: translateY(-2px);
 }
 
@@ -634,22 +635,27 @@ textarea {
   animation: welcomeRise 2.2s ease both;
 }
 
+
 .enter-button {
-  background: transparent;
-  border: 1px solid #c7a96c;
-  color: #ead5a5;
+  background: linear-gradient(135deg,#e8d09b,#cba45f);
+  border: 1px solid #f5dfae;
+  border-radius: 18px;
+  color: #171526;
   padding: 17px 34px;
   font: 12px 'DM Sans',sans-serif;
   letter-spacing: 3px;
-  transition: .35s;
+  box-shadow: 0 4px 18px #d9b66f35;
+  transition: .35s ease;
   animation: welcomeRise 2.6s ease both;
 }
 
 .enter-button:hover {
-  background: #ddc18a;
+  background: linear-gradient(135deg,#f7e5bb,#dfbd7c);
   color: #101426;
-  box-shadow: 0 0 30px #ddc18a55;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 25px #d9b66f55;
 }
+
 
 @keyframes welcomeGlow {
   0%,100% { transform: scale(1); opacity: .7; }
