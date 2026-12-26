@@ -134,7 +134,7 @@ body {
 
 .challenge-number span {
   color: #aeb3c7;
-  font: 15px Arial, sans-serif;
+  font: 13px Arial, sans-serif;
 }
 
 .challenge-caption {
@@ -494,7 +494,7 @@ body {
   </div>
 
   <div class="challenge-number" id="challengeNumber">
-    0 <span>/ 1,000</span>
+    0 <span>wishes</span>
   </div>
 
   <div class="challenge-caption">
@@ -506,7 +506,7 @@ body {
   </div>
 
   <div class="challenge-footer">
-    <span>THE JOURNEY BEGINS</span>
+    <span>OUR FIRST MILESTONE</span>
     <span>1,000 WISHES</span>
   </div>
 
@@ -656,12 +656,18 @@ let selectedWish = null;
 
 /* THOUSAND WISHES CHALLENGE */
 
+/*
+  1,000 is the FIRST MILESTONE, not a maximum.
+
+  The wish counter continues growing beyond 1,000.
+  The progress bar reaches 100% at 1,000 and stays full.
+*/
+
 const CHALLENGE_TARGET = 1000;
 
 const MILESTONES = [100, 250, 500, 750, 1000];
 
 let displayedWishCount = 0;
-let currentWishCount = 0;
 let countAnimationFrame = null;
 let lastMilestone = 0;
 
@@ -669,10 +675,8 @@ function updateChallenge(total) {
 
   const safeTotal = Math.max(
     0,
-    Math.min(Number(total) || 0, CHALLENGE_TARGET)
+    Math.floor(Number(total) || 0)
   );
-
-  currentWishCount = safeTotal;
 
   const numberElement =
     document.getElementById("challengeNumber");
@@ -686,11 +690,21 @@ function updateChallenge(total) {
   const panel =
     document.getElementById("challengePanel");
 
-  const percentage =
-    (safeTotal / CHALLENGE_TARGET) * 100;
+  /*
+    Progress is capped at 100% visually.
+    The actual wish count is NEVER capped.
+  */
+
+  const percentage = Math.min(
+    (safeTotal / CHALLENGE_TARGET) * 100,
+    100
+  );
 
   progressElement.style.width =
     percentage + "%";
+
+
+  /* MILESTONE MESSAGES */
 
   const nextMilestone = MILESTONES.find(
     milestone => safeTotal < milestone
@@ -699,13 +713,17 @@ function updateChallenge(total) {
   if (safeTotal >= CHALLENGE_TARGET) {
 
     milestoneElement.textContent =
-      "✧ OUR FIRST THOUSAND WISHES! ✧";
+      "✧ OUR FIRST THOUSAND WISHES! ✧ And the universe keeps growing.";
 
   } else if (nextMilestone) {
 
+    const remaining =
+      nextMilestone - safeTotal;
+
     milestoneElement.textContent =
-      (nextMilestone - safeTotal) +
-      " more wishes to reach " +
+      remaining +
+      (remaining === 1 ? " more wish" : " more wishes") +
+      " to reach " +
       nextMilestone.toLocaleString("en-US") +
       ".";
 
@@ -715,6 +733,9 @@ function updateChallenge(total) {
       "Every wish brings us closer.";
 
   }
+
+
+  /* MILESTONE GLOW EFFECT */
 
   if (
     safeTotal > lastMilestone &&
@@ -733,7 +754,13 @@ function updateChallenge(total) {
 
   }
 
-  lastMilestone = Math.max(lastMilestone, safeTotal);
+  lastMilestone = Math.max(
+    lastMilestone,
+    safeTotal
+  );
+
+
+  /* ANIMATED WISH COUNTER */
 
   if (countAnimationFrame) {
     cancelAnimationFrame(countAnimationFrame);
@@ -762,7 +789,7 @@ function updateChallenge(total) {
 
     numberElement.innerHTML =
       displayedWishCount.toLocaleString("en-US") +
-      ' <span>/ 1,000</span>';
+      ' <span>wishes</span>';
 
     if (progress < 1) {
 
@@ -775,7 +802,7 @@ function updateChallenge(total) {
 
       numberElement.innerHTML =
         safeTotal.toLocaleString("en-US") +
-        ' <span>/ 1,000</span>';
+        ' <span>wishes</span>';
 
       countAnimationFrame = null;
 
@@ -1049,6 +1076,10 @@ async function loadWishes() {
 
     const data = await response.json();
 
+    if (!Array.isArray(data)) {
+      throw new Error("Unexpected wish data received.");
+    }
+
     data.forEach(item => {
 
       createStar({
@@ -1061,7 +1092,12 @@ async function loadWishes() {
 
     });
 
-    updateChallenge(stars.length);
+    /*
+      Use the actual number of wishes returned by Supabase.
+      There is no 1,000-wish maximum.
+    */
+
+    updateChallenge(data.length);
 
     status.textContent =
       stars.length
