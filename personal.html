@@ -503,7 +503,8 @@ const previewMode=params.get("preview")==="1"&&!!ownerToken;
 const SAVED_UNIVERSE_KEY="thousand_wishes_saved_universe";
 
 function saveOwnerAccess(token,name){
- if(!token)return false;
+function saveOwnerAccess(token,name){
+ if(!token || typeof token !== "string") return false;
 
  try{
   const saved={
@@ -512,10 +513,26 @@ function saveOwnerAccess(token,name){
    saved_at:new Date().toISOString()
   };
 
-  localStorage.setItem(SAVED_UNIVERSE_KEY,JSON.stringify(saved));
-  return true;
+  localStorage.setItem(
+   SAVED_UNIVERSE_KEY,
+   JSON.stringify(saved)
+  );
+
+  // Confirm that the private access was actually saved.
+  const verification=JSON.parse(
+   localStorage.getItem(SAVED_UNIVERSE_KEY)||"null"
+  );
+
+  return !!(
+   verification &&
+   verification.owner_token === token
+  );
+
  }catch(error){
-  console.warn("Could not save private universe access on this device.",error);
+  console.error(
+   "Could not save private universe access.",
+   error
+  );
   return false;
  }
 }
@@ -1338,12 +1355,88 @@ async function shareOwnerPoster() {
 /* OPEN THE CORRECT PAGE */
 
 if(shareCode){
+
  hide("createSection");
+ hide("ownerSection");
  show("submitSection");
+
  verifyPublicUniverse();
 
-}else if(ownerToken){ 
-} 
+}else if(ownerToken){
+
+ // Open the owner's private universe.
+ hide("createSection");
+ hide("submitSection");
+ show("ownerSection");
+
+ const ownerStatus=document.getElementById("ownerStatus");
+
+ ownerStatus.textContent=
+  "Finding your personal universe among the stars...";
+
+ // Verify the private token before opening the owner dashboard.
+ (async function(){
+
+  try{
+
+   const result=await callRPC(
+    "get_universe_by_owner_token",
+    {
+     p_owner_token:ownerToken
+    }
+   );
+
+   if(!Array.isArray(result)||result.length===0){
+    throw new Error(
+     "This private access link is invalid or the universe no longer exists."
+    );
+   }
+
+   const name=result[0].display_name||"Your";
+
+   // Save and verify private access again.
+   const saved=saveOwnerAccess(ownerToken,name);
+
+   if(!saved){
+    console.warn(
+     "Private access could not be saved on this device."
+    );
+   }
+
+   // Display the correct universe name.
+   document.getElementById("universeTitle").textContent=
+    name+"'s Universe";
+
+   document.getElementById("ownerMessage").textContent=
+    "A sky full of wishes, written especially for you.";
+
+   // Update the saved owner details.
+   updateSavedUniverseName(name);
+
+   // Load the owner's wishes and sharing information.
+   await loadOwnerWishes();
+
+   await loadOwnerSharingDetails();
+
+  }catch(error){
+
+   console.error("Owner universe loading failed:",error);
+
+   ownerStatus.textContent=
+    "Unable to open your universe: "+error.message;
+
+  }
+
+ })();
+
+}else{
+
+ // No owner or sharing token: show the creation page.
+ show("createSection");
+ hide("ownerSection");
+ hide("submitSection");
+
+}
 </script>
 </body>
 </html>
