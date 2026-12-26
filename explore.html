@@ -8,9 +8,7 @@
 <meta name="theme-color" content="#050817">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -58,7 +56,6 @@ body {
 .back {
   position: fixed;
   bottom: 15px;
-  top: auto;
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -72,25 +69,119 @@ body {
   white-space: nowrap;
 }
 
-.count {
-  position: fixed;
-  bottom: 75px;
-  width: 100%;
-  text-align: center;
-  color: #c6b995;
-  font: 12px Arial, sans-serif;
-  letter-spacing: 2px;
-  pointer-events: none;
-}
-
 #status {
   position: fixed;
-  bottom: 115px;
+  bottom: 195px;
   width: 100%;
   text-align: center;
-  font: 12px Arial, sans-serif;
+  font: 11px Arial, sans-serif;
   color: #aeb3c7;
   pointer-events: none;
+  padding: 0 15px;
+}
+
+/* THOUSAND WISHES CHALLENGE */
+
+.challenge-panel {
+  position: fixed;
+  z-index: 3;
+  bottom: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(430px, calc(100% - 30px));
+  padding: 13px 17px 12px;
+  text-align: center;
+  border: 1px solid #b99a5c55;
+  border-radius: 13px;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 29, 52, .94),
+    rgba(7, 12, 29, .94)
+  );
+  box-shadow: 0 0 25px #b18a3c16;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition: box-shadow .5s, border-color .5s;
+}
+
+.challenge-panel.milestone-glow {
+  border-color: #f4d58b;
+  box-shadow:
+    0 0 15px #f4d58b66,
+    0 0 35px #d9a94d44;
+}
+
+.challenge-label {
+  color: #d8c28f;
+  font: 9px Arial, sans-serif;
+  letter-spacing: 3px;
+  margin-bottom: 3px;
+}
+
+.challenge-heading {
+  color: #f4e6c3;
+  font: 16px Georgia, serif;
+  margin-bottom: 4px;
+}
+
+.challenge-number {
+  color: #f4d58b;
+  font: 30px Georgia, serif;
+  line-height: 1.2;
+  text-shadow: 0 0 15px #eac36d55;
+  font-variant-numeric: tabular-nums;
+}
+
+.challenge-number span {
+  color: #aeb3c7;
+  font: 15px Arial, sans-serif;
+}
+
+.challenge-caption {
+  color: #aeb3c7;
+  font: 8px Arial, sans-serif;
+  letter-spacing: 2px;
+  margin: 3px 0 9px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border: 1px solid #8b744955;
+  border-radius: 20px;
+  background: #25283a;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    #9c7941,
+    #e8cc83,
+    #fff0bd
+  );
+  box-shadow: 0 0 12px #f4d58b88;
+  transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.challenge-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: #999db1;
+  font: 8px Arial, sans-serif;
+  letter-spacing: 1.3px;
+}
+
+.challenge-milestone {
+  margin-top: 7px;
+  color: #d9bd82;
+  font: 9px Arial, sans-serif;
+  letter-spacing: 1px;
+  min-height: 11px;
 }
 
 /* WISH MODAL */
@@ -108,7 +199,7 @@ body {
 
 .modal.show {
   display: flex;
-  animation: modalFade 0.45s ease forwards;
+  animation: modalFade .45s ease forwards;
 }
 
 .modal .card {
@@ -273,9 +364,7 @@ body {
     opacity: 0;
     transform: translateY(10px) scale(.5) rotate(0);
   }
-  25% {
-    opacity: 1;
-  }
+  25% { opacity: 1; }
   100% {
     opacity: 0;
     transform: translateY(-85px) scale(1.4) rotate(35deg);
@@ -302,7 +391,7 @@ body {
 
 .launch-message.show {
   display: flex;
-  animation: modalFade 0.6s ease;
+  animation: modalFade .6s ease;
 }
 
 .launch-card {
@@ -339,21 +428,38 @@ body {
 }
 
 @media (max-width: 480px) {
-  .card {
-    padding: 28px 20px;
+  .card { padding: 28px 20px; }
+
+  #wishText { font-size: 20px; }
+
+  .header { top: 22px; }
+
+  .light-button { max-width: 100%; }
+
+  .challenge-panel {
+    bottom: 72px;
+    padding: 11px 14px 10px;
   }
 
-  #wishText {
-    font-size: 20px;
+  #status {
+    bottom: 187px;
+    font-size: 10px;
   }
 
-  .header {
-    top: 22px;
+  .challenge-heading { font-size: 15px; }
+}
+
+@media (max-height: 650px) {
+  .challenge-panel {
+    bottom: 65px;
+    padding: 8px 13px;
   }
 
-  .light-button {
-    max-width: 100%;
-  }
+  #status { bottom: 174px; }
+
+  .challenge-number { font-size: 25px; }
+
+  .challenge-caption { margin-bottom: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -377,8 +483,46 @@ body {
 
 <canvas id="sky"></canvas>
 
+<!-- THOUSAND WISHES CHALLENGE -->
+
+<div class="challenge-panel" id="challengePanel">
+
+  <div class="challenge-label">A COMMUNITY OF DREAMERS</div>
+
+  <div class="challenge-heading">
+    The Thousand Wishes Challenge
+  </div>
+
+  <div class="challenge-number" id="challengeNumber">
+    0 <span>/ 1,000</span>
+  </div>
+
+  <div class="challenge-caption">
+    WISHES SHARED WITH THE UNIVERSE
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="challenge-footer">
+    <span>THE JOURNEY BEGINS</span>
+    <span>1,000 WISHES</span>
+  </div>
+
+  <div class="challenge-milestone" id="challengeMilestone">
+    Every wish brings us closer.
+  </div>
+
+</div>
+
+<div id="status">Connecting to the universe...</div>
+
+<!-- LAUNCH MESSAGE -->
+
 <div class="launch-message" id="launchMessage">
   <div class="launch-card">
+
     <div class="symbol">✧</div>
 
     <h2>The Stars Are Waiting</h2>
@@ -388,27 +532,21 @@ body {
       to be explored just yet.
     </p>
 
-    <div class="date">
-      1 January 2027
-    </div>
+    <div class="date">1 January 2027</div>
 
     <p>
       Come back on New Year's Day to discover
       the wishes written beneath the stars.
     </p>
 
-    <p>
-      A new year. A thousand possibilities.
-    </p>
+    <p>A new year. A thousand possibilities.</p>
 
     <button class="close" onclick="closeLaunchMessage()">
       Return to the stars
     </button>
+
   </div>
 </div>
-
-<div id="status">Connecting to the universe...</div>
-<div class="count" id="count">0 WISHES IN THE SKY</div>
 
 <!-- WISH MODAL -->
 
@@ -422,8 +560,6 @@ body {
     <div id="wishText"></div>
 
     <div id="wishName"></div>
-
-    <!-- SEND A LITTLE LIGHT -->
 
     <div class="light-section" id="lightSection">
 
@@ -461,9 +597,6 @@ const SUPABASE_URL =
 
 const SUPABASE_KEY =
   "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
-
-const API =
-  SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
 
 const headers = {
   apikey: SUPABASE_KEY,
@@ -519,6 +652,141 @@ const visitorToken = createVisitorToken();
 
 let lightRequestInProgress = false;
 let selectedWish = null;
+
+
+/* THOUSAND WISHES CHALLENGE */
+
+const CHALLENGE_TARGET = 1000;
+
+const MILESTONES = [100, 250, 500, 750, 1000];
+
+let displayedWishCount = 0;
+let currentWishCount = 0;
+let countAnimationFrame = null;
+let lastMilestone = 0;
+
+function updateChallenge(total) {
+
+  const safeTotal = Math.max(
+    0,
+    Math.min(Number(total) || 0, CHALLENGE_TARGET)
+  );
+
+  currentWishCount = safeTotal;
+
+  const numberElement =
+    document.getElementById("challengeNumber");
+
+  const progressElement =
+    document.getElementById("progressFill");
+
+  const milestoneElement =
+    document.getElementById("challengeMilestone");
+
+  const panel =
+    document.getElementById("challengePanel");
+
+  const percentage =
+    (safeTotal / CHALLENGE_TARGET) * 100;
+
+  progressElement.style.width =
+    percentage + "%";
+
+  const nextMilestone = MILESTONES.find(
+    milestone => safeTotal < milestone
+  );
+
+  if (safeTotal >= CHALLENGE_TARGET) {
+
+    milestoneElement.textContent =
+      "✧ OUR FIRST THOUSAND WISHES! ✧";
+
+  } else if (nextMilestone) {
+
+    milestoneElement.textContent =
+      (nextMilestone - safeTotal) +
+      " more wishes to reach " +
+      nextMilestone.toLocaleString("en-US") +
+      ".";
+
+  } else {
+
+    milestoneElement.textContent =
+      "Every wish brings us closer.";
+
+  }
+
+  if (
+    safeTotal > lastMilestone &&
+    MILESTONES.some(
+      milestone =>
+        safeTotal >= milestone &&
+        lastMilestone < milestone
+    )
+  ) {
+
+    panel.classList.add("milestone-glow");
+
+    setTimeout(() => {
+      panel.classList.remove("milestone-glow");
+    }, 2200);
+
+  }
+
+  lastMilestone = Math.max(lastMilestone, safeTotal);
+
+  if (countAnimationFrame) {
+    cancelAnimationFrame(countAnimationFrame);
+  }
+
+  const startValue = displayedWishCount;
+  const difference = safeTotal - startValue;
+  const duration = 1100;
+  const startTime = performance.now();
+
+  function animateCount(now) {
+
+    const elapsed = now - startTime;
+
+    const progress = Math.min(
+      elapsed / duration,
+      1
+    );
+
+    const eased =
+      1 - Math.pow(1 - progress, 4);
+
+    displayedWishCount = Math.round(
+      startValue + difference * eased
+    );
+
+    numberElement.innerHTML =
+      displayedWishCount.toLocaleString("en-US") +
+      ' <span>/ 1,000</span>';
+
+    if (progress < 1) {
+
+      countAnimationFrame =
+        requestAnimationFrame(animateCount);
+
+    } else {
+
+      displayedWishCount = safeTotal;
+
+      numberElement.innerHTML =
+        safeTotal.toLocaleString("en-US") +
+        ' <span>/ 1,000</span>';
+
+      countAnimationFrame = null;
+
+    }
+
+  }
+
+  countAnimationFrame =
+    requestAnimationFrame(animateCount);
+
+}
 
 
 /* OPENING DATE */
@@ -602,7 +870,7 @@ function createStar(item) {
 
   const margin = 45;
   const topSpace = Math.min(190, innerHeight * 0.22);
-  const bottomSpace = 105;
+  const bottomSpace = 225;
 
   const usableWidth = Math.max(
     1,
@@ -793,8 +1061,7 @@ async function loadWishes() {
 
     });
 
-    document.getElementById("count").textContent =
-      stars.length + " WISHES IN THE SKY";
+    updateChallenge(stars.length);
 
     status.textContent =
       stars.length
@@ -815,7 +1082,7 @@ async function loadWishes() {
     } else {
 
       status.textContent =
-        "Unable to load wishes: " + error.message;
+        "Unable to load wishes. Please try again.";
 
     }
 
@@ -1186,6 +1453,8 @@ document.getElementById("launchMessage").addEventListener(
 
 
 /* START THE UNIVERSE */
+
+updateChallenge(0);
 
 loadWishes();
 
