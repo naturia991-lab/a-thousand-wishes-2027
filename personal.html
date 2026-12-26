@@ -285,6 +285,18 @@ button:disabled{
  line-height:1.6;
 }
 
+.preview-label{
+ display:inline-block;
+ padding:7px 13px;
+ margin:12px auto;
+ border:1px solid rgba(234,208,154,.4);
+ border-radius:20px;
+ color:#f1d69b;
+ font-family:Arial,sans-serif;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
 footer{
  margin-top:45px;
  color:#777a9b;
@@ -363,7 +375,6 @@ footer{
 
 </section>
 
-
 <section id="createdSection" class="card hidden">
 
  <div class="star-symbol">✧</div>
@@ -424,7 +435,6 @@ footer{
 
 </section>
 
-
 <section id="submitSection" class="card hidden">
 
  <div class="star-symbol">✧</div>
@@ -449,12 +459,15 @@ footer{
 
 </section>
 
-
 <section id="ownerSection" class="card hidden">
 
  <div class="star-symbol">✧</div>
 
  <h2>The Sky of Wishes</h2>
+
+ <div id="previewLabel" class="preview-label hidden">
+  PRIVATE PREVIEW MODE
+ </div>
 
  <p class="subtitle" id="ownerMessage">
   Your universe is waiting for its stars.
@@ -470,7 +483,6 @@ footer{
 
 </section>
 
-
 <footer>
  A THOUSAND WISHES<br>
  EVERY STAR HOLDS A WISH<br>
@@ -478,7 +490,6 @@ footer{
 </footer>
 
 </main>
-
 
 <div class="bottom-actions">
 
@@ -493,7 +504,6 @@ footer{
  </button>
 
 </div>
-
 
 <!-- WISH MODAL -->
 
@@ -539,7 +549,6 @@ footer{
 
 </div>
 
-
 <!-- NEW YEAR REVEAL MODAL -->
 
 <div id="personalLaunchModal" class="modal hidden"
@@ -579,7 +588,6 @@ footer{
 
 </div>
 
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
@@ -603,6 +611,16 @@ const pageURL=location.origin+location.pathname;
 
 const openingDate=new Date("2027-01-01T00:00:00+05:30");
 
+/* PRIVATE PREVIEW MODE
+   Only activated on an owner link. */
+
+const previewMode=
+ params.get("preview")==="1" && !!ownerToken;
+
+function wishesAreOpen(){
+ return previewMode || new Date()>=openingDate;
+}
+
 let wishesData=[];
 let currentWishIndex=0;
 
@@ -612,7 +630,6 @@ let personalLightBusy=false;
 
 /* =========================================
    VISITOR TOKEN
-   One stable token per browser.
 ========================================= */
 
 function getPersonalVisitorToken(){
@@ -628,13 +645,9 @@ function getPersonalVisitorToken(){
   }
 
   if(window.crypto && crypto.randomUUID){
-
    token=crypto.randomUUID();
-
   }else{
-
    token="visitor-"+Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
-
   }
 
   localStorage.setItem(storageKey,token);
@@ -959,7 +972,7 @@ async function sendWish(){
 
 
 /* =========================================
-   PERSONAL UNIVERSE DECORATIVE STARS
+   DECORATIVE STARS
 ========================================= */
 
 let personalStars=[];
@@ -991,7 +1004,7 @@ function createPersonalStars(){
 
   star.onclick=function(){
 
-   if(new Date()<openingDate){
+   if(!wishesAreOpen()){
     show("personalLaunchModal");
    }else{
     loadOwnerWishes();
@@ -1051,7 +1064,7 @@ async function loadOwnerWishes(){
 
  const status=document.getElementById("ownerStatus");
 
- if(new Date()<openingDate){
+ if(!wishesAreOpen()){
 
   document.getElementById("ownerMessage").textContent=
    "Your universe is gathering its stars. Touch a star to discover when your wishes will be revealed.";
@@ -1077,9 +1090,6 @@ async function loadOwnerWishes(){
   );
 
   wishesData=Array.isArray(wishes)?wishes:[];
-
-  /* Load appreciation counts separately.
-     If this fails, wishes can still be viewed. */
 
   try{
 
@@ -1160,7 +1170,6 @@ function openWish(index){
 
 }
 
-
 function displayWish(){
 
  const item=wishesData[currentWishIndex];
@@ -1179,7 +1188,6 @@ function displayWish(){
 
 }
 
-
 function nextWish(){
 
  if(!wishesData.length)return;
@@ -1190,14 +1198,13 @@ function nextWish(){
 
 }
 
-
 function closeWish(){
  hide("wishModal");
 }
 
 
 /* =========================================
-   PERSONAL WISH APPRECIATION DISPLAY
+   APPRECIATION DISPLAY
 ========================================= */
 
 function updatePersonalLightDisplay(){
@@ -1218,8 +1225,6 @@ function updatePersonalLightDisplay(){
  button.classList.remove("sent");
  button.textContent="Send a Little Light ❤️";
  status.textContent="";
-
- /* Remember appreciation on this browser */
 
  try{
 
@@ -1254,7 +1259,6 @@ async function sendPersonalLight(){
  const item=wishesData[currentWishIndex];
 
  if(!item||!item.id)return;
-
  if(personalLightBusy)return;
 
  const button=document.getElementById("lightButton");
@@ -1301,8 +1305,6 @@ async function sendPersonalLight(){
    button.classList.add("sent");
 
    status.textContent="Your little light has reached this wish. Thank you! ✨";
-
-   /* Store this wish ID locally */
 
    try{
 
@@ -1711,6 +1713,11 @@ if(shareCode){
  hide("createSection");
  show("ownerSection");
  loadUniverseName();
+
+ if(previewMode){
+  show("previewLabel");
+ }
+
  loadOwnerWishes();
 
 }
