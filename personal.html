@@ -87,7 +87,7 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
  <div style="margin-top:30px;border-top:1px solid #34334b;padding-top:25px">
   <h2>Share Your Universe ✨</h2>
   <p class="subtitle">Create a beautiful invitation for your friends.</p>
-  <canvas id="sharePoster" style="width:100%;max-width:270px;aspect-ratio:1/1;border-radius:14px;margin:15px auto;display:block"></canvas>
+  <canvas id="sharePoster" style="width:100%;max-width:340px;aspect-ratio:1080/1182;border-radius:14px;margin:15px auto;display:block;background:#080d20"></canvas>
   <button type="button" onclick="downloadPoster()">Download Poster</button>
   <button type="button" onclick="sharePoster()">Share Your Universe ✨</button>
   <p class="small">Share your poster on WhatsApp Status, Instagram Stories or with your friends.</p>
@@ -363,7 +363,7 @@ function createPersonalStars(){
  });
 }
 
-/* UPDATED: LOAD PERSONAL WISH APPRECIATION COUNTS */
+/* LOAD PERSONAL WISH APPRECIATION COUNTS */
 async function loadPersonalLightCounts(){
  const ids=wishesData
   .map(item=>Number(item.id))
@@ -508,7 +508,7 @@ function updatePersonalLightDisplay(){
  }
 }
 
-/* UPDATED: SEND A LITTLE LIGHT */
+/* SEND A LITTLE LIGHT */
 async function sendPersonalLight(){
  const item=wishesData[currentWishIndex];
  if(!item||!item.id||!ownerToken)return;
@@ -551,7 +551,6 @@ async function sendPersonalLight(){
    status.textContent="Your little light has reached this wish. Thank you! ✨";
   }
 
-  /* Save local duplicate-prevention status after server success */
   try{
    let sent=JSON.parse(localStorage.getItem("thousand_wishes_personal_sent")||"[]");
    if(!sent.includes(String(item.id)))sent.push(String(item.id));
@@ -570,117 +569,78 @@ async function sendPersonalLight(){
  }
 }
 
-/* POSTER DESIGN */
+/* PERSONALIZED POSTER — APPROVED MASTER ARTWORK */
 async function generatePoster(){
  const canvas=document.getElementById("sharePoster");
  const ctx=canvas.getContext("2d");
- const shareURL=document.getElementById("shareLink").textContent;
- const universeName=document.getElementById("universeTitle").textContent.replace("'s Universe","");
 
- if(!shareURL||!shareURL.startsWith("http"))throw new Error("Sharing link is not ready.");
+ const shareURL=document.getElementById("shareLink").textContent.trim();
+ const universeName=document.getElementById("universeTitle")
+  .textContent.replace(/'s Universe$/,"").trim();
+
+ if(!shareURL||!shareURL.startsWith("http")){
+  throw new Error("Sharing link is not ready.");
+ }
+
+ if(typeof QRCode==="undefined"){
+  throw new Error("QR code library did not load.");
+ }
 
  canvas.width=1080;
- canvas.height=1080;
+ canvas.height=1182;
 
- const bg=ctx.createLinearGradient(0,0,1080,1080);
- bg.addColorStop(0,"#fffdf7");
- bg.addColorStop(.55,"#f8f2e7");
- bg.addColorStop(1,"#eee5d5");
- ctx.fillStyle=bg;
- ctx.fillRect(0,0,1080,1080);
+ /* Load the exact approved background artwork */
+ const background=new Image();
+ background.src="personal-poster-final.jpg";
 
- const glow=ctx.createRadialGradient(540,430,20,540,430,570);
- glow.addColorStop(0,"rgba(224,181,99,.28)");
- glow.addColorStop(1,"rgba(224,181,99,0)");
- ctx.fillStyle=glow;
- ctx.fillRect(0,0,1080,1080);
-
- ctx.strokeStyle="#bd9656";
- ctx.lineWidth=3;
- ctx.strokeRect(30,30,1020,1020);
- ctx.strokeStyle="rgba(183,143,72,.25)";
- ctx.lineWidth=1.5;
- ctx.strokeRect(44,44,992,992);
-
- for(let i=0;i<180;i++){
-  const x=Math.random()*1080,y=Math.random()*1080,r=Math.random()*2.2+.5;
-  ctx.beginPath();
-  ctx.arc(x,y,r,0,Math.PI*2);
-  ctx.fillStyle="rgba(170,128,58,.38)";
-  ctx.fill();
- }
-
- function drawStar(x,y,size){
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.shadowColor="#d6ad5c";
-  ctx.shadowBlur=16;
-  ctx.fillStyle="#c99c4f";
-  ctx.beginPath();
-  for(let i=0;i<16;i++){
-   const angle=i*Math.PI/8;
-   const radius=i%2===0?size:size*.22;
-   const px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;
-   if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+ await new Promise((resolve,reject)=>{
+  if(background.complete&&background.naturalWidth){
+   resolve();
+   return;
   }
-  ctx.closePath();ctx.fill();ctx.restore();
+  background.onload=resolve;
+  background.onerror=()=>{
+   reject(new Error("Poster image not found. Please check that personal-poster-final.jpg is in your repository root."));
+  };
+ });
+
+ ctx.clearRect(0,0,1080,1182);
+ ctx.drawImage(background,0,0,1080,1182);
+
+ /* Add only the personalized universe name.
+    No extra border, banner, or decoration is drawn. */
+ ctx.save();
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ ctx.fillStyle="#fff8f5";
+ ctx.shadowColor="#ffb9dc";
+ ctx.shadowBlur=12;
+
+ const nameText=universeName+"'s Universe";
+ let fontSize=68;
+ ctx.font="italic bold "+fontSize+"px Georgia";
+
+ while(ctx.measureText(nameText).width>850&&fontSize>30){
+  fontSize-=2;
+  ctx.font="italic bold "+fontSize+"px Georgia";
  }
 
- function drawBurst(x,y,radius){
-  ctx.save();ctx.translate(x,y);
-  for(let i=0;i<24;i++){
-   const angle=i*Math.PI/12;
-   ctx.beginPath();
-   ctx.moveTo(Math.cos(angle)*radius*.25,Math.sin(angle)*radius*.25);
-   ctx.lineTo(Math.cos(angle)*radius,Math.sin(angle)*radius);
-   ctx.strokeStyle="rgba(183,143,72,.55)";
-   ctx.lineWidth=2;ctx.stroke();
-  }
-  ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);
-  ctx.fillStyle="#c99d51";ctx.fill();ctx.restore();
- }
+ /* Empty name area between the tagline and invitation */
+ ctx.fillText(nameText,540,515,870);
+ ctx.restore();
 
- drawStar(145,160,25);drawStar(925,160,35);drawStar(255,420,12);drawStar(825,420,12);
- drawStar(145,690,20);drawStar(935,760,22);drawStar(235,940,14);drawStar(850,930,14);
- drawBurst(145,275,48);drawBurst(935,300,38);drawBurst(145,870,42);drawBurst(935,850,42);
-
- ctx.textAlign="center";ctx.textBaseline="alphabetic";
- ctx.fillStyle="#966b2e";ctx.font="bold 40px Arial";
- ctx.fillText("A NEW BEGINNING WITH",540,105);
- ctx.fillText("THOUSANDS OF WISHES",540,150);
-
- ctx.beginPath();ctx.moveTo(170,175);ctx.lineTo(910,175);
- ctx.strokeStyle="#c99c4f";ctx.lineWidth=2;ctx.stroke();
- drawStar(540,175,13);
-
- ctx.fillStyle="#26304b";ctx.font="bold 54px Georgia";
- ctx.fillText("WELCOME TO",540,245);
-
- const yearGradient=ctx.createLinearGradient(250,260,830,430);
- yearGradient.addColorStop(0,"#a77b35");
- yearGradient.addColorStop(.5,"#e1bd77");
- yearGradient.addColorStop(1,"#a77b35");
- ctx.fillStyle=yearGradient;ctx.font="bold 210px Georgia";
- ctx.shadowColor="rgba(185,140,62,.22)";ctx.shadowBlur=18;
- ctx.fillText("2027",540,425);ctx.shadowBlur=0;
-
- ctx.fillStyle="#26304b";ctx.font="italic 36px Georgia";
- ctx.fillText("Every wish is a star. Every star tells a story.",540,490,940);
-
- ctx.beginPath();ctx.roundRect(105,520,870,70,35);
- ctx.strokeStyle="#d4a34f";ctx.lineWidth=2;ctx.stroke();
- ctx.fillStyle="#986522";ctx.font="italic 29px Georgia";
- ctx.fillText("Create a wish. Share a little hope. Be part of the universe.",540,565,810);
-
- ctx.fillStyle="#26304b";ctx.font="italic 64px Georgia";
- ctx.fillText(universeName+"'s Universe",540,675,930);
- ctx.fillStyle="#a77b35";ctx.font="bold 34px Georgia";
- ctx.fillText("SHARE A WISH FOR 2027",540,740);
-
- if(typeof QRCode==="undefined")throw new Error("QR code library did not load.");
-
+ /* Generate the unique QR code for this user's sharing link */
  const qrBox=document.createElement("div");
- new QRCode(qrBox,{text:shareURL,width:200,height:200,colorDark:"#172039",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+
+ new QRCode(qrBox,{
+  text:shareURL,
+  width:240,
+  height:240,
+  colorDark:"#101326",
+  colorLight:"#ffffff",
+  correctLevel:QRCode.CorrectLevel.H
+ });
+
  await new Promise(resolve=>setTimeout(resolve,300));
 
  const qrCanvas=qrBox.querySelector("canvas");
@@ -688,16 +648,23 @@ async function generatePoster(){
  let qrSource=qrCanvas;
 
  if(!qrSource&&qrImage){
-  if(!qrImage.complete)await new Promise(resolve=>{qrImage.onload=resolve;qrImage.onerror=resolve;});
+  if(!qrImage.complete){
+   await new Promise(resolve=>{
+    qrImage.onload=resolve;
+    qrImage.onerror=resolve;
+   });
+  }
   qrSource=qrImage;
  }
- if(!qrSource)throw new Error("QR code could not be generated.");
 
- ctx.save();ctx.shadowColor="rgba(70,55,30,.15)";ctx.shadowBlur=18;
- ctx.fillStyle="#ffffff";ctx.fillRect(420,765,240,210);ctx.restore();
- ctx.drawImage(qrSource,440,775,200,190);
- ctx.fillStyle="#a77b35";ctx.font="bold 30px Georgia";
- ctx.fillText("SCAN TO SEND A WISH",540,1020);
+ if(!qrSource){
+  throw new Error("Personal QR code could not be generated.");
+ }
+
+ /* Place QR inside the existing blank wooden sign.
+    The original wooden sign and its wording remain untouched. */
+ ctx.drawImage(qrSource,790,790,195,195);
+
  return canvas;
 }
 
@@ -709,7 +676,9 @@ async function downloadPoster(){
   link.download="my-personal-universe-2027.png";
   link.href=poster.toDataURL("image/png");
   link.click();
- }catch(error){alert("Unable to create poster: "+error.message);}
+ }catch(error){
+  alert("Unable to create poster: "+error.message);
+ }
 }
 
 /* SHARE POSTER */
@@ -718,19 +687,25 @@ async function sharePoster(){
   const poster=await generatePoster();
   const blob=await new Promise(resolve=>poster.toBlob(resolve,"image/png"));
   if(!blob)throw new Error("Unable to prepare poster.");
+
   const file=new File([blob],"my-personal-universe-2027.png",{type:"image/png"});
+
   const shareData={
    files:[file],
    title:"My Personal Universe | 2027",
    text:"Discover my universe and leave a wish ✨\n"+document.getElementById("shareLink").textContent
   };
-  if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share(shareData);
-  else{
+
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share(shareData);
+  }else{
    await downloadPoster();
    alert("Poster downloaded! You can now share it with your friends.");
   }
  }catch(error){
-  if(error.name!=="AbortError")alert("Sharing is unavailable. Please download the poster instead.");
+  if(error.name!=="AbortError"){
+   alert("Sharing is unavailable. Please download the poster instead.");
+  }
  }
 }
 
