@@ -957,6 +957,17 @@ async function loadOwnerWishes(){
   const starWord=wishTotal===1?"Star":"Stars";
   const wishWord=wishTotal===1?"Wish":"Wishes";
 
+  /* UPDATE PRIVATE DASHBOARD STATISTICS */
+
+document.getElementById("dashboardWishCount").textContent =
+  wishTotal;
+
+const totalLights = Object.values(personalWishLightCounts)
+  .reduce((total, count) => total + (Number(count) || 0), 0);
+
+document.getElementById("dashboardLightCount").textContent =
+  totalLights;
+
   document.getElementById("wishStats").textContent=
    wishTotal+" "+wishWord+" Received · "+wishTotal+" "+starWord+" Shining ✨";
 
