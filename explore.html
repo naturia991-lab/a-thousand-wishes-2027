@@ -1121,7 +1121,8 @@ for (let attempt = 0; attempt < 200; attempt++) {
 
 function draw() {
 
-  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  const scrollTop = window.scrollY || 0;
+ctx.clearRect(0, 0, innerWidth, innerHeight);
 
   backgroundStars.forEach(s => {
 
@@ -1146,12 +1147,20 @@ function draw() {
     );
 
     const twinkle = 0.75 + 0.25 * pulse;
-    const r = 3 * (0.92 + 0.08 * pulse);
+const r = 3 * (0.92 + 0.08 * pulse);
 
-    ctx.save();
+// Draw only stars currently visible on screen.
+if (
+  s.y < scrollTop - 30 ||
+  s.y > scrollTop + innerHeight + 30
+) {
+  return;
+}
 
-    ctx.globalAlpha = s.alpha * twinkle;
-    ctx.translate(s.x, s.y);
+ctx.save();
+
+ctx.globalAlpha = s.alpha * twinkle;
+ctx.translate(s.x, s.y - scrollTop);
 
     ctx.shadowBlur =
       4 + 2 * (0.5 + 0.5 * pulse);
@@ -1599,7 +1608,8 @@ canvas.addEventListener("pointerdown", function(event) {
   const rect = canvas.getBoundingClientRect();
 
   const x = event.clientX - rect.left;
-  const y = event.clientY - rect.top;
+const y = event.clientY - rect.top +
+          (window.scrollY || 0);
 
   let nearest = null;
   let shortest = 25;
