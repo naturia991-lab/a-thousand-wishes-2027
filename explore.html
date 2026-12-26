@@ -71,6 +71,7 @@ body {
   background: #10172b;
   white-space: nowrap;
 }
+
 .count {
   position: fixed;
   bottom: 75px;
@@ -91,6 +92,8 @@ body {
   color: #aeb3c7;
   pointer-events: none;
 }
+
+/* WISH MODAL */
 
 .modal {
   display: none;
@@ -136,6 +139,8 @@ body {
 .card {
   width: 100%;
   max-width: 390px;
+  max-height: 88vh;
+  overflow-y: auto;
   padding: 35px 25px;
   text-align: center;
   border: 1px solid #b99a5c;
@@ -183,6 +188,101 @@ body {
   padding: 11px 25px;
   font-size: 13px;
 }
+
+/* SEND A LITTLE LIGHT */
+
+.light-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #d9bd8230;
+}
+
+.light-count {
+  color: #e6d3a9;
+  font: 19px Georgia, serif;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.light-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 275px;
+  padding: 13px 15px;
+  color: #f2dcae;
+  background: linear-gradient(135deg, #28203a, #171b35);
+  border: 1px solid #d9bd8270;
+  border-radius: 30px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1.4px;
+  box-shadow: 0 0 14px #d9bd8215;
+  transition: .3s;
+}
+
+.light-button:hover:not(:disabled) {
+  border-color: #f4dba0;
+  box-shadow: 0 0 22px #eac36d55;
+  transform: translateY(-2px);
+}
+
+.light-button:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+.light-button .heart {
+  color: #f3c5a9;
+  font-size: 19px;
+  text-shadow: 0 0 10px #f0a9a9;
+  display: inline-block;
+}
+
+.light-button.lit .heart {
+  animation: heartPulse .7s ease;
+}
+
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.65); }
+  65% { transform: scale(.85); }
+  100% { transform: scale(1); }
+}
+
+.light-status {
+  min-height: 20px;
+  margin: 11px 0 0;
+  font: 11px/1.6 Arial, sans-serif;
+  color: #d9bd82;
+}
+
+.light-particle {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  color: #f5d99e;
+  font-size: 21px;
+  text-shadow: 0 0 12px #f0c66c;
+  animation: lightFloat 1.3s ease-out forwards;
+}
+
+@keyframes lightFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(.5) rotate(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-85px) scale(1.4) rotate(35deg);
+  }
+}
+
+/* LAUNCH MESSAGE */
 
 .launch-message {
   position: fixed;
@@ -237,6 +337,32 @@ body {
   font: 22px Georgia, serif;
   margin: 25px 0;
 }
+
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  #wishText {
+    font-size: 20px;
+  }
+
+  .header {
+    top: 22px;
+  }
+
+  .light-button {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
 
@@ -284,21 +410,51 @@ body {
 <div id="status">Connecting to the universe...</div>
 <div class="count" id="count">0 WISHES IN THE SKY</div>
 
+<!-- WISH MODAL -->
+
 <div class="modal" id="modal">
   <div class="card">
+
     <div class="star">✦</div>
+
     <h2>A WISH FOR 2027</h2>
+
     <div id="wishText"></div>
+
     <div id="wishName"></div>
+
+    <!-- SEND A LITTLE LIGHT -->
+
+    <div class="light-section" id="lightSection">
+
+      <p class="light-count" id="lightCount">
+        ✨ Loading appreciation...
+      </p>
+
+      <button
+        class="light-button"
+        id="lightButton"
+        onclick="sendLittleLight()"
+      >
+        <span class="heart">♥</span>
+        SEND A LITTLE LIGHT
+        <span>✦</span>
+      </button>
+
+      <p class="light-status" id="lightStatus"></p>
+
+    </div>
+
     <button class="close" onclick="closeWish()">
       Return to the stars
     </button>
+
   </div>
 </div>
 
 <script>
 
-// SUPABASE CONNECTION
+/* SUPABASE CONNECTION */
 
 const SUPABASE_URL =
   "https://oafvebluabzpctgklwiu.supabase.co";
@@ -310,11 +466,62 @@ const API =
   SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
 
 const headers = {
-  apikey: SUPABASE_KEY
+  apikey: SUPABASE_KEY,
+  Authorization: "Bearer " + SUPABASE_KEY,
+  "Content-Type": "application/json"
 };
 
 
-// OPENING DATE
+/* BROWSER REACTION IDENTITY */
+
+function createVisitorToken() {
+
+  try {
+
+    let token = localStorage.getItem(
+      "thousand_wishes_light_token"
+    );
+
+    if (token) return token;
+
+    if (crypto.randomUUID) {
+      token = crypto.randomUUID() + crypto.randomUUID();
+    } else {
+      token =
+        Date.now().toString(36) +
+        Math.random().toString(36).slice(2) +
+        Math.random().toString(36).slice(2) +
+        Math.random().toString(36).slice(2);
+    }
+
+    localStorage.setItem(
+      "thousand_wishes_light_token",
+      token
+    );
+
+    return token;
+
+  } catch (error) {
+
+    console.warn("Browser storage unavailable:", error);
+
+    return (
+      Date.now().toString(36) +
+      Math.random().toString(36).slice(2) +
+      Math.random().toString(36).slice(2)
+    );
+
+  }
+
+}
+
+const visitorToken = createVisitorToken();
+
+let lightRequestInProgress = false;
+let selectedWish = null;
+
+
+/* OPENING DATE */
 
 const openingDate =
   new Date("2027-01-01T00:00:00+05:30");
@@ -324,14 +531,13 @@ function isUniverseUnlocked() {
 }
 
 
-// CANVAS SETUP
+/* CANVAS SETUP */
 
 const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 
 let stars = [];
 let backgroundStars = [];
-let selectedWish = null;
 
 function resize() {
 
@@ -364,7 +570,7 @@ window.addEventListener("resize", resize);
 resize();
 
 
-// CREATE OR UPDATE A STABLE STAR FOR EACH WISH
+/* CREATE OR UPDATE A STABLE STAR FOR EACH WISH */
 
 function createStar(item) {
 
@@ -372,11 +578,13 @@ function createStar(item) {
     s => String(s.wish.id) === String(item.id)
   );
 
-  // Update existing star when real wishes become available.
   if (existing) {
+
     existing.wish.text = item.text;
     existing.wish.name = item.name;
+
     return;
+
   }
 
   let seed = 0;
@@ -419,12 +627,16 @@ function createStar(item) {
     );
 
     if (suitable) break;
+
   }
 
   stars.push({
-    x: x,
-    y: y,
+
+    x,
+    y,
+
     alpha: 0,
+
     phase: random() * Math.PI * 2,
 
     wish: {
@@ -432,18 +644,17 @@ function createStar(item) {
       text: item.text,
       name: item.name
     }
+
   });
 
 }
 
 
-// DRAW THE UNIVERSE
+/* DRAW THE UNIVERSE */
 
 function draw() {
 
   ctx.clearRect(0, 0, innerWidth, innerHeight);
-
-  // Background stars
 
   backgroundStars.forEach(s => {
 
@@ -458,8 +669,6 @@ function draw() {
     ctx.fill();
 
   });
-
-  // Eight-pointed golden wish stars
 
   stars.forEach(s => {
 
@@ -519,7 +728,7 @@ function draw() {
 draw();
 
 
-// LOAD WISHES FROM SUPABASE
+/* LOAD WISHES FROM SUPABASE */
 
 async function loadWishes() {
 
@@ -538,28 +747,36 @@ async function loadWishes() {
   try {
 
     const response = await fetch(
+
       SUPABASE_URL.replace(/\/+$/, "") +
       "/rest/v1/rpc/get_public_wishes",
+
       {
+
         method: "POST",
-        headers: {
-          ...headers,
-          "Content-Type": "application/json"
-        },
+
+        headers,
+
         body: JSON.stringify({}),
+
         signal: controller.signal,
+
         cache: "no-store"
+
       }
+
     );
 
     clearTimeout(timeout);
 
     if (!response.ok) {
+
       throw new Error(
         "Supabase error " +
         response.status + ": " +
         await response.text()
       );
+
     }
 
     const data = await response.json();
@@ -567,9 +784,11 @@ async function loadWishes() {
     data.forEach(item => {
 
       createStar({
+
         id: item.id,
         text: item.wish,
         name: item.visitor_name || "Anonymous"
+
       });
 
     });
@@ -589,11 +808,15 @@ async function loadWishes() {
     console.error("Loading wishes failed:", error);
 
     if (error.name === "AbortError") {
+
       status.textContent =
         "Connection timed out. Please check your internet.";
+
     } else {
+
       status.textContent =
         "Unable to load wishes: " + error.message;
+
     }
 
   }
@@ -601,7 +824,257 @@ async function loadWishes() {
 }
 
 
-// OPEN WISH OR ANNOUNCEMENT WHEN TOUCHING A STAR
+/* LOAD APPRECIATION COUNT */
+
+async function loadLightCount(wishId) {
+
+  const countElement =
+    document.getElementById("lightCount");
+
+  const statusElement =
+    document.getElementById("lightStatus");
+
+  const button =
+    document.getElementById("lightButton");
+
+  countElement.textContent =
+    "✨ Loading appreciation...";
+
+  statusElement.textContent = "";
+
+  button.disabled = false;
+  button.classList.remove("lit");
+
+  button.innerHTML =
+    '<span class="heart">♥</span> SEND A LITTLE LIGHT <span>✦</span>';
+
+  try {
+
+    const response = await fetch(
+
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_wish_light_counts",
+
+      {
+
+        method: "POST",
+
+        headers,
+
+        body: JSON.stringify({
+
+          p_wish_ids: [Number(wishId)]
+
+        }),
+
+        cache: "no-store"
+
+      }
+
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+
+    if (
+      selectedWish &&
+      String(selectedWish.id) === String(wishId)
+    ) {
+
+      const result = data.find(
+        item => String(item.wish_id) === String(wishId)
+      );
+
+      const count = result
+        ? Number(result.light_count)
+        : 0;
+
+      countElement.textContent =
+        "✧ " + count +
+        (count === 1
+          ? " person sent a little light"
+          : " people sent a little light");
+
+    }
+
+  } catch (error) {
+
+    console.error("Light count loading failed:", error);
+
+    if (
+      selectedWish &&
+      String(selectedWish.id) === String(wishId)
+    ) {
+
+      countElement.textContent =
+        "Appreciation count unavailable";
+
+    }
+
+  }
+
+}
+
+
+/* SEND A LITTLE LIGHT */
+
+async function sendLittleLight() {
+
+  if (!selectedWish || lightRequestInProgress) return;
+
+  const button =
+    document.getElementById("lightButton");
+
+  const status =
+    document.getElementById("lightStatus");
+
+  const countElement =
+    document.getElementById("lightCount");
+
+  lightRequestInProgress = true;
+
+  button.disabled = true;
+
+  status.textContent = "Sending a little light...";
+
+  try {
+
+    const response = await fetch(
+
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/send_wish_light",
+
+      {
+
+        method: "POST",
+
+        headers,
+
+        body: JSON.stringify({
+
+          p_wish_id: Number(selectedWish.id),
+
+          p_visitor_token: visitorToken
+
+        })
+
+      }
+
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+
+    const result = Array.isArray(data)
+      ? data[0]
+      : data;
+
+    if (!result) {
+      throw new Error("No reaction result was returned.");
+    }
+
+    const count = Number(result.light_count);
+
+    countElement.textContent =
+      "✧ " + count +
+      (count === 1
+        ? " person sent a little light"
+        : " people sent a little light");
+
+    if (result.already_sent) {
+
+      status.textContent =
+        "You've already sent a little light to this wish. Thank you! ✨";
+
+      button.innerHTML =
+        '<span class="heart">♥</span> LIGHT ALREADY SENT';
+
+      button.disabled = true;
+
+    } else {
+
+      status.textContent =
+        "Your little light has reached this wish. Thank you! ✨";
+
+      button.classList.add("lit");
+
+      button.innerHTML =
+        '<span class="heart">♥</span> YOU SENT A LITTLE LIGHT';
+
+      button.disabled = true;
+
+      createLightAnimation(button);
+
+    }
+
+  } catch (error) {
+
+    console.error("Sending light failed:", error);
+
+    status.textContent =
+      "Could not send your light. Please try again.";
+
+    button.disabled = false;
+
+  } finally {
+
+    lightRequestInProgress = false;
+
+  }
+
+}
+
+
+/* GOLDEN HEART ANIMATION */
+
+function createLightAnimation(button) {
+
+  const rect = button.getBoundingClientRect();
+
+  const symbols = ["♥", "✦", "✧", "⋆", "♥"];
+
+  for (let i = 0; i < 9; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "light-particle";
+
+    particle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left =
+      (
+        rect.left +
+        rect.width / 2 +
+        (Math.random() - .5) * 100
+      ) + "px";
+
+    particle.style.top =
+      (
+        rect.top +
+        rect.height / 2 +
+        (Math.random() - .5) * 20
+      ) + "px";
+
+    particle.style.animationDelay =
+      (Math.random() * .3) + "s";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 1700);
+
+  }
+
+}
+
+
+/* OPEN WISH OR ANNOUNCEMENT WHEN TOUCHING A STAR */
 
 canvas.addEventListener("pointerdown", function(event) {
 
@@ -634,25 +1107,26 @@ canvas.addEventListener("pointerdown", function(event) {
 
   if (!nearest) return;
 
-  // Before New Year: show the announcement.
-
   if (!isUniverseUnlocked()) {
 
     document.getElementById("launchMessage")
       .classList.add("show");
 
     return;
-  }
 
-  // From New Year: reveal the actual wish.
+  }
 
   selectedWish = nearest.wish;
 
   if (!selectedWish.text) {
+
     document.getElementById("status").textContent =
       "Please wait while the wish is loading.";
+
     loadWishes();
+
     return;
+
   }
 
   document.getElementById("wishText").textContent =
@@ -663,13 +1137,19 @@ canvas.addEventListener("pointerdown", function(event) {
 
   document.getElementById("modal").classList.add("show");
 
+  loadLightCount(selectedWish.id);
+
 });
 
 
-// CLOSE WISH
+/* CLOSE WISH */
 
 function closeWish() {
+
   document.getElementById("modal").classList.remove("show");
+
+  selectedWish = null;
+
 }
 
 document.getElementById("modal").addEventListener(
@@ -684,11 +1164,13 @@ document.getElementById("modal").addEventListener(
 );
 
 
-// CLOSE LAUNCH ANNOUNCEMENT
+/* CLOSE LAUNCH ANNOUNCEMENT */
 
 function closeLaunchMessage() {
+
   document.getElementById("launchMessage")
     .classList.remove("show");
+
 }
 
 document.getElementById("launchMessage").addEventListener(
@@ -703,7 +1185,7 @@ document.getElementById("launchMessage").addEventListener(
 );
 
 
-// START THE UNIVERSE IMMEDIATELY
+/* START THE UNIVERSE */
 
 loadWishes();
 
