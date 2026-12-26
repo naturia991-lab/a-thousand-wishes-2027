@@ -734,45 +734,169 @@ async function verifyPublicUniverse() {
       homeButton.classList.remove("hidden");
       return;
     }
+/* OWNER LINK RECOVERY */
+const SAVED_UNIVERSE_KEY="thousand_wishes_saved_universe";
 
-    const name = result[0].display_name;
+function saveOwnerAccess(token,name){
+ if(!token || typeof token !== "string") return false;
 
-    if (!name) {
-      status.textContent =
-        "We couldn't load this universe correctly. Please try again.";
+ try{
+  const saved={
+   owner_token:token,
+   display_name:name||"",
+   saved_at:new Date().toISOString()
+  };
 
-      retryButton.classList.remove("hidden");
-      return;
-    }
+  localStorage.setItem(
+   SAVED_UNIVERSE_KEY,
+   JSON.stringify(saved)
+  );
 
-    document.getElementById("universeTitle").textContent =
-      name + "'s Universe";
+  const verification=JSON.parse(
+   localStorage.getItem(SAVED_UNIVERSE_KEY)||"null"
+  );
 
-    document.getElementById("recipientText").textContent =
-      "You are visiting " + name +
-      "'s universe. Leave a beautiful wish beneath their stars.";
+  return !!(
+   verification &&
+   verification.owner_token === token
+  );
 
-    status.textContent = "";
-
-    sender.classList.remove("hidden");
-    wish.classList.remove("hidden");
-    sendButton.classList.remove("hidden");
-
-  } catch (error) {
-    console.error("Public universe verification:", error);
-
-    status.textContent =
-      "We couldn't reach this universe right now. Please check your internet connection and try again.";
-
-    retryButton.classList.remove("hidden");
-  }
+ }catch(error){
+  console.error("Could not save private universe access.",error);
+  return false;
+ }
 }
 
-   
-   /* Keep the saved owner details up to date. */
-   if(ownerToken)updateSavedUniverseName(name);
+function updateSavedUniverseName(name){
+ if(!ownerToken||!name)return;
+
+ try{
+  const saved=JSON.parse(
+   localStorage.getItem(SAVED_UNIVERSE_KEY)||"null"
+  );
+
+  if(saved&&saved.owner_token===ownerToken){
+   saved.display_name=name;
+   localStorage.setItem(
+    SAVED_UNIVERSE_KEY,
+    JSON.stringify(saved)
+   );
   }
- }catch(error){console.error("Universe name:",error);}
+ }catch(error){
+  console.warn("Could not update saved universe name.");
+ }
+}
+
+if(ownerToken){
+ saveOwnerAccess(ownerToken,"");
+}
+
+/* LOAD UNIVERSE NAME */
+async function loadUniverseName(){
+ try{
+  let result;
+
+  if(shareCode){
+   result=await callRPC(
+    "get_universe_by_share_code",
+    {p_share_code:shareCode}
+   );
+  }else if(ownerToken){
+   result=await callRPC(
+    "get_universe_by_owner_token",
+    {p_owner_token:ownerToken}
+   );
+  }
+
+  if(result&&result.length){
+   const name=result[0].display_name;
+
+   document.getElementById("universeTitle").textContent=
+    name+"'s Universe";
+
+   document.getElementById("recipientText").textContent=
+    "You are visiting "+name+
+    "'s universe. Leave a beautiful wish beneath their stars.";
+
+   if(ownerToken){
+    updateSavedUniverseName(name);
+   }
+  }
+
+ }catch(error){
+  console.error("Universe name:",error);
+ }
+}
+
+
+/* VERIFY PUBLIC UNIVERSE BEFORE SHOWING THE WISH FORM */
+async function verifyPublicUniverse(){
+
+ const status=document.getElementById("shareLinkStatus");
+ const sender=document.getElementById("senderName");
+ const wish=document.getElementById("wishText");
+ const sendButton=document.getElementById("sendButton");
+ const retryButton=document.getElementById("retryShareButton");
+ const homeButton=document.getElementById("returnHomeButton");
+
+ sender.classList.add("hidden");
+ wish.classList.add("hidden");
+ sendButton.classList.add("hidden");
+ retryButton.classList.add("hidden");
+ homeButton.classList.add("hidden");
+
+ status.textContent=
+  "Finding this universe among the stars...";
+
+ try{
+
+  const result=await callRPC(
+   "get_universe_by_share_code",
+   {p_share_code:shareCode}
+  );
+
+  if(!Array.isArray(result)||result.length===0){
+
+   status.textContent=
+    "This universe could not be found. It may have been removed or the sharing link may be incorrect.";
+
+   homeButton.classList.remove("hidden");
+   return;
+  }
+
+  const name=result[0].display_name;
+
+  if(!name){
+
+   status.textContent=
+    "We couldn't load this universe correctly. Please try again.";
+
+   retryButton.classList.remove("hidden");
+   return;
+  }
+
+  document.getElementById("universeTitle").textContent=
+   name+"'s Universe";
+
+  document.getElementById("recipientText").textContent=
+   "You are visiting "+name+
+   "'s universe. Leave a beautiful wish beneath their stars.";
+
+  status.textContent="";
+
+  sender.classList.remove("hidden");
+  wish.classList.remove("hidden");
+  sendButton.classList.remove("hidden");
+
+ }catch(error){
+
+  console.error("Public universe verification:",error);
+
+  status.textContent=
+   "We couldn't reach this universe right now. Please check your internet connection and try again.";
+
+  retryButton.classList.remove("hidden");
+ }
 }
 
 /* FRIEND WISH SUBMISSION */
@@ -1351,7 +1475,7 @@ async function shareOwnerPoster() {
       alert("Sharing is unavailable. Please download the poster instead.");
     }
   }
-     }
+} 
 /* OPEN THE CORRECT PAGE */
 
 if(shareCode){
