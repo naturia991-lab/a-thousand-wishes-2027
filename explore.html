@@ -1178,7 +1178,45 @@ function draw() {
 
 draw();
 
+/* LOAD THE COMPLETE COMMUNITY CHALLENGE COUNT */
 
+async function loadChallengeCount(fallbackCount = 0) {
+
+  try {
+
+    const response = await fetch(
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_total_wish_count",
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({}),
+        cache: "no-store"
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+    const count = Number(data);
+
+    if (!Number.isFinite(count)) {
+      throw new Error("The server returned an invalid wish count.");
+    }
+
+    updateChallenge(count);
+
+  } catch (error) {
+
+    console.error("Total challenge count loading failed:", error);
+    updateChallenge(fallbackCount);
+
+  }
+
+}
+  
 /* LOAD WISHES FROM SUPABASE */
 
 async function loadWishes() {
@@ -1249,11 +1287,11 @@ async function loadWishes() {
     });
 
     /*
-      Use the actual number of wishes returned by Supabase.
-      There is no 1,000-wish maximum.
-    */
+  Display up to 150 public stars, but count all
+  public and personal wishes for challenge progress.
+*/
 
-    updateChallenge(data.length);
+await loadChallengeCount(data.length);
 
     status.textContent =
       stars.length
