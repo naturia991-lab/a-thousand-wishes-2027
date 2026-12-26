@@ -1147,16 +1147,10 @@ function updatePersonalUniverseButton() {
 
 /* VERIFY SAVED ACCESS WHEN THE HOMEPAGE LOADS */
 
-async function checkPersonalUniverseAccess() {
-  updatePersonalUniverseButton();
-
-  if (getSavedUniverse()) {
-    await verifySavedUniverse();
-  }
-
+function checkPersonalUniverseAccess() {
   updatePersonalUniverseButton();
 }
-
+  checkPersonalUniverseAccess();
 /* OPEN THE EXISTING OR CREATE A NEW UNIVERSE */
 
 function openPersonalUniverse() {
