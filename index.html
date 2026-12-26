@@ -762,11 +762,12 @@ textarea {
       <button class="secondary" onclick="showRandomWish()">
         DISCOVER A RANDOM WISH 
       </button>
-
-      <button class="secondary" onclick="window.location.href='personal.html'">
-        CREATE YOUR UNIVERSE ✨
+      <button
+  class="secondary"
+  id="createUniverseButton"
+  onclick="openPersonalUniverse()">
+  CREATE YOUR UNIVERSE ✨
       </button>
-
     </div>
 
     <div class="hint">
@@ -891,6 +892,69 @@ textarea {
 
 const SUPABASE_URL = "https://oafvebluabzpctgklwiu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+  /* PERSONAL UNIVERSE ACCESS RECOVERY */
+
+const SAVED_UNIVERSE_KEY = "thousand_wishes_saved_universe";
+
+function getSavedUniverse() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(SAVED_UNIVERSE_KEY) || "null"
+    );
+
+    if (
+      saved &&
+      typeof saved.owner_token === "string" &&
+      saved.owner_token.length >= 20
+    ) {
+      return saved;
+    }
+
+    return null;
+
+  } catch (error) {
+    console.warn("Saved universe could not be read:", error);
+    return null;
+  }
+}
+
+/* UPDATE THE EXISTING BUTTON */
+
+function updatePersonalUniverseButton() {
+
+  const button = document.getElementById("createUniverseButton");
+  if (!button) return;
+
+  const saved = getSavedUniverse();
+
+  button.textContent = saved
+    ? "MY UNIVERSE ✨"
+    : "CREATE YOUR UNIVERSE ✨";
+}
+
+/* OPEN THE EXISTING OR CREATE A NEW UNIVERSE */
+
+function openPersonalUniverse() {
+
+  const saved = getSavedUniverse();
+
+  if (saved) {
+
+    window.location.href =
+      "personal.html?owner=" +
+      encodeURIComponent(saved.owner_token);
+
+  } else {
+
+    window.location.href = "personal.html";
+
+  }
+
+}
+
+/* CHECK WHEN THE HOMEPAGE LOADS */
+
+updatePersonalUniverseButton();
 
 const API = SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
 
