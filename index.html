@@ -223,6 +223,32 @@ button {
   color: #89899e;
 }
 
+  .wish-load-status {
+  display: none;
+  margin-top: 16px;
+  color: #c9b98f;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.wish-retry-button {
+  display: none;
+  margin: 10px auto 0;
+  padding: 9px 17px;
+  background: transparent;
+  border: 1px solid #c9a45e;
+  border-radius: 14px;
+  color: #e8cf99;
+  font: 10px 'DM Sans', sans-serif;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.wish-retry-button:hover {
+  background: #c9a45e22;
+}
+
 .star-symbol {
   color: #e8d29f;
   font-size: 20px;
@@ -895,6 +921,16 @@ textarea {
       ✧ &nbsp; TAP A STAR TO DISCOVER A WISH &nbsp; ✧
     </div>
 
+    <div id="wishLoadStatus" class="wish-load-status" role="status" aria-live="polite"></div>
+
+<button
+  id="wishRetryButton"
+  class="wish-retry-button"
+  type="button"
+  onclick="loadWishes()">
+  TRY AGAIN
+</button>
+
   </section>
 
   <!-- A GROWING UNIVERSE -->
@@ -1354,6 +1390,21 @@ async function loadWishes() {
 
   if (!universeUnlocked) return;
 
+  const status = document.getElementById("wishLoadStatus");
+  const retryButton = document.getElementById("wishRetryButton");
+
+  if (status) {
+    status.style.display = "block";
+    status.textContent = "Gathering wishes from across our universes...";
+  }
+
+  if (retryButton) {
+    retryButton.style.display = "none";
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+
   try {
 
     const response = await fetch(
@@ -1363,27 +1414,61 @@ async function loadWishes() {
         method: "POST",
         headers,
         body: JSON.stringify({}),
-        cache: "no-store"
+        cache: "no-store",
+        signal: controller.signal
       }
     );
 
     if (!response.ok) {
-      throw new Error(await response.text());
+      throw new Error("The server could not load the wishes.");
     }
 
     const data = await response.json();
 
-    wishes = data.map(item => ({
+    if (!Array.isArray(data)) {
+      throw new Error("The server returned an unexpected response.");
+    }
+
+    const loadedWishes = data.map(item => ({
       id: item.id,
       text: item.wish,
       name: item.visitor_name || "Anonymous"
     }));
 
+    wishes = loadedWishes;
     wishStars = [];
+
     wishes.forEach(addWishStar);
 
+    if (status) {
+      status.style.display = "none";
+      status.textContent = "";
+    }
+
+    if (retryButton) {
+      retryButton.style.display = "none";
+    }
+
   } catch (error) {
+
     console.error("Wish loading failed:", error);
+
+    if (status) {
+      status.style.display = "block";
+
+      status.textContent = error.name === "AbortError"
+        ? "The connection is taking longer than expected. Please try again."
+        : "We couldn't gather the wishes right now. Please try again shortly.";
+    }
+
+    if (retryButton) {
+      retryButton.style.display = "block";
+    }
+
+  } finally {
+
+    clearTimeout(timeout);
+
   }
 
 }
