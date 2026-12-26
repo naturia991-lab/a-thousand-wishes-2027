@@ -721,6 +721,7 @@ function showCosmicLoader(message = "Gathering your wishes among the stars...") 
   if (text) text.textContent = message;
   loader.classList.remove("hidden");
 }
+  showCosmicLoader();
 
 function hideCosmicLoader() {
   const loader = document.getElementById("cosmicLoader");
