@@ -51,6 +51,50 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
 .bottom-actions{position:relative;bottom:auto;left:auto;transform:none;width:calc(100% - 30px);max-width:560px;margin:25px auto 20px;display:flex;gap:10px;z-index:20}
 .bottom-actions button{flex:1;min-width:0;padding:15px 8px;font-size:10px;letter-spacing:1px;line-height:1.5;margin:0}
 @media(max-width:380px){.bottom-actions button{font-size:9px;letter-spacing:.5px;padding:13px 5px}}
+
+ /* COMPACT OWNER SHARING SECTION */
+.owner-share-section {
+  margin: 22px auto 0;
+  padding: 17px 15px;
+  border: 1px solid rgba(226,195,133,.2);
+  border-radius: 17px;
+  background: rgba(255,255,255,.035);
+}
+
+.owner-share-section h2 {
+  font-size: 19px;
+  margin: 4px 0 8px;
+}
+
+.owner-share-section .subtitle {
+  font-size: 13px;
+  margin: 5px 0 10px;
+}
+
+.owner-share-section .linkbox {
+  font-size: 10px;
+  padding: 10px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.owner-share-section button {
+  font-size: 11px;
+  padding: 10px 16px;
+  margin: 5px 2px;
+}
+
+.owner-poster {
+  width: 112px;
+  height: auto;
+  aspect-ratio: 1080 / 1182;
+  object-fit: cover;
+  border-radius: 9px;
+  margin: 9px auto;
+  display: block;
+  border: 1px solid rgba(234,208,154,.35);
+  box-shadow: 0 5px 18px #0005;
+}
 </style>
 </head>
 
@@ -115,7 +159,44 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
  <p class="subtitle" id="ownerMessage">Your universe is waiting for its stars.</p>
  <div id="wishSky" class="wish-sky hidden"></div>
  <p id="wishStats" class="small">Your universe is waiting for its stars.</p>
- <p class="status" id="ownerStatus"></p>
+  <p class="status" id="ownerStatus"></p>
+</section>
+
+<!-- OWNER SHARING SECTION -->
+<section id="ownerShareSection" class="owner-share-section hidden">
+
+ <h2>Share Your Universe</h2>
+
+ <p class="subtitle">
+  Invite your friends to leave a little wish beneath your stars.
+ </p>
+
+ <p class="small">YOUR SHARING LINK</p>
+
+ <div class="linkbox" id="ownerShareLink"></div>
+
+ <button type="button" onclick="copyOwnerShareLink()">
+  Copy Link
+ </button>
+
+ <div style="border-top:1px solid rgba(234,208,154,.16);margin:13px 0 10px"></div>
+
+ <p class="small">YOUR PERSONAL UNIVERSE POSTER</p>
+
+ <canvas id="ownerSharePoster"
+  class="owner-poster"
+  width="1080"
+  height="1182">
+ </canvas>
+
+ <button type="button" onclick="downloadOwnerPoster()">
+  Download Poster
+ </button>
+
+ <button type="button" onclick="shareOwnerPoster()">
+  Share Poster
+ </button>
+
 </section>
 
 <footer>
@@ -761,6 +842,183 @@ async function sharePoster(){
  }
 }
 
+ /* OWNER SHARING LINK AND POSTER */
+
+async function loadOwnerSharingDetails() {
+  try {
+    const details = await callRPC(
+      "get_owner_universe_sharing_details",
+      { p_owner_token: ownerToken }
+    );
+
+    if (!Array.isArray(details) || !details.length) {
+      throw new Error("Universe details not found.");
+    }
+
+    const universe = details[0];
+
+    const sharingURL =
+      pageURL + "?share=" + encodeURIComponent(universe.share_code);
+
+    document.getElementById("ownerShareLink").textContent = sharingURL;
+
+    document.getElementById("universeTitle").textContent =
+      universe.display_name + "'s Universe";
+
+    show("ownerShareSection");
+
+  } catch (error) {
+    console.error("Owner sharing details:", error);
+    document.getElementById("ownerStatus").textContent =
+      "Sharing details could not be loaded. Please refresh the page.";
+  }
+}
+
+function copyOwnerShareLink() {
+  const link = document.getElementById("ownerShareLink").textContent;
+
+  if (!link) {
+    alert("Your sharing link is not ready yet.");
+    return;
+  }
+
+  navigator.clipboard.writeText(link)
+    .then(() => alert("Your universe link has been copied!"))
+    .catch(() => alert("Please copy this link manually:\n" + link));
+}
+
+async function generateOwnerPoster() {
+  const canvas = document.getElementById("ownerSharePoster");
+  const ctx = canvas.getContext("2d");
+
+  const shareURL =
+    document.getElementById("ownerShareLink").textContent.trim();
+
+  const universeName =
+    document.getElementById("universeTitle")
+      .textContent.replace(/'s Universe$/, "").trim();
+
+  if (!shareURL || typeof QRCode === "undefined") {
+    throw new Error("Poster resources are not ready.");
+  }
+
+  const background = new Image();
+  background.src = "personal-poster-final.jpg";
+
+  await new Promise((resolve, reject) => {
+    if (background.complete && background.naturalWidth) {
+      resolve();
+    } else {
+      background.onload = resolve;
+      background.onerror = () => reject(
+        new Error("Poster artwork could not be loaded.")
+      );
+    }
+  });
+
+  canvas.width = 1080;
+  canvas.height = 1182;
+
+  ctx.drawImage(background, 0, 0, 1080, 1182);
+
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#fff8f5";
+  ctx.shadowColor = "#ffb9dc";
+  ctx.shadowBlur = 12;
+
+  let fontSize = 68;
+  const nameText = universeName + "'s Universe";
+
+  ctx.font = "italic bold " + fontSize + "px Georgia";
+
+  while (ctx.measureText(nameText).width > 850 && fontSize > 30) {
+    fontSize -= 2;
+    ctx.font = "italic bold " + fontSize + "px Georgia";
+  }
+
+  ctx.fillText(nameText, 540, 515, 870);
+  ctx.restore();
+
+  const qrBox = document.createElement("div");
+
+  new QRCode(qrBox, {
+    text: shareURL,
+    width: 240,
+    height: 240,
+    colorDark: "#101326",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  await new Promise(resolve => setTimeout(resolve, 300));
+
+  const qrCanvas = qrBox.querySelector("canvas");
+
+  if (!qrCanvas) {
+    throw new Error("QR code could not be generated.");
+  }
+
+  ctx.save();
+  ctx.translate(887.5, 887.5);
+  ctx.rotate(4 * Math.PI / 180);
+  ctx.drawImage(qrCanvas, -90, -90, 180, 180);
+  ctx.restore();
+
+  return canvas;
+}
+
+async function downloadOwnerPoster() {
+  try {
+    const canvas = await generateOwnerPoster();
+    const link = document.createElement("a");
+
+    link.download = "my-personal-universe-2027.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+
+  } catch (error) {
+    alert("Unable to create poster: " + error.message);
+  }
+}
+
+async function shareOwnerPoster() {
+  try {
+    const canvas = await generateOwnerPoster();
+
+    const blob = await new Promise(resolve =>
+      canvas.toBlob(resolve, "image/png")
+    );
+
+    if (!blob) throw new Error("Poster could not be prepared.");
+
+    const file = new File(
+      [blob],
+      "my-personal-universe-2027.png",
+      { type: "image/png" }
+    );
+
+    const link =
+      document.getElementById("ownerShareLink").textContent;
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: "My Personal Universe | 2027",
+        text: "Discover my universe and leave a wish ✨\n" + link
+      });
+    } else {
+      await downloadOwnerPoster();
+      alert("Poster downloaded. You can share it with your friends.");
+    }
+
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Sharing is unavailable. Please download the poster instead.");
+    }
+  }
+     }
 /* OPEN THE CORRECT PAGE */
 if(shareCode){
  hide("createSection");
@@ -772,6 +1030,7 @@ if(shareCode){
  loadUniverseName();
  if(previewMode)show("previewLabel");
  loadOwnerWishes();
+ loadOwnerSharingDetails();
 }
 </script>
 </body>
