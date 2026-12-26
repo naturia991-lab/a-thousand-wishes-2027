@@ -21,6 +21,7 @@
 
 <title>A Thousand Wishes | 2027</title>
 <meta name="description" content="Every star holds a wish. Every wish begins a new story. Welcome 2027.">
+<meta name="theme-color" content="#050817">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -599,6 +600,16 @@ textarea {
     font-size: 11px;
     letter-spacing: 2px;
   }
+
+  .actions {
+    width: 100%;
+    max-width: 340px;
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -616,10 +627,12 @@ textarea {
 <!-- NEW YEAR WELCOME SCREEN -->
 
 <div class="welcome-screen" id="welcomeScreen">
-<div class="glow-star star-one">✦</div>
-<div class="glow-star star-two">✧</div>
-<div class="glow-star star-three">✦</div>
-<div class="glow-star star-four">✧</div>
+
+  <div class="glow-star star-one">✦</div>
+  <div class="glow-star star-two">✧</div>
+  <div class="glow-star star-three">✦</div>
+  <div class="glow-star star-four">✧</div>
+
   <div class="welcome-star">✧</div>
 
   <div class="welcome-year">
@@ -631,11 +644,11 @@ textarea {
     HAPPY NEW YEAR
   </h1>
 
-<p class="welcome-message">
-  One universe of wishes.<br>
-  Thousands of beautiful beginnings.<br>
-  Let your dreams find their stars.
-</p>
+  <p class="welcome-message">
+    One universe of wishes.<br>
+    Thousands of beautiful beginnings.<br>
+    Let your dreams find their stars.
+  </p>
 
   <button class="enter-button" onclick="enterUniverse()">
     ENTER THE UNIVERSE ✦
@@ -651,12 +664,14 @@ textarea {
 <!-- HOMEPAGE -->
 
 <main>
+
   <nav>
     <div class="brand">✦ A THOUSAND WISHES</div>
     <div>2027</div>
   </nav>
 
   <section class="hero">
+
     <div class="star-symbol">✧</div>
 
     <div class="hero-year">2027</div>
@@ -671,6 +686,7 @@ textarea {
     </p>
 
     <div class="actions">
+
       <button class="primary" onclick="openWish()">
         MAKE A WISH ✦
       </button>
@@ -681,22 +697,33 @@ textarea {
       </button>
 
       <button class="secondary"
+        onclick="showRandomWish()">
+        DISCOVER A RANDOM WISH ✨
+      </button>
+
+      <button class="secondary"
         onclick="window.location.href='personal.html'">
         CREATE YOUR UNIVERSE ✨
       </button>
+
     </div>
 
     <div class="hint">
       ✧ &nbsp; TAP A STAR TO DISCOVER A WISH &nbsp; ✧
     </div>
+
   </section>
 
-  <footer>MADE OF DREAMS · WELCOMING 2027</footer>
+  <footer>
+    MADE OF DREAMS · WELCOMING 2027
+  </footer>
+
 </main>
 
 <!-- WISH MODAL -->
 
 <div class="modal" id="wishModal">
+
   <div class="panel">
 
     <button class="close" onclick="closeModal()">×</button>
@@ -708,6 +735,7 @@ textarea {
     </p>
 
     <div id="wishForm">
+
       <input
         id="visitorName"
         maxlength="35"
@@ -724,6 +752,7 @@ textarea {
       <div id="message"></div>
 
       <div class="panel-buttons">
+
         <button class="primary" onclick="submitWish()">
           RELEASE MY WISH ✦
         </button>
@@ -731,10 +760,13 @@ textarea {
         <button class="secondary" onclick="closeModal()">
           CLOSE
         </button>
+
       </div>
+
     </div>
 
     <div id="wishDisplay" style="display:none">
+
       <p
         id="displayText"
         style="font:italic 25px 'Cormorant Garamond',serif;color:#f1dfb8"
@@ -745,9 +777,11 @@ textarea {
       <button class="secondary" onclick="closeModal()">
         BACK TO THE SKY
       </button>
+
     </div>
 
   </div>
+
 </div>
 
 <script>
@@ -771,6 +805,8 @@ const openingDate = new Date("2027-01-01T00:00:00+05:30");
 
 let universeUnlocked = false;
 let refreshTimer = null;
+let wishes = [];
+let wishStars = [];
 
 /* CANVAS SETUP */
 
@@ -778,10 +814,9 @@ const canvas = document.getElementById("sky");
 const ctx = canvas.getContext("2d");
 
 let stars = [];
-let wishStars = [];
-let wishes = [];
 
 function resize() {
+
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   canvas.width = innerWidth * dpr;
@@ -796,6 +831,7 @@ function resize() {
     i < Math.min(170, Math.floor(innerWidth * innerHeight / 5000));
     i++
   ) {
+
     stars.push({
       x: Math.random() * innerWidth,
       y: Math.random() * innerHeight,
@@ -803,82 +839,114 @@ function resize() {
       a: Math.random() * 6,
       speed: Math.random() * .018 + .004
     });
+
   }
+
 }
 
 /* EIGHT-POINTED STAR */
 
 function drawEightPointStar(x, y, outerRadius, innerRadius) {
+
   ctx.beginPath();
 
   for (let i = 0; i < 16; i++) {
+
     const angle = -Math.PI / 2 + i * Math.PI / 8;
-    const radius = i % 2 === 0 ? outerRadius : innerRadius;
+
+    const radius = i % 2 === 0
+      ? outerRadius
+      : innerRadius;
 
     const px = x + Math.cos(angle) * radius;
     const py = y + Math.sin(angle) * radius;
 
     if (i === 0) ctx.moveTo(px, py);
     else ctx.lineTo(px, py);
+
   }
 
   ctx.closePath();
   ctx.fill();
+
 }
 
 /* ADD WISH STAR */
 
 function addWishStar(wish) {
+
   wishStars.push({
+
     x: 20 + Math.random() * Math.max(1, innerWidth - 40),
+
     y: 20 + Math.random() * Math.max(1, innerHeight - 40),
+
     wish,
+
     alpha: 0,
+
     phase: Math.random() * Math.PI * 2
+
   });
+
 }
 
 /* ANIMATION */
 
 function draw() {
+
   ctx.clearRect(0, 0, innerWidth, innerHeight);
 
   stars.forEach(s => {
+
     s.a += s.speed;
 
     const opacity = .25 + (Math.sin(s.a) + 1) * .3;
 
     ctx.beginPath();
+
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
 
     ctx.fillStyle = `rgba(238,220,177,${opacity})`;
+
     ctx.fill();
+
   });
 
   wishStars.forEach(s => {
+
     s.alpha = Math.min(1, s.alpha + .015);
+
     s.phase += .025;
 
     const pulse = 1 + Math.sin(s.phase) * .12;
 
     ctx.save();
+
     ctx.globalAlpha = s.alpha;
+
     ctx.translate(s.x, s.y);
+
     ctx.scale(pulse, pulse);
 
     ctx.shadowBlur = 15;
+
     ctx.shadowColor = "#f1d99b";
+
     ctx.fillStyle = "#f4dba0";
 
     drawEightPointStar(0, 0, 9, 3.1);
 
     ctx.restore();
+
   });
 
   requestAnimationFrame(draw);
+
 }
 
 resize();
+
 draw();
 
 addEventListener("resize", resize);
@@ -886,20 +954,28 @@ addEventListener("resize", resize);
 /* LOAD PUBLIC WISHES */
 
 async function loadWishes() {
+
   if (!universeUnlocked) return;
 
   try {
+
     const response = await fetch(
-      SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/get_public_wishes",
+
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_public_wishes",
+
       {
+
         method: "POST",
-        headers: {
-          ...headers,
-          "Content-Type": "application/json"
-        },
+
+        headers,
+
         body: JSON.stringify({}),
+
         cache: "no-store"
+
       }
+
     );
 
     if (!response.ok) {
@@ -909,31 +985,52 @@ async function loadWishes() {
     const data = await response.json();
 
     wishes = data.map(item => ({
+
       id: item.id,
+
       text: item.wish,
+
       name: item.visitor_name || "Anonymous"
+
     }));
 
     wishStars = [];
+
     wishes.forEach(addWishStar);
 
   } catch (error) {
+
     console.error("Wish loading failed:", error);
+
   }
+
 }
 
-/* CHECK FOR NEW WISHES */
+/* CHECK FOR NEW PUBLIC WISHES */
 
 async function checkForNewWishes() {
+
   if (!universeUnlocked) return;
 
   try {
+
     const response = await fetch(
-      API + "?select=id,visitor_name,wish,created_at&order=created_at.desc&limit=150",
+
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_public_wishes",
+
       {
+
+        method: "POST",
+
         headers,
+
+        body: JSON.stringify({}),
+
         cache: "no-store"
+
       }
+
     );
 
     if (!response.ok) {
@@ -946,30 +1043,44 @@ async function checkForNewWishes() {
       wishes.map(w => String(w.id))
     );
 
-    data.reverse().forEach(item => {
+    data.forEach(item => {
+
       if (!knownIds.has(String(item.id))) {
+
         const newWish = {
+
           id: item.id,
+
           text: item.wish,
+
           name: item.visitor_name || "Anonymous"
+
         };
 
         wishes.push(newWish);
+
         addWishStar(newWish);
+
       }
+
     });
 
   } catch (error) {
-    console.error("New wish update failed:", error);
+
+    console.error("Public wish update failed:", error);
+
   }
+
 }
 
 /* UNLOCK UNIVERSE ON JANUARY 1 */
 
 function checkOpeningDate() {
+
   if (universeUnlocked) return;
 
   if (new Date() >= openingDate) {
+
     universeUnlocked = true;
 
     loadWishes();
@@ -977,7 +1088,9 @@ function checkOpeningDate() {
     refreshTimer = setInterval(checkForNewWishes, 15000);
 
     clearInterval(openingCheckTimer);
+
   }
+
 }
 
 const openingCheckTimer = setInterval(checkOpeningDate, 30000);
@@ -987,38 +1100,53 @@ checkOpeningDate();
 /* WELCOME SCREEN */
 
 function enterUniverse() {
+
   document.getElementById("welcomeScreen").classList.add("hidden");
+
 }
 
 /* CLICK A WISH STAR */
 
 document.addEventListener("click", e => {
+
   if (e.target.closest("button, input, textarea, a")) return;
+
   if (!universeUnlocked) return;
 
   const rect = canvas.getBoundingClientRect();
+
   const x = e.clientX - rect.left;
+
   const y = e.clientY - rect.top;
 
   let nearest = null;
+
   let distance = 25;
 
   wishStars.forEach(s => {
+
     const d = Math.hypot(s.x - x, s.y - y);
 
     if (d < distance) {
+
       distance = d;
+
       nearest = s;
+
     }
+
   });
 
   if (nearest) showWish(nearest.wish);
+
 });
 
 /* OPEN WISH FORM */
 
 function openWish() {
+
   document.getElementById("wishForm").style.display = "block";
+
   document.getElementById("wishDisplay").style.display = "none";
 
   document.getElementById("modalTitle").textContent = "Make a wish";
@@ -1029,12 +1157,15 @@ function openWish() {
   document.getElementById("message").textContent = "";
 
   document.getElementById("wishModal").classList.add("show");
+
 }
 
 /* DISPLAY A WISH */
 
 function showWish(wish) {
+
   document.getElementById("wishForm").style.display = "none";
+
   document.getElementById("wishDisplay").style.display = "block";
 
   document.getElementById("modalTitle").textContent =
@@ -1050,12 +1181,15 @@ function showWish(wish) {
     "— " + (wish.name || "Anonymous");
 
   document.getElementById("wishModal").classList.add("show");
+
 }
 
 /* SUBMISSION CONFIRMATION */
 
 function showSubmissionConfirmation() {
+
   document.getElementById("wishForm").style.display = "none";
+
   document.getElementById("wishDisplay").style.display = "block";
 
   document.getElementById("modalTitle").textContent =
@@ -1071,28 +1205,79 @@ function showSubmissionConfirmation() {
     "See you on 1 January 2027 ✨";
 
   document.getElementById("wishModal").classList.add("show");
+
 }
 
-/* RANDOM WISH */
+/* RANDOM WISH DISCOVERY */
 
 function showRandomWish() {
-  if (!universeUnlocked || !wishes.length) {
-    alert("The universe is waiting for its wishes.");
+
+  if (!universeUnlocked) {
+
+    document.getElementById("wishForm").style.display = "none";
+
+    document.getElementById("wishDisplay").style.display = "block";
+
+    document.getElementById("modalTitle").textContent =
+      "The universe is waiting";
+
+    document.getElementById("modalDescription").textContent =
+      "A thousand beautiful beginnings are waiting to be discovered.";
+
+    document.getElementById("displayText").textContent =
+      "Every star holds a wish. Soon, you will be able to discover the dreams of others.";
+
+    document.getElementById("displayName").textContent =
+      "The universe opens on 1 January 2027 ✨";
+
+    document.getElementById("wishModal").classList.add("show");
+
     return;
+
   }
 
-  showWish(wishes[Math.floor(Math.random() * wishes.length)]);
+  if (!wishes.length) {
+
+    document.getElementById("wishForm").style.display = "none";
+
+    document.getElementById("wishDisplay").style.display = "block";
+
+    document.getElementById("modalTitle").textContent =
+      "More wishes are coming";
+
+    document.getElementById("modalDescription").textContent =
+      "The universe is still gathering its stars.";
+
+    document.getElementById("displayText").textContent =
+      "Be among the first to leave a little light in this universe.";
+
+    document.getElementById("displayName").textContent =
+      "Every wish matters ✨";
+
+    document.getElementById("wishModal").classList.add("show");
+
+    return;
+
+  }
+
+  const randomIndex = Math.floor(Math.random() * wishes.length);
+
+  showWish(wishes[randomIndex]);
+
 }
 
 /* CLOSE MODAL */
 
 function closeModal() {
+
   document.getElementById("wishModal").classList.remove("show");
+
 }
 
 /* SUBMIT A WISH */
 
 async function submitWish() {
+
   const text = document.getElementById("wishText").value.trim();
 
   const name =
@@ -1101,65 +1286,98 @@ async function submitWish() {
   const message = document.getElementById("message");
 
   if (!text) {
+
     message.textContent = "Please write your wish first.";
+
     return;
+
   }
 
   if (text.length > 240 || name.length > 35) {
+
     message.textContent = "Your wish or name is too long.";
+
     return;
+
   }
 
   const button = document.querySelector("#wishForm .primary");
 
   button.disabled = true;
+
   button.textContent = "SENDING...";
 
   try {
+
     const response = await fetch(API, {
+
       method: "POST",
+
       headers: {
+
         ...headers,
+
         Prefer: "return=minimal"
+
       },
+
       body: JSON.stringify({
+
         visitor_name: name,
+
         wish: text
+
       })
+
     });
 
     if (!response.ok) {
+
       throw new Error(await response.text());
+
     }
 
     document.getElementById("wishText").value = "";
+
     document.getElementById("visitorName").value = "";
 
     message.textContent = "";
 
     if (universeUnlocked) {
+
       await loadWishes();
+
     }
 
     showSubmissionConfirmation();
 
   } catch (error) {
+
     console.error(error);
+
     message.textContent =
       "Could not save your wish: " + error.message;
 
   } finally {
+
     button.disabled = false;
+
     button.textContent = "RELEASE MY WISH ✦";
+
   }
+
 }
 
 /* CLOSE MODAL OUTSIDE */
 
 document.getElementById("wishModal").addEventListener("click", e => {
+
   if (e.target.id === "wishModal") {
+
     closeModal();
+
   }
+
 });
 
 </script>
