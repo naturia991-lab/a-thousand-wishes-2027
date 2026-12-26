@@ -1002,7 +1002,7 @@ let width=innerWidth,height=innerHeight,dpr=1,backgroundStars=[],visibleClusters
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function visibleWorldBounds(){const s=Math.min(width,height)*camera.zoom,hw=width/(2*s),hh=height/(2*s);return {minX:clamp(camera.x-hw,0,1),maxX:clamp(camera.x+hw,0,1),minY:clamp(camera.y-hh,0,1),maxY:clamp(camera.y+hh,0,1)}}
-function currentZoomLevel(){return clamp(Math.floor(Math.log2(Math.max(1,camera.zoom))),0,16)}
+function currentZoomLevel(){return clamp(Math.floor(Math.log2(Math.max(1,camera.zoom/2))),0,16)}
 function worldToScreen(x,y){const s=Math.min(width,height)*camera.zoom;return {x:(x-camera.x)*s+width/2,y:(y-camera.y)*s+height/2}}
 function screenToWorld(x,y){const s=Math.min(width,height)*camera.zoom;return {x:(x-width/2)/s+camera.x,y:(y-height/2)/s+camera.y}}
 function resizeUniverse(){dpr=Math.min(devicePixelRatio||1,2);width=innerWidth;height=innerHeight;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);backgroundStars=Array.from({length:150},()=>({x:Math.random()*width,y:Math.random()*height,r:Math.random()*1.25,phase:Math.random()*6.28}));scheduleUniverseFetch(true)}
