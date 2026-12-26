@@ -37,8 +37,68 @@ button:disabled{opacity:.5;cursor:wait}
 .star-symbol{font-size:35px;color:#f3d58f;text-shadow:0 0 18px #eacb7c;animation:glow 3s infinite alternate}
 @keyframes glow{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.1)}}
 .wish-sky{position:relative;width:100%;height:320px;min-height:320px;margin:20px auto;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at center,rgba(75,60,125,.22),transparent 75%)}
-.wish-star{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:none;background:transparent;color:#f5d68f;font-size:29px;line-height:1;padding:0;margin:0;transform:translate(-50%,-50%);cursor:pointer;touch-action:manipulation;text-shadow:0 0 8px #f8dfa5,0 0 20px #d7a94e,0 0 35px #b88b4a;animation:wishTwinkle 2.8s infinite alternate}
-@keyframes wishTwinkle{from{opacity:.55;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+
+.wish-star {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  transform: translate(-50%,-50%);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.wish-star::before {
+  content: "";
+  display: block;
+  width: 23px;
+  height: 23px;
+  background: #fff0bd;
+  clip-path: polygon(
+    50% 0%,
+    55.8% 39.2%,
+    85.4% 14.6%,
+    60.8% 44.2%,
+    100% 50%,
+    60.8% 55.8%,
+    85.4% 85.4%,
+    55.8% 60.8%,
+    50% 100%,
+    44.2% 60.8%,
+    14.6% 85.4%,
+    39.2% 55.8%,
+    0% 50%,
+    39.2% 44.2%,
+    14.6% 14.6%,
+    44.2% 39.2%
+  );
+  filter:
+    drop-shadow(0 0 4px #ffd76a)
+    drop-shadow(0 0 9px #ffd76a);
+  animation: wishTwinkle 2.8s infinite alternate;
+}
+
+@keyframes wishTwinkle {
+  from {
+    opacity: .65;
+    transform: scale(.88);
+    filter: drop-shadow(0 0 3px #ffd76a);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+    filter:
+      drop-shadow(0 0 5px #fff0bd)
+      drop-shadow(0 0 12px #ffd76a);
+  }
+}
+
 @keyframes wishReveal{0%{opacity:0;transform:scale(.65) translateY(25px);filter:blur(8px)}70%{opacity:1;transform:scale(1.04);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
 .modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,18,.88);backdrop-filter:blur(10px)}
 .modal-content{width:100%;max-width:390px;max-height:90vh;overflow-y:auto;padding:30px 24px;border:1px solid #b99c69;border-radius:22px;background:linear-gradient(145deg,#252344,#10142c);box-shadow:0 0 50px rgba(213,174,104,.2);animation:wishReveal .65s cubic-bezier(.2,.8,.2,1)}
@@ -481,7 +541,7 @@ function createPersonalStars(){
  positions.forEach(position=>{
   const star=document.createElement("button");
   star.className="wish-star";
-  star.textContent="✴";
+  star.textContent="";
   star.style.left=position[0]+"%";
   star.style.top=position[1]+"%";
   star.onclick=function(){
@@ -564,7 +624,7 @@ async function loadOwnerWishes(){
   wishesData.forEach((item,index)=>{
    const star=document.createElement("button");
    star.className="wish-star";
-   star.textContent="✴";
+   star.textContent="";
    const position=positions[index%positions.length];
    star.style.left=position[0]+"%";
    star.style.top=position[1]+"%";
@@ -865,7 +925,13 @@ async function loadOwnerSharingDetails() {
     document.getElementById("universeTitle").textContent =
       universe.display_name + "'s Universe";
 
-    show("ownerShareSection");
+  show("ownerShareSection");
+
+    try {
+      await generateOwnerPoster();
+    } catch (posterError) {
+      console.warn("Poster preview could not be generated:", posterError);
+    }
 
   } catch (error) {
     console.error("Owner sharing details:", error);
