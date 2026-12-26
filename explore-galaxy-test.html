@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Spiral Galaxy Scale Test | A Thousand Wishes 2027</title>
+<meta name="theme-color" content="#050817">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050817;color:#f7e7bd;font-family:Georgia,serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.header{position:fixed;z-index:2;top:19px;left:12px;right:12px;text-align:center;pointer-events:none}
+.header h1{font-size:clamp(24px,6vw,39px);font-weight:400;letter-spacing:2.5px;margin:0 0 6px;text-shadow:0 0 18px #d9b66d}
+.header p{font:10px Arial,sans-serif;letter-spacing:2px;color:#b9b7ca;margin:0}
+#status{position:fixed;z-index:2;top:91px;left:15px;right:15px;text-align:center;font:10px Arial,sans-serif;letter-spacing:.5px;color:#b9b7ca;pointer-events:none}
+.challenge-panel{position:fixed;z-index:3;bottom:67px;left:50%;transform:translateX(-50%);width:min(410px,calc(100% - 28px));padding:10px 15px;text-align:center;border:1px solid #b99a5c55;border-radius:13px;background:linear-gradient(145deg,rgba(24,29,52,.94),rgba(7,12,29,.94));box-shadow:0 0 25px #b18a3c16;backdrop-filter:blur(8px);pointer-events:none}
+.challenge-label{color:#d8c28f;font:8px Arial,sans-serif;letter-spacing:2.5px;margin-bottom:3px}
+.challenge-heading{color:#f4e6c3;font:15px Georgia,serif;margin-bottom:2px}
+.challenge-number{color:#f4d58b;font:27px Georgia,serif;text-shadow:0 0 15px #eac36d55}
+.challenge-number span{color:#aeb3c7;font:12px Arial,sans-serif}
+.challenge-caption{color:#aeb3c7;font:7px Arial,sans-serif;letter-spacing:1.5px;margin:2px 0 7px}
+.progress-track{height:5px;overflow:hidden;border:1px solid #8b744955;border-radius:20px;background:#25283a}
+.progress-fill{width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#9c7941,#e8cc83,#fff0bd);box-shadow:0 0 12px #f4d58b88;transition:width 1s}
+.challenge-footer{display:flex;justify-content:space-between;margin-top:5px;color:#999db1;font:7px Arial,sans-serif;letter-spacing:1px}
+.challenge-milestone{margin-top:5px;color:#d9bd82;font:8px Arial,sans-serif;letter-spacing:.6px;min-height:10px}
+.back{position:fixed;z-index:5;bottom:13px;left:50%;transform:translateX(-50%);color:#e8d19c;text-decoration:none;font:12px Arial,sans-serif;border:1px solid #8b7449;padding:8px 23px;border-radius:25px;background:#10172b;white-space:nowrap}
+.modal,.launch-message{display:none;position:fixed;inset:0;z-index:10;align-items:center;justify-content:center;padding:18px;background:rgba(1,4,15,.9)}
+.modal.show,.launch-message.show{display:flex}
+.card,.launch-card{width:100%;max-width:390px;max-height:86vh;overflow:auto;padding:27px 22px;text-align:center;border:1px solid #b99a5c;border-radius:18px;background:radial-gradient(ellipse at top,#202744,#090e20 75%);box-shadow:0 0 40px #b18a3c33}
+.card .star,.launch-card .symbol{color:#f4d58b;font-size:36px;text-shadow:0 0 20px #eac36d}
+.card h2,.launch-card h2{font-weight:400;letter-spacing:2px;font-size:18px;color:#e9d5a6}
+#wishText{font-size:20px;line-height:1.55;overflow-wrap:anywhere;color:#fff5dc;margin:22px 0}
+#wishName{color:#c6b995;font:12px Arial,sans-serif}
+.light-section{margin-top:20px;padding-top:17px;border-top:1px solid #d9bd8230}
+.light-count{color:#e6d3a9;font:15px Georgia,serif;margin:0 0 12px}
+.light-button,.close{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:11px 18px;color:#f2dcae;background:linear-gradient(135deg,#28203a,#171b35);border:1px solid #d9bd8270;border-radius:30px;font:10px Arial,sans-serif;letter-spacing:1px}
+.light-button{width:100%;max-width:275px}.light-button:disabled{opacity:.7}
+.light-status{min-height:18px;margin:9px 0 0;font:10px/1.5 Arial,sans-serif;color:#d9bd82}
+.close{margin-top:18px;background:transparent}
+.launch-card p{font:13px/1.7 Arial,sans-serif;color:#c2c5d5}.launch-card .date{color:#f4d58b;font:21px Georgia,serif;margin:20px 0}
+@media(max-height:620px){.header{top:10px}.header h1{font-size:23px}#status{top:68px}.challenge-panel{bottom:56px;padding:7px 12px}.challenge-number{font-size:23px}.back{bottom:8px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="A spiral galaxy of community wish-star clusters"></canvas>
+<header class="header"><h1>Explore the Stars</h1><p>EVERY STAR HOLDS A WISH</p></header>
+<div id="status">Gathering the wishes...</div>
+<section class="challenge-panel">
+ <div class="challenge-label">A COMMUNITY OF DREAMERS</div><div class="challenge-heading">The Community Challenge</div>
+ <div class="challenge-number" id="challengeNumber">0 <span>wishes</span></div>
+ <div class="challenge-caption">WISHES SHARED WITH THE UNIVERSE</div>
+ <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+ <div class="challenge-footer"><span>OUR FIRST MILESTONE</span><span>1,000 WISHES</span></div>
+ <div class="challenge-milestone" id="challengeMilestone">Every wish brings us closer.</div>
+</section>
+<a class="back" href="index.html">← Home</a>
+<div class="launch-message" id="launchMessage"><div class="launch-card"><div class="symbol">✧</div><h2>The Stars Are Waiting</h2><p>The universe of wishes is getting ready to reveal its messages.</p><div class="date">1 January 2027</div><p>Come back on New Year's Day to discover the wishes written beneath the stars.</p><button class="close" onclick="closeLaunchMessage()">Return to the galaxy</button></div></div>
+<div class="modal" id="modal"><div class="card"><div class="star">✦</div><h2>A WISH FOR 2027</h2><div id="wishText"></div><div id="wishName"></div><div class="light-section"><p class="light-count" id="lightCount">✨ Loading appreciation...</p><button class="light-button" id="lightButton" onclick="sendLittleLight()">♥ &nbsp; SEND A LITTLE LIGHT &nbsp; ✦</button><p class="light-status" id="lightStatus"></p></div><button class="close" onclick="closeWish()">Return to the galaxy</button></div></div>
+<script>
+const SUPABASE_URL="https://oafvebluabzpctgklwiu.supabase.co";
+const SUPABASE_KEY="sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+const headers={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"};
+const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d",{alpha:false});
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const openingDate=new Date("2027-01-01T00:00:00+05:30");
+let W=innerWidth,H=innerHeight,DPR=1,clusters=[],decor=[],selectedWish=null,selectedCluster=null,lightBusy=false,clusterTapCount=0,zoomLevel=8;
+const MAX32=4294967295n;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+"px";canvas.style.height=H+"px";ctx.setTransform(DPR,0,0,DPR,0,0);decor=Array.from({length:Math.min(230,Math.round(W*H/3300))},()=>({x:Math.random()*W,y:Math.random()*H,r:.25+Math.random()*.9,a:.15+Math.random()*.45,p:Math.random()*6.28}));positionClusters()}
+window.addEventListener("resize",resize);
+function positionClusters(){const cx=W*.5,cy=H*.49,rad=Math.min(W*.56,H*.43),div=2**zoomLevel;for(const s of clusters){const u=(s.tile_x+.5)/div,v=(s.tile_y+.5)/div;s.x=cx+(u-.5)*2*rad;s.y=cy+(v-.5)*2*rad*.68;s.r=Math.min(5.5,1.65+Math.log2(1+Number(s.wish_count))*.7)}}
+function draw(t){ctx.fillStyle="#050817";ctx.fillRect(0,0,W,H);const cx=W*.5,cy=H*.49,rad=Math.min(W*.56,H*.43);let g=ctx.createRadialGradient(cx,cy,2,cx,cy,rad);g.addColorStop(0,"rgba(255,218,153,.22)");g.addColorStop(.12,"rgba(177,126,194,.12)");g.addColorStop(.48,"rgba(70,78,151,.075)");g.addColorStop(1,"rgba(5,8,23,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+for(const d of decor){const tw=reducedMotion?1:.65+.35*Math.sin(t/1300+d.p);ctx.fillStyle="rgba(190,207,255,"+(d.a*tw)+")";ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill()}
+ctx.save();ctx.translate(cx,cy);ctx.scale(1,.68);for(let arm=0;arm<4;arm++){ctx.beginPath();for(let k=0;k<=150;k++){const f=k/150,r=rad*(.08+.84*f),a=arm*Math.PI/2+r/rad*4.8,x=Math.cos(a)*r,y=Math.sin(a)*r;if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle="rgba(183,160,224,.075)";ctx.lineWidth=Math.max(5,rad*.045);ctx.shadowBlur=24;ctx.shadowColor="#9e83c8";ctx.stroke()}ctx.restore();
+for(const s of clusters){const pulse=reducedMotion?1:.86+.14*Math.sin(t/760+s.tile_x*.17+s.tile_y*.13);ctx.save();ctx.globalAlpha=.94;ctx.shadowBlur=5+Math.min(12,Math.log2(1+Number(s.wish_count))*2);ctx.shadowColor="#f4d58b";ctx.fillStyle=Number(s.wish_count)>1?"#fff0bd":"#ffe6a0";ctx.beginPath();ctx.arc(s.x,s.y,s.r*pulse,0,Math.PI*2);ctx.fill();ctx.restore()}
+const core=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(12,rad*.12));core.addColorStop(0,"rgba(255,244,210,.34)");core.addColorStop(.25,"rgba(244,210,150,.12)");core.addColorStop(1,"rgba(244,210,150,0)");ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,rad*.12,0,Math.PI*2);ctx.fill();requestAnimationFrame(draw)}
+function updateChallenge(total){total=Math.max(0,Math.floor(Number(total)||0));document.getElementById("challengeNumber").innerHTML=total.toLocaleString("en-US")+' <span>wishes</span>';document.getElementById("progressFill").style.width=Math.min(100,total/10)+"%";const milestones=[100,250,500,750,1000],next=milestones.find(m=>total<m);document.getElementById("challengeMilestone").textContent=total>=1000?"✧ OUR FIRST THOUSAND WISHES! ✧ And the universe keeps growing.":next?(next-total)+" more wishes to reach "+next.toLocaleString("en-US")+".":"Every wish brings us closer."}
+async function rpc(name,args={}){const r=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+name,{method:"POST",headers,body:JSON.stringify(args),cache:"no-store"});if(!r.ok)throw Error("Supabase "+r.status+": "+await r.text());return r.json()}
+function chooseZoom(total){if(total<=1000)return 8;if(total<=100000)return 7;if(total<=10000000)return 6;if(total<=1000000000)return 5;return 4}
+async function load(){try{const [count]=await Promise.all([rpc("get_total_wish_count")]);updateChallenge(count);const community=await rpc("get_public_wishes");const communityCount=Array.isArray(community)?community.length:0;const realCount=Math.max(0,Number(count)-2);zoomLevel=chooseZoom(realCount);const data=await rpc("get_wish_star_clusters",{p_zoom_level:zoomLevel,p_min_x:0,p_min_y:0,p_max_x:(2**zoomLevel)-1,p_max_y:(2**zoomLevel)-1});clusters=data.map(c=>({...c,wish_count:Number(c.wish_count)}));positionClusters();const represented=clusters.reduce((n,c)=>n+c.wish_count,0);document.getElementById("status").textContent=represented.toLocaleString("en-US")+" real wishes · "+clusters.length.toLocaleString("en-US")+" glowing clusters · touch a star";if(communityCount>150)console.warn("Legacy wish list is capped; cluster index is used for the galaxy.");}catch(e){console.error(e);document.getElementById("status").textContent="Could not load the galaxy. Please refresh."}}
+function hit(x,y){let best=null,dist=20;for(const s of clusters){const d=Math.hypot(s.x-x,s.y-y);const reach=Math.max(18,s.r+12);if(d<Math.min(dist,reach)){best=s;dist=d}}return best}
+function regionArgs(s){const shift=32-zoomLevel,minX=BigInt(s.tile_x)<<BigInt(shift),minY=BigInt(s.tile_y)<<BigInt(shift),maxX=((BigInt(s.tile_x+1))<<BigInt(shift))-1n,maxY=((BigInt(s.tile_y+1))<<BigInt(shift))-1n;return{p_min_x:minX.toString(),p_min_y:minY.toString(),p_max_x:maxX.toString(),p_max_y:maxY.toString(),p_limit:250}}
+async function revealCluster(s){if(new Date()<openingDate){document.getElementById("launchMessage").classList.add("show");return}selectedCluster=s;clusterTapCount++;try{const rows=await rpc("get_wishes_in_star_region",regionArgs(s));if(!rows.length){document.getElementById("status").textContent="No wish is available in this star cluster yet.";return}const wish=rows[(clusterTapCount-1)%rows.length];if(!wish.wish){document.getElementById("status").textContent="This wish is not available yet.";return}selectedWish=wish;document.getElementById("wishText").textContent=wish.wish;document.getElementById("wishName").textContent="— "+(wish.visitor_name||"Anonymous");document.getElementById("modal").classList.add("show");loadLightCount(wish.id)}catch(e){console.error(e);document.getElementById("status").textContent="Could not open this wish. Please try again."}}
+canvas.addEventListener("pointerup",e=>{if(document.getElementById("modal").classList.contains("show"))return;const s=hit(e.clientX,e.clientY);if(s)revealCluster(s)});
+async function loadLightCount(id){const el=document.getElementById("lightCount"),btn=document.getElementById("lightButton"),status=document.getElementById("lightStatus");el.textContent="✨ Loading appreciation...";status.textContent="";btn.disabled=false;btn.textContent="♥  SEND A LITTLE LIGHT  ✦";try{const d=await rpc("get_wish_light_counts",{p_wish_ids:[Number(id)]});if(!selectedWish||String(selectedWish.id)!==String(id))return;const row=d.find(x=>String(x.wish_id)===String(id)),n=row?Number(row.light_count):0;el.textContent="✧ "+n+(n===1?" person sent a little light":" people sent a little light")}catch(e){el.textContent="Appreciation count unavailable"}}
+function token(){try{let t=localStorage.getItem("thousand_wishes_light_token");if(!t){t=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem("thousand_wishes_light_token",t)}return t}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2)}}
+async function sendLittleLight(){if(!selectedWish||lightBusy)return;lightBusy=true;const btn=document.getElementById("lightButton"),status=document.getElementById("lightStatus");btn.disabled=true;status.textContent="Sending a little light...";try{const d=await rpc("send_wish_light",{p_wish_id:Number(selectedWish.id),p_visitor_token:token()}),r=Array.isArray(d)?d[0]:d,n=Number(r.light_count);document.getElementById("lightCount").textContent="✧ "+n+(n===1?" person sent a little light":" people sent a little light");status.textContent=r.already_sent?"You've already sent a little light to this wish. Thank you! ✨":"Your little light has reached this wish. Thank you! ✨";btn.textContent=r.already_sent?"♥  LIGHT ALREADY SENT":"♥  YOU SENT A LITTLE LIGHT"}catch(e){console.error(e);status.textContent="Could not send your light. Please try again.";btn.disabled=false}finally{lightBusy=false}}
+function closeWish(){document.getElementById("modal").classList.remove("show");selectedWish=null}
+function closeLaunchMessage(){document.getElementById("launchMessage").classList.remove("show")}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeWish()});document.getElementById("launchMessage").addEventListener("click",e=>{if(e.target.id==="launchMessage")closeLaunchMessage()});
+resize();requestAnimationFrame(draw);load();
+</script>
+</body></html>
