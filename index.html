@@ -1159,24 +1159,10 @@ async function checkPersonalUniverseAccess() {
 
 /* OPEN THE EXISTING OR CREATE A NEW UNIVERSE */
 
-async function openPersonalUniverse() {
+function openPersonalUniverse() {
   const saved = getSavedUniverse();
 
   if (!saved) {
-    window.location.href = "personal.html";
-    return;
-  }
-
-  const button = document.getElementById("createUniverseButton");
-
-  if (button) {
-    button.disabled = true;
-    button.textContent = "CHECKING YOUR UNIVERSE...";
-  }
-
-  const valid = await verifySavedUniverse();
-
-  if (valid === false) {
     window.location.href = "personal.html";
     return;
   }
@@ -1185,7 +1171,6 @@ async function openPersonalUniverse() {
     "personal.html?owner=" +
     encodeURIComponent(saved.owner_token);
 }
-
 /* CHECK WHEN THE HOMEPAGE LOADS */
 
 checkPersonalUniverseAccess();
