@@ -1439,6 +1439,7 @@ async function refreshOwnerDashboard() {
 
     await loadOwnerWishes();
     await loadOwnerSharingDetails();
+   updateDashboardLastUpdated();
 
     status.textContent =
       "Refresh finished. Your universe has been checked. ✨";
@@ -1697,6 +1698,7 @@ show("ownerDashboardSection");
    await loadOwnerWishes();
 
    await loadOwnerSharingDetails();
+  updateDashboardLastUpdated();
 
   }catch(error){
 
