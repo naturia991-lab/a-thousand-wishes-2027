@@ -273,6 +273,8 @@ footer {
 .panel {
   width: 100%;
   max-width: 430px;
+  max-height: 90vh;
+  overflow-y: auto;
   background: #10152a;
   border: 1px solid #c8ad7444;
   padding: 30px 25px;
@@ -353,6 +355,101 @@ textarea {
   color: #e6cc91;
   min-height: 20px;
   font-size: 12px;
+}
+
+/* SEND A LITTLE LIGHT */
+
+.light-section {
+  display: none;
+  text-align: center;
+  margin-top: 23px;
+  padding-top: 20px;
+  border-top: 1px solid #d9bd8225;
+}
+
+.light-count {
+  color: #e6d3a9;
+  font: 500 19px 'Cormorant Garamond', serif;
+  margin: 0 0 13px;
+}
+
+.light-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 270px;
+  padding: 13px 18px;
+  color: #f2dcae;
+  background: linear-gradient(135deg, #28203a, #171b35);
+  border: 1px solid #d9bd8270;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  box-shadow: 0 0 14px #d9bd8215;
+  overflow: hidden;
+}
+
+.light-button:hover:not(:disabled) {
+  border-color: #f4dba0;
+  box-shadow: 0 0 20px #eac36d55;
+  transform: translateY(-2px);
+}
+
+.light-button:disabled {
+  cursor: default;
+  opacity: .75;
+}
+
+.light-button .heart {
+  display: inline-block;
+  font-size: 19px;
+  color: #f3c5a9;
+  text-shadow: 0 0 10px #f0a9a9;
+}
+
+.light-button.lit .heart {
+  animation: heartPulse .7s ease;
+}
+
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.65); }
+  65% { transform: scale(.85); }
+  100% { transform: scale(1); }
+}
+
+.light-status {
+  min-height: 20px;
+  margin: 11px 0 0 !important;
+  color: #d9bd82 !important;
+  font-size: 11px !important;
+}
+
+.light-particle {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  color: #f5d99e;
+  font-size: 21px;
+  text-shadow: 0 0 12px #f0c66c;
+  animation: lightFloat 1.3s ease-out forwards;
+}
+
+@keyframes lightFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(.5) rotate(0);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-85px) scale(1.4) rotate(35deg);
+  }
 }
 
 /* NEW YEAR WELCOME SCREEN */
@@ -774,9 +871,33 @@ textarea {
 
       <p id="displayName"></p>
 
-      <button class="secondary" onclick="closeModal()">
-        BACK TO THE SKY
-      </button>
+      <!-- SEND A LITTLE LIGHT -->
+
+      <div class="light-section" id="lightSection">
+
+        <p class="light-count" id="lightCount">
+          ✨ Loading appreciation...
+        </p>
+
+        <button
+          class="light-button"
+          id="lightButton"
+          onclick="sendLittleLight()"
+        >
+          <span class="heart">♥</span>
+          SEND A LITTLE LIGHT
+          <span>✦</span>
+        </button>
+
+        <p class="light-status" id="lightStatus"></p>
+
+      </div>
+
+      <div style="margin-top:20px">
+        <button class="secondary" onclick="closeModal()">
+          BACK TO THE SKY
+        </button>
+      </div>
 
     </div>
 
@@ -807,6 +928,50 @@ let universeUnlocked = false;
 let refreshTimer = null;
 let wishes = [];
 let wishStars = [];
+
+let selectedWish = null;
+let lightRequestInProgress = false;
+
+/* BROWSER REACTION IDENTITY */
+
+function createVisitorToken() {
+
+  try {
+
+    let token = localStorage.getItem("thousand_wishes_light_token");
+
+    if (token) return token;
+
+    if (crypto.randomUUID) {
+      token = crypto.randomUUID() + crypto.randomUUID();
+    } else {
+      token = (
+        Date.now().toString(36) +
+        Math.random().toString(36).slice(2) +
+        Math.random().toString(36).slice(2) +
+        Math.random().toString(36).slice(2)
+      );
+    }
+
+    localStorage.setItem("thousand_wishes_light_token", token);
+
+    return token;
+
+  } catch (error) {
+
+    console.warn("Browser storage unavailable:", error);
+
+    return (
+      Date.now().toString(36) +
+      Math.random().toString(36).slice(2) +
+      Math.random().toString(36).slice(2)
+    );
+
+  }
+
+}
+
+const visitorToken = createVisitorToken();
 
 /* CANVAS SETUP */
 
@@ -1145,6 +1310,10 @@ document.addEventListener("click", e => {
 
 function openWish() {
 
+  selectedWish = null;
+
+  document.getElementById("lightSection").style.display = "none";
+
   document.getElementById("wishForm").style.display = "block";
 
   document.getElementById("wishDisplay").style.display = "none";
@@ -1160,9 +1329,92 @@ function openWish() {
 
 }
 
+/* LOAD APPRECIATION COUNT */
+
+async function loadLightCount(wishId) {
+
+  const countElement = document.getElementById("lightCount");
+
+  const statusElement = document.getElementById("lightStatus");
+
+  const button = document.getElementById("lightButton");
+
+  countElement.textContent = "✨ Loading appreciation...";
+
+  statusElement.textContent = "";
+
+  button.disabled = false;
+
+  button.classList.remove("lit");
+
+  button.innerHTML =
+    '<span class="heart">♥</span> SEND A LITTLE LIGHT <span>✦</span>';
+
+  try {
+
+    const response = await fetch(
+
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_wish_light_counts",
+
+      {
+
+        method: "POST",
+
+        headers,
+
+        body: JSON.stringify({
+
+          p_wish_ids: [Number(wishId)]
+
+        }),
+
+        cache: "no-store"
+
+      }
+
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+
+    if (selectedWish && String(selectedWish.id) === String(wishId)) {
+
+      const result = data.find(
+        item => String(item.wish_id) === String(wishId)
+      );
+
+      const count = result ? Number(result.light_count) : 0;
+
+      countElement.textContent =
+        "✧ " + count + (count === 1
+          ? " person sent a little light"
+          : " people sent a little light");
+
+    }
+
+  } catch (error) {
+
+    console.error("Light count loading failed:", error);
+
+    if (selectedWish && String(selectedWish.id) === String(wishId)) {
+
+      countElement.textContent = "Appreciation count unavailable";
+
+    }
+
+  }
+
+}
+
 /* DISPLAY A WISH */
 
 function showWish(wish) {
+
+  selectedWish = wish;
 
   document.getElementById("wishForm").style.display = "none";
 
@@ -1180,13 +1432,161 @@ function showWish(wish) {
   document.getElementById("displayName").textContent =
     "— " + (wish.name || "Anonymous");
 
+  document.getElementById("lightSection").style.display =
+    "block";
+
   document.getElementById("wishModal").classList.add("show");
+
+  loadLightCount(wish.id);
+
+}
+
+/* SEND A LITTLE LIGHT */
+
+async function sendLittleLight() {
+
+  if (!selectedWish || lightRequestInProgress) return;
+
+  const button = document.getElementById("lightButton");
+
+  const status = document.getElementById("lightStatus");
+
+  const countElement = document.getElementById("lightCount");
+
+  lightRequestInProgress = true;
+
+  button.disabled = true;
+
+  status.textContent = "Sending a little light...";
+
+  try {
+
+    const response = await fetch(
+
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/send_wish_light",
+
+      {
+
+        method: "POST",
+
+        headers,
+
+        body: JSON.stringify({
+
+          p_wish_id: Number(selectedWish.id),
+
+          p_visitor_token: visitorToken
+
+        })
+
+      }
+
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+
+    const result = Array.isArray(data) ? data[0] : data;
+
+    if (!result) {
+      throw new Error("No reaction result was returned.");
+    }
+
+    const count = Number(result.light_count);
+
+    countElement.textContent =
+      "✧ " + count + (count === 1
+        ? " person sent a little light"
+        : " people sent a little light");
+
+    if (result.already_sent) {
+
+      status.textContent =
+        "You've already sent a little light to this wish. Thank you! ✨";
+
+      button.innerHTML =
+        '<span class="heart">♥</span> LIGHT ALREADY SENT';
+
+      button.disabled = true;
+
+    } else {
+
+      status.textContent =
+        "Your little light has reached this wish. Thank you! ✨";
+
+      button.classList.add("lit");
+
+      button.innerHTML =
+        '<span class="heart">♥</span> YOU SENT A LITTLE LIGHT';
+
+      button.disabled = true;
+
+      createLightAnimation(button);
+
+    }
+
+  } catch (error) {
+
+    console.error("Sending light failed:", error);
+
+    status.textContent =
+      "Could not send your light. Please try again.";
+
+    button.disabled = false;
+
+  } finally {
+
+    lightRequestInProgress = false;
+
+  }
+
+}
+
+/* GOLDEN HEART PARTICLES */
+
+function createLightAnimation(button) {
+
+  const rect = button.getBoundingClientRect();
+
+  const symbols = ["♥", "✦", "✧", "⋆", "♥"];
+
+  for (let i = 0; i < 9; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "light-particle";
+
+    particle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left =
+      (rect.left + rect.width / 2 + (Math.random() - .5) * 100) + "px";
+
+    particle.style.top =
+      (rect.top + rect.height / 2 + (Math.random() - .5) * 20) + "px";
+
+    particle.style.animationDelay =
+      (Math.random() * .3) + "s";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 1700);
+
+  }
 
 }
 
 /* SUBMISSION CONFIRMATION */
 
 function showSubmissionConfirmation() {
+
+  selectedWish = null;
+
+  document.getElementById("lightSection").style.display = "none";
 
   document.getElementById("wishForm").style.display = "none";
 
@@ -1214,6 +1614,10 @@ function showRandomWish() {
 
   if (!universeUnlocked) {
 
+    selectedWish = null;
+
+    document.getElementById("lightSection").style.display = "none";
+
     document.getElementById("wishForm").style.display = "none";
 
     document.getElementById("wishDisplay").style.display = "block";
@@ -1237,6 +1641,10 @@ function showRandomWish() {
   }
 
   if (!wishes.length) {
+
+    selectedWish = null;
+
+    document.getElementById("lightSection").style.display = "none";
 
     document.getElementById("wishForm").style.display = "none";
 
