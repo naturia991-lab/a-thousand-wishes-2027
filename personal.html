@@ -1316,19 +1316,42 @@ document.getElementById("dashboardLightCount").textContent =
   sky.innerHTML="";
   show("wishSky");
 
-  const positions=[[12,12],[65,10],[38,35],[83,42],[15,65],[53,72],[78,82],[30,88],[48,15],[90,25],[22,42],[65,52]];
+  
+/* NATURAL STAR DISTRIBUTION INSIDE GALAXY GLOBE */
 
-  wishesData.forEach((item,index)=>{
-   const star=document.createElement("button");
-   star.className="wish-star";
-   star.textContent="";
-   const position=positions[index%positions.length];
-   star.style.left=position[0]+"%";
-   star.style.top=position[1]+"%";
-   star.setAttribute("aria-label","Discover wish "+(index+1));
-   star.onclick=()=>openWish(index);
-   sky.appendChild(star);
-  });
+const totalStars = wishesData.length;
+const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+wishesData.forEach((item, index) => {
+
+  const star = document.createElement("button");
+
+  star.className = "wish-star";
+  star.textContent = "";
+
+  // Spread stars naturally within the circular globe
+  const radius = totalStars <= 1
+    ? 0
+    : Math.sqrt((index + 0.5) / totalStars) * 34;
+
+  const angle = index * goldenAngle;
+
+  const x = 50 + Math.cos(angle) * radius;
+  const y = 50 + Math.sin(angle) * radius;
+
+  star.style.left = x + "%";
+  star.style.top = y + "%";
+
+  star.setAttribute(
+    "aria-label",
+    "Discover wish " + (index + 1)
+  );
+
+  star.onclick = () => openWish(index);
+
+  sky.appendChild(star);
+
+});
 
   document.getElementById("ownerMessage").textContent=
    wishesData.length?
