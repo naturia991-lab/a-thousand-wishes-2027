@@ -9,478 +9,114 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- min-height:100vh;
+ margin:0;min-height:100vh;
  background:
  radial-gradient(ellipse at 50% 10%,#28234d 0%,transparent 48%),
  radial-gradient(ellipse at 85% 80%,#171b42 0%,transparent 45%),
  #07091b;
- color:#f8efd9;
- font-family:Georgia,serif;
- text-align:center;
- overflow-x:hidden;
- padding-bottom:100px;
+ color:#f8efd9;font-family:Georgia,serif;text-align:center;
+ overflow-x:hidden;padding-bottom:100px;
 }
-
-#sky{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
- z-index:0;
-}
-
-main{
- position:relative;
- z-index:1;
- width:100%;
- max-width:560px;
- margin:auto;
- padding:35px 19px 160px;
-}
-
-.brand{
- font-family:Arial,sans-serif;
- letter-spacing:5px;
- font-size:10px;
- color:#b9a9d8;
-}
-
-h1{
- font-size:clamp(35px,9vw,54px);
- font-weight:normal;
- color:#f2d99e;
- margin:25px 0 10px;
- text-shadow:0 0 30px #b68c52;
- overflow-wrap:anywhere;
-}
-
-h2{
- font-size:27px;
- font-weight:normal;
- color:#f1d69b;
-}
-
-.subtitle{
- color:#c4bed5;
- font-size:15px;
- line-height:1.8;
-}
-
-.card{
- margin:27px auto;
- padding:28px 21px;
- border:1px solid rgba(226,195,133,.23);
- border-radius:22px;
- background:linear-gradient(
-  145deg,
-  rgba(255,255,255,.075),
-  rgba(255,255,255,.018)
- );
- box-shadow:0 15px 55px rgba(0,0,0,.3);
- backdrop-filter:blur(12px);
-}
-
-input,textarea{
- width:100%;
- padding:15px;
- margin:10px 0;
- border:1px solid rgba(230,203,151,.3);
- border-radius:12px;
- background:rgba(8,12,31,.8);
- color:white;
- font-size:16px;
- font-family:Arial,sans-serif;
- outline:none;
-}
-
-input:focus,textarea:focus{
- border-color:#e5c78c;
- box-shadow:0 0 15px rgba(229,199,140,.15);
-}
-
-textarea{
- min-height:120px;
- resize:vertical;
-}
-
-button{
- border:1px solid #ead09a;
- border-radius:35px;
- padding:14px 24px;
- margin:9px 3px;
- background:linear-gradient(120deg,#cba96a,#f2dfae);
- color:#17152b;
- font-size:14px;
- font-weight:bold;
- cursor:pointer;
-}
-
-button:disabled{
- opacity:.5;
- cursor:wait;
-}
-
-.secondary{
- background:transparent;
- color:#ead09a;
-}
-
-.small{
- font-size:12px;
- color:#aaa8c1;
- line-height:1.7;
-}
-
-.status{
- min-height:25px;
- color:#f0d39b;
- font-size:14px;
- line-height:1.6;
- overflow-wrap:anywhere;
-}
-
-.hidden{
- display:none!important;
-}
-
-.linkbox{
- padding:13px;
- margin:10px 0;
- background:#080d20;
- border:1px solid #34334b;
- border-radius:10px;
- overflow-wrap:anywhere;
- font-size:12px;
- color:#e6d8b6;
-}
-
-.star-symbol{
- font-size:35px;
- color:#f3d58f;
- text-shadow:0 0 18px #eacb7c;
- animation:glow 3s infinite alternate;
-}
-
-@keyframes glow{
- from{opacity:.55;transform:scale(.92)}
- to{opacity:1;transform:scale(1.1)}
-}
-
-.wish-sky{
- position:relative;
- width:100%;
- height:320px;
- min-height:320px;
- margin:20px auto;
- overflow:hidden;
- border-radius:20px;
- background:radial-gradient(
-  ellipse at center,
-  rgba(75,60,125,.22),
-  transparent 75%
- );
-}
-
-.wish-star{
- position:absolute;
- display:flex;
- align-items:center;
- justify-content:center;
- width:44px;
- height:44px;
- border:none;
- background:transparent;
- color:#f5d68f;
- font-size:29px;
- line-height:1;
- padding:0;
- margin:0;
- transform:translate(-50%,-50%);
- cursor:pointer;
- touch-action:manipulation;
- text-shadow:
-  0 0 8px #f8dfa5,
-  0 0 20px #d7a94e,
-  0 0 35px #b88b4a;
- animation:wishTwinkle 2.8s infinite alternate;
-}
-
-@keyframes wishTwinkle{
- from{opacity:.55;filter:brightness(.8)}
- to{opacity:1;filter:brightness(1.5)}
-}
-
-@keyframes wishReveal{
- 0%{
-  opacity:0;
-  transform:scale(.65) translateY(25px);
-  filter:blur(8px);
- }
- 70%{
-  opacity:1;
-  transform:scale(1.04);
-  filter:blur(0);
- }
- 100%{
-  opacity:1;
-  transform:scale(1);
- }
-}
-
-.modal{
- position:fixed;
- inset:0;
- z-index:10;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
- background:rgba(3,5,18,.88);
- backdrop-filter:blur(10px);
-}
-
-.modal-content{
- width:100%;
- max-width:390px;
- max-height:90vh;
- overflow-y:auto;
- padding:30px 24px;
- border:1px solid #b99c69;
- border-radius:22px;
- background:linear-gradient(145deg,#252344,#10142c);
- box-shadow:0 0 50px rgba(213,174,104,.2);
- animation:wishReveal .65s cubic-bezier(.2,.8,.2,1);
-}
-
-.light-count{
- color:#f3d99e;
- font-size:14px;
- margin:12px 0 4px;
- letter-spacing:.5px;
-}
-
-.light-button{
- background:linear-gradient(120deg,#d6ad76,#f5dfb0);
- color:#21172c;
- border:1px solid #f3d99e;
- min-width:210px;
- box-shadow:0 0 20px rgba(225,183,112,.15);
-}
-
-.light-button.sent{
- background:rgba(255,255,255,.08);
- color:#e8d8b5;
- border-color:rgba(234,208,154,.35);
- box-shadow:none;
-}
-
-.light-status{
- min-height:22px;
- color:#e9d09c;
- font-size:12px;
- line-height:1.6;
-}
-
-.preview-label{
- display:inline-block;
- padding:7px 13px;
- margin:12px auto;
- border:1px solid rgba(234,208,154,.4);
- border-radius:20px;
- color:#f1d69b;
- font-family:Arial,sans-serif;
- font-size:10px;
- letter-spacing:2px;
-}
-
-footer{
- margin-top:45px;
- color:#777a9b;
- font-family:Arial,sans-serif;
- font-size:10px;
- letter-spacing:2px;
- line-height:2;
-}
-
-.bottom-actions{
- position:relative;
- bottom:auto;
- left:auto;
- transform:none;
- width:calc(100% - 30px);
- max-width:560px;
- margin:25px auto 20px;
- display:flex;
- gap:10px;
- z-index:20;
-}
-
-.bottom-actions button{
- flex:1;
- min-width:0;
- padding:15px 8px;
- font-size:10px;
- letter-spacing:1px;
- line-height:1.5;
- margin:0;
-}
-
-@media(max-width:380px){
- .bottom-actions button{
-  font-size:9px;
-  letter-spacing:.5px;
-  padding:13px 5px;
- }
-}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;width:100%;max-width:560px;margin:auto;padding:35px 19px 160px}
+.brand{font-family:Arial,sans-serif;letter-spacing:5px;font-size:10px;color:#b9a9d8}
+h1{font-size:clamp(35px,9vw,54px);font-weight:normal;color:#f2d99e;margin:25px 0 10px;text-shadow:0 0 30px #b68c52;overflow-wrap:anywhere}
+h2{font-size:27px;font-weight:normal;color:#f1d69b}
+.subtitle{color:#c4bed5;font-size:15px;line-height:1.8}
+.card{margin:27px auto;padding:28px 21px;border:1px solid rgba(226,195,133,.23);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));box-shadow:0 15px 55px rgba(0,0,0,.3);backdrop-filter:blur(12px)}
+input,textarea{width:100%;padding:15px;margin:10px 0;border:1px solid rgba(230,203,151,.3);border-radius:12px;background:rgba(8,12,31,.8);color:white;font-size:16px;font-family:Arial,sans-serif;outline:none}
+input:focus,textarea:focus{border-color:#e5c78c;box-shadow:0 0 15px rgba(229,199,140,.15)}
+textarea{min-height:120px;resize:vertical}
+button{border:1px solid #ead09a;border-radius:35px;padding:14px 24px;margin:9px 3px;background:linear-gradient(120deg,#cba96a,#f2dfae);color:#17152b;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.secondary{background:transparent;color:#ead09a}
+.small{font-size:12px;color:#aaa8c1;line-height:1.7}
+.status{min-height:25px;color:#f0d39b;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.linkbox{padding:13px;margin:10px 0;background:#080d20;border:1px solid #34334b;border-radius:10px;overflow-wrap:anywhere;font-size:12px;color:#e6d8b6}
+.star-symbol{font-size:35px;color:#f3d58f;text-shadow:0 0 18px #eacb7c;animation:glow 3s infinite alternate}
+@keyframes glow{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.1)}}
+.wish-sky{position:relative;width:100%;height:320px;min-height:320px;margin:20px auto;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at center,rgba(75,60,125,.22),transparent 75%)}
+.wish-star{position:absolute;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:none;background:transparent;color:#f5d68f;font-size:29px;line-height:1;padding:0;margin:0;transform:translate(-50%,-50%);cursor:pointer;touch-action:manipulation;text-shadow:0 0 8px #f8dfa5,0 0 20px #d7a94e,0 0 35px #b88b4a;animation:wishTwinkle 2.8s infinite alternate}
+@keyframes wishTwinkle{from{opacity:.55;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+@keyframes wishReveal{0%{opacity:0;transform:scale(.65) translateY(25px);filter:blur(8px)}70%{opacity:1;transform:scale(1.04);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+.modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,5,18,.88);backdrop-filter:blur(10px)}
+.modal-content{width:100%;max-width:390px;max-height:90vh;overflow-y:auto;padding:30px 24px;border:1px solid #b99c69;border-radius:22px;background:linear-gradient(145deg,#252344,#10142c);box-shadow:0 0 50px rgba(213,174,104,.2);animation:wishReveal .65s cubic-bezier(.2,.8,.2,1)}
+.light-count{color:#f3d99e;font-size:14px;margin:12px 0 4px;letter-spacing:.5px}
+.light-button{background:linear-gradient(120deg,#d6ad76,#f5dfb0);color:#21172c;border:1px solid #f3d99e;min-width:210px;box-shadow:0 0 20px rgba(225,183,112,.15)}
+.light-button.sent{background:rgba(255,255,255,.08);color:#e8d8b5;border-color:rgba(234,208,154,.35);box-shadow:none}
+.light-status{min-height:22px;color:#e9d09c;font-size:12px;line-height:1.6}
+.preview-label{display:inline-block;padding:7px 13px;margin:12px auto;border:1px solid rgba(234,208,154,.4);border-radius:20px;color:#f1d69b;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px}
+footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;line-height:2}
+.bottom-actions{position:relative;bottom:auto;left:auto;transform:none;width:calc(100% - 30px);max-width:560px;margin:25px auto 20px;display:flex;gap:10px;z-index:20}
+.bottom-actions button{flex:1;min-width:0;padding:15px 8px;font-size:10px;letter-spacing:1px;line-height:1.5;margin:0}
+@media(max-width:380px){.bottom-actions button{font-size:9px;letter-spacing:.5px;padding:13px 5px}}
 </style>
 </head>
 
 <body>
-
 <canvas id="sky"></canvas>
 
 <main>
-
 <div class="brand">A THOUSAND WISHES · 2027</div>
 <div class="star-symbol">✧</div>
 
 <h1 id="universeTitle">Your Universe</h1>
 
 <p class="subtitle" id="universeSubtitle">
- Every wish is a star.<br>
- Every star tells a story.
+ Every wish is a star.<br>Every star tells a story.
 </p>
 
 <section id="createSection" class="card">
-
  <h2>Begin Your Universe</h2>
-
- <p class="subtitle">
-  Somewhere among the stars, a universe is waiting for you.
- </p>
-
- <input id="displayName" maxlength="35"
-  placeholder="What should we call your universe?">
-
- <button id="createButton" type="button"
-  onclick="createUniverse()">
-  Create My Universe ✨
- </button>
-
+ <p class="subtitle">Somewhere among the stars, a universe is waiting for you.</p>
+ <input id="displayName" maxlength="35" placeholder="What should we call your universe?">
+ <button id="createButton" type="button" onclick="createUniverse()">Create My Universe ✨</button>
  <p class="status" id="createStatus"></p>
-
 </section>
 
 <section id="createdSection" class="card hidden">
-
  <div class="star-symbol">✧</div>
-
  <h2>Your Universe Is Born</h2>
-
- <p class="subtitle">
-  Your little universe is ready. Invite your friends to fill it with wishes.
- </p>
-
+ <p class="subtitle">Your little universe is ready. Invite your friends to fill it with wishes.</p>
  <p class="small">YOUR SHARING LINK</p>
-
  <div class="linkbox" id="shareLink"></div>
-
- <button type="button" onclick="copyText('shareLink')">
-  Copy Sharing Link
- </button>
+ <button type="button" onclick="copyText('shareLink')">Copy Sharing Link</button>
 
  <div style="margin-top:30px;border-top:1px solid #34334b;padding-top:25px">
-
   <h2>Share Your Universe ✨</h2>
-
-  <p class="subtitle">
-   Create a beautiful invitation for your friends.
-  </p>
-
-  <canvas id="sharePoster"
-   style="width:100%;max-width:270px;aspect-ratio:1/1;border-radius:14px;margin:15px auto;display:block">
-  </canvas>
-
-  <button type="button" onclick="downloadPoster()">
-   Download Poster
-  </button>
-
-  <button type="button" onclick="sharePoster()">
-   Share Your Universe ✨
-  </button>
-
-  <p class="small">
-   Share your poster on WhatsApp Status, Instagram Stories or with your friends.
-  </p>
-
+  <p class="subtitle">Create a beautiful invitation for your friends.</p>
+  <canvas id="sharePoster" style="width:100%;max-width:270px;aspect-ratio:1/1;border-radius:14px;margin:15px auto;display:block"></canvas>
+  <button type="button" onclick="downloadPoster()">Download Poster</button>
+  <button type="button" onclick="sharePoster()">Share Your Universe ✨</button>
+  <p class="small">Share your poster on WhatsApp Status, Instagram Stories or with your friends.</p>
  </div>
 
- <p class="small" style="margin-top:25px">
-  YOUR PRIVATE OWNER LINK
- </p>
-
+ <p class="small" style="margin-top:25px">YOUR PRIVATE OWNER LINK</p>
  <div class="linkbox" id="ownerLink"></div>
-
- <button type="button" onclick="copyText('ownerLink')">
-  Copy Owner Link
- </button>
-
- <p class="small">
-  Keep your owner link private. Anyone possessing it can access your wishes after the reveal date.
- </p>
-
+ <button type="button" onclick="copyText('ownerLink')">Copy Owner Link</button>
+ <p class="small">Keep your owner link private. Anyone possessing it can access your wishes after the reveal date.</p>
 </section>
 
 <section id="submitSection" class="card hidden">
-
  <div class="star-symbol">✧</div>
-
  <h2>Leave a Little Wish</h2>
-
- <p class="subtitle" id="recipientText">
-  A little universe is waiting for your words.
- </p>
-
- <input id="senderName" maxlength="35"
-  placeholder="Your name (optional)">
-
- <textarea id="wishText" maxlength="240"
-  placeholder="Write something beautiful..."></textarea>
-
- <button id="sendButton" type="button" onclick="sendWish()">
-  Send My Wish ✨
- </button>
-
+ <p class="subtitle" id="recipientText">A little universe is waiting for your words.</p>
+ <input id="senderName" maxlength="35" placeholder="Your name (optional)">
+ <textarea id="wishText" maxlength="240" placeholder="Write something beautiful..."></textarea>
+ <button id="sendButton" type="button" onclick="sendWish()">Send My Wish ✨</button>
  <p class="status" id="submitStatus"></p>
-
 </section>
 
 <section id="ownerSection" class="card hidden">
-
  <div class="star-symbol">✧</div>
-
  <h2>The Sky of Wishes</h2>
-
- <div id="previewLabel" class="preview-label hidden">
-  PRIVATE PREVIEW MODE
- </div>
-
- <p class="subtitle" id="ownerMessage">
-  Your universe is waiting for its stars.
- </p>
-
+ <div id="previewLabel" class="preview-label hidden">PRIVATE PREVIEW MODE</div>
+ <p class="subtitle" id="ownerMessage">Your universe is waiting for its stars.</p>
  <div id="wishSky" class="wish-sky hidden"></div>
-
- <p id="wishStats" class="small">
-  Your universe is waiting for its stars.
- </p>
-
+ <p id="wishStats" class="small">Your universe is waiting for its stars.</p>
  <p class="status" id="ownerStatus"></p>
-
 </section>
 
 <footer>
@@ -488,196 +124,88 @@ footer{
  EVERY STAR HOLDS A WISH<br>
  EVERY WISH BEGINS A NEW STORY
 </footer>
-
 </main>
 
 <div class="bottom-actions">
-
- <button class="secondary" type="button"
-  onclick="window.location.href='index.html'">
-  ✨ MAIN UNIVERSE
- </button>
-
- <button class="secondary" type="button"
-  onclick="window.location.href='explore.html'">
-  EXPLORE PUBLIC STARS ✦
- </button>
-
+ <button class="secondary" type="button" onclick="window.location.href='index.html'">✨ MAIN UNIVERSE</button>
+ <button class="secondary" type="button" onclick="window.location.href='explore.html'">EXPLORE PUBLIC STARS ✦</button>
 </div>
 
-<!-- WISH MODAL -->
-
-<div id="wishModal" class="modal hidden"
- onclick="if(event.target===this)closeWish()">
-
+<div id="wishModal" class="modal hidden" onclick="if(event.target===this)closeWish()">
  <div class="modal-content">
-
   <div class="star-symbol">✴</div>
-
   <h2>A Wish From Your Universe</h2>
-
   <p id="wishCounter" class="small"></p>
-
   <p id="modalWish" class="subtitle"></p>
-
   <p id="modalSender" class="small"></p>
-
   <div style="border-top:1px solid rgba(234,208,154,.2);margin:20px 0 12px"></div>
-
-  <p class="light-count" id="lightCount">
-   ✨ 0 little lights
-  </p>
-
-  <button id="lightButton" class="light-button"
-   type="button" onclick="sendPersonalLight()">
-   Send a Little Light ❤️
-  </button>
-
+  <p class="light-count" id="lightCount">✨ 0 little lights</p>
+  <button id="lightButton" class="light-button" type="button" onclick="sendPersonalLight()">Send a Little Light ❤️</button>
   <p id="lightStatus" class="light-status"></p>
-
-  <button type="button" onclick="nextWish()">
-   Discover Next Star ✨
-  </button>
-
+  <button type="button" onclick="nextWish()">Discover Next Star ✨</button>
   <br>
-
-  <button class="secondary" type="button" onclick="closeWish()">
-   Return to the Stars
-  </button>
-
+  <button class="secondary" type="button" onclick="closeWish()">Return to the Stars</button>
  </div>
-
 </div>
 
-<!-- NEW YEAR REVEAL MODAL -->
-
-<div id="personalLaunchModal" class="modal hidden"
- onclick="if(event.target===this)hide('personalLaunchModal')">
-
+<div id="personalLaunchModal" class="modal hidden" onclick="if(event.target===this)hide('personalLaunchModal')">
  <div class="modal-content">
-
   <div class="star-symbol">✧</div>
-
   <h2>The Stars Are Waiting</h2>
-
-  <p class="subtitle">
-   Your universe is gathering its stars.
-   The wishes written by your friends are
-   not ready to be discovered just yet.
-  </p>
-
-  <h2 style="margin:25px 0">
-   1 January 2027
-  </h2>
-
-  <p class="subtitle">
-   Come back on New Year's Day to discover
-   the wishes written beneath your stars.
-  </p>
-
-  <p class="subtitle">
-   A new year. A thousand possibilities.
-  </p>
-
-  <button class="secondary" type="button"
-   onclick="hide('personalLaunchModal')">
-   Return to the Stars
-  </button>
-
+  <p class="subtitle">Your universe is gathering its stars. The wishes written by your friends are not ready to be discovered just yet.</p>
+  <h2 style="margin:25px 0">1 January 2027</h2>
+  <p class="subtitle">Come back on New Year's Day to discover the wishes written beneath your stars.</p>
+  <p class="subtitle">A new year. A thousand possibilities.</p>
+  <button class="secondary" type="button" onclick="hide('personalLaunchModal')">Return to the Stars</button>
  </div>
-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
-
-/* =========================================
-   SUPABASE CONNECTION
-========================================= */
-
+/* SUPABASE CONNECTION */
 const SUPABASE_URL="https://oafvebluabzpctgklwiu.supabase.co";
-
 const SUPABASE_KEY="sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
-
 const API=SUPABASE_URL+"/rest/v1/rpc/";
 
 const params=new URLSearchParams(location.search);
-
 const shareCode=params.get("share");
 const ownerToken=params.get("owner");
-
 const pageURL=location.origin+location.pathname;
-
 const openingDate=new Date("2027-01-01T00:00:00+05:30");
 
-/* PRIVATE PREVIEW MODE */
-
-const previewMode=
- params.get("preview")==="1" && !!ownerToken;
+const previewMode=params.get("preview")==="1"&&!!ownerToken;
 
 function wishesAreOpen(){
- return previewMode || new Date()>=openingDate;
+ return previewMode||new Date()>=openingDate;
 }
 
 let wishesData=[];
 let currentWishIndex=0;
-
 let personalWishLightCounts={};
 let personalLightBusy=false;
 
-
-/* =========================================
-   VISITOR TOKEN
-========================================= */
-
+/* VISITOR TOKEN */
 function getPersonalVisitorToken(){
-
  const storageKey="thousand_wishes_personal_light_token";
-
  try{
-
   let token=localStorage.getItem(storageKey);
-
-  if(token && token.length>=20 && token.length<=100){
-   return token;
-  }
-
-  if(window.crypto && crypto.randomUUID){
-   token=crypto.randomUUID();
-  }else{
-   token="visitor-"+Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
-  }
-
+  if(token&&token.length>=20&&token.length<=100)return token;
+  if(window.crypto&&crypto.randomUUID)token=crypto.randomUUID();
+  else token="visitor-"+Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
   localStorage.setItem(storageKey,token);
-
   return token;
-
  }catch(error){
-
   return "visitor-"+Date.now()+"-"+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
-
  }
-
 }
-
 const personalVisitorToken=getPersonalVisitorToken();
 
-
-/* =========================================
-   SERVER REQUEST WITH TIMEOUT
-========================================= */
-
+/* SERVER REQUEST */
 async function callRPC(name,data){
-
  const controller=new AbortController();
-
- const timeout=setTimeout(()=>{
-  controller.abort();
- },15000);
-
+ const timeout=setTimeout(()=>controller.abort(),15000);
  try{
-
   const response=await fetch(API+name,{
    method:"POST",
    headers:{
@@ -687,344 +215,156 @@ async function callRPC(name,data){
    body:JSON.stringify(data),
    signal:controller.signal
   });
-
   const raw=await response.text();
-
   let result;
-
-  try{
-   result=raw?JSON.parse(raw):null;
-  }catch(e){
-   throw new Error("The server returned an unreadable response.");
-  }
-
+  try{result=raw?JSON.parse(raw):null;}
+  catch(e){throw new Error("The server returned an unreadable response.");}
   if(!response.ok){
-   throw new Error(
-    result?.message||
-    result?.error||
-    "Server request failed ("+response.status+")"
-   );
+   throw new Error(result?.message||result?.error||"Server request failed ("+response.status+")");
   }
-
   return result;
-
  }catch(error){
-
-  if(error.name==="AbortError"){
-   throw new Error("The server took too long to respond. Please check your connection and try again.");
-  }
-
+  if(error.name==="AbortError")throw new Error("The server took too long to respond. Please check your connection and try again.");
   throw error;
-
  }finally{
-
   clearTimeout(timeout);
-
  }
-
 }
 
+/* SHOW / HIDE */
+function show(id){document.getElementById(id).classList.remove("hidden");}
+function hide(id){document.getElementById(id).classList.add("hidden");}
 
-/* =========================================
-   SHOW / HIDE
-========================================= */
-
-function show(id){
- document.getElementById(id).classList.remove("hidden");
-}
-
-function hide(id){
- document.getElementById(id).classList.add("hidden");
-}
-
-
-/* =========================================
-   BACKGROUND STARS
-========================================= */
-
+/* BACKGROUND STARS */
 const skyCanvas=document.getElementById("sky");
 const skyContext=skyCanvas.getContext("2d");
-
 let backgroundStars=[];
 
 function resizeSky(){
-
  const dpr=Math.min(window.devicePixelRatio||1,2);
-
  skyCanvas.width=innerWidth*dpr;
  skyCanvas.height=innerHeight*dpr;
-
  skyContext.setTransform(dpr,0,0,dpr,0,0);
-
  backgroundStars=Array.from({length:100},()=>({
   x:Math.random()*innerWidth,
   y:Math.random()*innerHeight,
   r:Math.random()*1.2+.3,
   phase:Math.random()*6
  }));
-
 }
-
 function drawSky(){
-
  skyContext.clearRect(0,0,innerWidth,innerHeight);
-
  backgroundStars.forEach(s=>{
-
-  const opacity=.25+.55*(
-   .5+.5*Math.sin(Date.now()/1100+s.phase)
-  );
-
+  const opacity=.25+.55*(.5+.5*Math.sin(Date.now()/1100+s.phase));
   skyContext.beginPath();
   skyContext.arc(s.x,s.y,s.r,0,Math.PI*2);
-
   skyContext.fillStyle="rgba(245,220,165,"+opacity+")";
   skyContext.fill();
-
  });
-
  requestAnimationFrame(drawSky);
-
 }
-
 resizeSky();
 window.addEventListener("resize",resizeSky);
 drawSky();
 
-
-/* =========================================
-   CREATE PERSONAL UNIVERSE
-========================================= */
-
+/* CREATE PERSONAL UNIVERSE */
 async function createUniverse(){
-
  const name=document.getElementById("displayName").value.trim();
  const status=document.getElementById("createStatus");
  const button=document.getElementById("createButton");
-
- if(!name){
-  status.textContent="Please enter a name.";
-  return;
- }
-
+ if(!name){status.textContent="Please enter a name.";return;}
  button.disabled=true;
  status.textContent="Creating your universe...";
-
  try{
-
-  const result=await callRPC(
-   "create_personal_universe",
-   {p_display_name:name}
-  );
-
-  if(!result||!result.share_code||!result.owner_token){
-   throw new Error("The server did not return the sharing details.");
-  }
-
-  const sharingURL=
-   pageURL+"?share="+encodeURIComponent(result.share_code);
-
-  const privateURL=
-   pageURL+"?owner="+encodeURIComponent(result.owner_token);
-
+  const result=await callRPC("create_personal_universe",{p_display_name:name});
+  if(!result||!result.share_code||!result.owner_token)throw new Error("The server did not return the sharing details.");
+  const sharingURL=pageURL+"?share="+encodeURIComponent(result.share_code);
+  const privateURL=pageURL+"?owner="+encodeURIComponent(result.owner_token);
   document.getElementById("shareLink").textContent=sharingURL;
   document.getElementById("ownerLink").textContent=privateURL;
-
-  document.getElementById("universeTitle").textContent=
-   name+"'s Universe";
-
+  document.getElementById("universeTitle").textContent=name+"'s Universe";
   hide("createSection");
   show("createdSection");
-
-  try{
-   await generatePoster();
-  }catch(posterError){
-   console.error("Poster generation:",posterError);
-  }
-
+  try{await generatePoster();}
+  catch(posterError){console.error("Poster generation:",posterError);}
  }catch(error){
-
   console.error("Create universe error:",error);
-
   status.textContent="Unable to create: "+error.message;
-
   button.disabled=false;
-
  }
-
 }
 
-
-/* =========================================
-   COPY LINKS
-========================================= */
-
+/* COPY LINKS */
 async function copyText(id){
-
  const value=document.getElementById(id).textContent;
-
  try{
-
   await navigator.clipboard.writeText(value);
   alert("Link copied successfully!");
-
  }catch(error){
-
   alert("Please select and copy the link manually:\n"+value);
-
  }
-
 }
 
-
-/* =========================================
-   LOAD UNIVERSE NAME
-========================================= */
-
+/* LOAD UNIVERSE NAME */
 async function loadUniverseName(){
-
  try{
-
   let result;
-
-  if(shareCode){
-
-   result=await callRPC(
-    "get_universe_by_share_code",
-    {p_share_code:shareCode}
-   );
-
-  }else if(ownerToken){
-
-   result=await callRPC(
-    "get_universe_by_owner_token",
-    {p_owner_token:ownerToken}
-   );
-
-  }
-
+  if(shareCode)result=await callRPC("get_universe_by_share_code",{p_share_code:shareCode});
+  else if(ownerToken)result=await callRPC("get_universe_by_owner_token",{p_owner_token:ownerToken});
   if(result&&result.length){
-
    const name=result[0].display_name;
-
-   document.getElementById("universeTitle").textContent=
-    name+"'s Universe";
-
-   document.getElementById("recipientText").textContent=
-    "You are visiting "+name+"'s universe. Leave a beautiful wish beneath their stars.";
-
+   document.getElementById("universeTitle").textContent=name+"'s Universe";
+   document.getElementById("recipientText").textContent="You are visiting "+name+"'s universe. Leave a beautiful wish beneath their stars.";
   }
-
- }catch(error){
-
-  console.error("Universe name:",error);
-
- }
-
+ }catch(error){console.error("Universe name:",error);}
 }
 
-
-/* =========================================
-   FRIEND WISH SUBMISSION
-========================================= */
-
+/* FRIEND WISH SUBMISSION */
 async function sendWish(){
-
  const sender=document.getElementById("senderName").value.trim();
  const wish=document.getElementById("wishText").value.trim();
  const status=document.getElementById("submitStatus");
  const button=document.getElementById("sendButton");
-
- if(!wish){
-  status.textContent="Please write your wish first.";
-  return;
- }
-
+ if(!wish){status.textContent="Please write your wish first.";return;}
  button.disabled=true;
  status.textContent="Sending your wish among the stars...";
-
  try{
-
-  await callRPC(
-   "submit_personal_wish",
-   {
-    p_share_code:shareCode,
-    p_sender_name:sender,
-    p_wish:wish
-   }
-  );
-
+  await callRPC("submit_personal_wish",{
+   p_share_code:shareCode,
+   p_sender_name:sender,
+   p_wish:wish
+  });
   document.getElementById("senderName").value="";
   document.getElementById("wishText").value="";
-
   status.textContent="Your wish has found its universe. ✨";
-
  }catch(error){
-
   status.textContent="Unable to send: "+error.message;
-
  }
-
  button.disabled=false;
-
 }
 
-
-/* =========================================
-   DECORATIVE STARS
-========================================= */
-
-let personalStars=[];
-
+/* DECORATIVE STARS */
 function createPersonalStars(){
-
  const sky=document.getElementById("wishSky");
-
  sky.innerHTML="";
- personalStars=[];
-
  show("wishSky");
-
- const positions=[
-  [12,12],[65,10],[38,35],[83,42],
-  [15,65],[53,72],[78,82],[30,88],
-  [48,15],[90,25],[22,42],[65,52]
- ];
-
+ const positions=[[12,12],[65,10],[38,35],[83,42],[15,65],[53,72],[78,82],[30,88],[48,15],[90,25],[22,42],[65,52]];
  positions.forEach(position=>{
-
   const star=document.createElement("button");
-
   star.className="wish-star";
   star.textContent="✴";
-
   star.style.left=position[0]+"%";
   star.style.top=position[1]+"%";
-
   star.onclick=function(){
-
-   if(!wishesAreOpen()){
-    show("personalLaunchModal");
-   }else{
-    loadOwnerWishes();
-   }
-
+   if(!wishesAreOpen())show("personalLaunchModal");
+   else loadOwnerWishes();
   };
-
   sky.appendChild(star);
-  personalStars.push(star);
-
  });
-
 }
 
-
-/* =========================================
-   LOAD PERSONAL WISH APPRECIATION COUNTS
-========================================= */
-
+/* UPDATED: LOAD PERSONAL WISH APPRECIATION COUNTS */
 async function loadPersonalLightCounts(){
-
  const ids=wishesData
   .map(item=>Number(item.id))
   .filter(id=>Number.isSafeInteger(id)&&id>0);
@@ -1036,72 +376,47 @@ async function loadPersonalLightCounts(){
 
  const result=await callRPC(
   "get_personal_wish_light_counts",
-  {p_wish_ids:ids}
+  {
+   p_owner_token:ownerToken,
+   p_wish_ids:ids
+  }
  );
 
  personalWishLightCounts={};
 
  if(Array.isArray(result)){
-
   result.forEach(item=>{
-
-   personalWishLightCounts[String(item.wish_id)]=
-    Number(item.light_count)||0;
-
+   personalWishLightCounts[String(item.wish_id)]=Number(item.light_count)||0;
   });
-
  }
-
 }
 
-
-/* =========================================
-   OWNER WISH COLLECTION
-========================================= */
-
+/* OWNER WISH COLLECTION */
 async function loadOwnerWishes(){
-
  const status=document.getElementById("ownerStatus");
 
  if(!wishesAreOpen()){
-
-  document.getElementById("ownerMessage").textContent=
-   "Your universe is gathering its stars. Touch a star to discover when your wishes will be revealed.";
-
-  document.getElementById("wishStats").textContent=
-   "YOUR WISHES WILL BE REVEALED ON 1 JANUARY 2027";
-
+  document.getElementById("ownerMessage").textContent="Your universe is gathering its stars. Touch a star to discover when your wishes will be revealed.";
+  document.getElementById("wishStats").textContent="YOUR WISHES WILL BE REVEALED ON 1 JANUARY 2027";
   createPersonalStars();
-
   status.textContent="Touch a star to discover what's waiting.";
-
   return;
-
  }
 
  status.textContent="Discovering your wishes...";
 
  try{
-
-  const wishes=await callRPC(
-   "get_personal_wishes",
-   {
-      p_owner_token:ownerToken,
-      p_preview:previewMode
-   }
-  );
+  const wishes=await callRPC("get_personal_wishes",{
+   p_owner_token:ownerToken,
+   p_preview:previewMode
+  });
 
   wishesData=Array.isArray(wishes)?wishes:[];
 
-  try{
-
-   await loadPersonalLightCounts();
-
-  }catch(lightError){
-
+  try{await loadPersonalLightCounts();}
+  catch(lightError){
    console.error("Personal light counts:",lightError);
    personalWishLightCounts={};
-
   }
 
   const wishTotal=wishesData.length;
@@ -1109,40 +424,24 @@ async function loadOwnerWishes(){
   const wishWord=wishTotal===1?"Wish":"Wishes";
 
   document.getElementById("wishStats").textContent=
-   wishTotal+
-   " "+wishWord+" Received · "+
-   wishTotal+
-   " "+starWord+" Shining ✨";
+   wishTotal+" "+wishWord+" Received · "+wishTotal+" "+starWord+" Shining ✨";
 
   const sky=document.getElementById("wishSky");
-
   sky.innerHTML="";
   show("wishSky");
 
-  const positions=[
-   [12,12],[65,10],[38,35],[83,42],
-   [15,65],[53,72],[78,82],[30,88],
-   [48,15],[90,25],[22,42],[65,52]
-  ];
+  const positions=[[12,12],[65,10],[38,35],[83,42],[15,65],[53,72],[78,82],[30,88],[48,15],[90,25],[22,42],[65,52]];
 
   wishesData.forEach((item,index)=>{
-
    const star=document.createElement("button");
-
    star.className="wish-star";
    star.textContent="✴";
-
    const position=positions[index%positions.length];
-
    star.style.left=position[0]+"%";
    star.style.top=position[1]+"%";
-
    star.setAttribute("aria-label","Discover wish "+(index+1));
-
    star.onclick=()=>openWish(index);
-
    sky.appendChild(star);
-
   });
 
   document.getElementById("ownerMessage").textContent=
@@ -1151,81 +450,42 @@ async function loadOwnerWishes(){
    "Your sky is beautiful, but no wishes have arrived yet. Share your universe with friends.";
 
   status.textContent=wishesData.length?
-   wishesData.length+
-   (wishesData.length===1?
-    " star is shining in your universe.":
-    " stars are shining in your universe."):
+   wishesData.length+(wishesData.length===1?" star is shining in your universe.":" stars are shining in your universe."):
    "Your universe is waiting for its first wish.";
 
  }catch(error){
-
   status.textContent="Unable to load wishes: "+error.message;
-
  }
-
 }
 
-
-/* =========================================
-   REVEAL WISHES
-========================================= */
-
+/* REVEAL WISHES */
 function openWish(index){
-
  if(!wishesData.length)return;
-
  currentWishIndex=index;
  displayWish();
-
 }
-
 function displayWish(){
-
  const item=wishesData[currentWishIndex];
-
  document.getElementById("modalWish").textContent=item.wish;
-
- document.getElementById("modalSender").textContent=
-  "With love, from "+(item.sender_name||"Anonymous");
-
- document.getElementById("wishCounter").textContent=
-  "Wish "+(currentWishIndex+1)+" of "+wishesData.length;
-
+ document.getElementById("modalSender").textContent="With love, from "+(item.sender_name||"Anonymous");
+ document.getElementById("wishCounter").textContent="Wish "+(currentWishIndex+1)+" of "+wishesData.length;
  updatePersonalLightDisplay();
-
  show("wishModal");
-
 }
-
 function nextWish(){
-
  if(!wishesData.length)return;
-
  currentWishIndex=(currentWishIndex+1)%wishesData.length;
-
  displayWish();
-
 }
+function closeWish(){hide("wishModal");}
 
-function closeWish(){
- hide("wishModal");
-}
-
-
-/* =========================================
-   APPRECIATION DISPLAY
-========================================= */
-
+/* APPRECIATION DISPLAY */
 function updatePersonalLightDisplay(){
-
  const item=wishesData[currentWishIndex];
-
  if(!item)return;
 
  const count=personalWishLightCounts[String(item.id)]||0;
-
- document.getElementById("lightCount").textContent=
-  "✨ "+count+" "+(count===1?"little light":"little lights");
+ document.getElementById("lightCount").textContent="✨ "+count+" "+(count===1?"little light":"little lights");
 
  const button=document.getElementById("lightButton");
  const status=document.getElementById("lightStatus");
@@ -1236,38 +496,22 @@ function updatePersonalLightDisplay(){
  status.textContent="";
 
  try{
-
-  const sent=JSON.parse(
-   localStorage.getItem("thousand_wishes_personal_sent")||"[]"
-  );
-
+  const sent=JSON.parse(localStorage.getItem("thousand_wishes_personal_sent")||"[]");
   if(sent.includes(String(item.id))){
-
    button.disabled=true;
    button.classList.add("sent");
    button.textContent="Light Already Sent ✓";
    status.textContent="You've already sent a little light to this wish.";
-
   }
-
  }catch(error){
-
   console.warn("Local appreciation status unavailable.");
-
  }
-
 }
 
-
-/* =========================================
-   SEND A LITTLE LIGHT
-========================================= */
-
+/* UPDATED: SEND A LITTLE LIGHT */
 async function sendPersonalLight(){
-
  const item=wishesData[currentWishIndex];
-
- if(!item||!item.id)return;
+ if(!item||!item.id||!ownerToken)return;
  if(personalLightBusy)return;
 
  const button=document.getElementById("lightButton");
@@ -1279,459 +523,229 @@ async function sendPersonalLight(){
  status.textContent="A little light is travelling among the stars.";
 
  try{
-
   const result=await callRPC(
    "send_personal_wish_light",
    {
+    p_owner_token:ownerToken,
     p_wish_id:Number(item.id),
     p_visitor_token:personalVisitorToken
    }
   );
 
   const response=Array.isArray(result)?result[0]:result;
-
-  if(!response){
-   throw new Error("The server did not return an appreciation count.");
-  }
+  if(!response)throw new Error("The server did not return an appreciation count.");
 
   const count=Number(response.light_count)||0;
-
   personalWishLightCounts[String(item.id)]=count;
 
   document.getElementById("lightCount").textContent=
    "✨ "+count+" "+(count===1?"little light":"little lights");
 
+  button.classList.add("sent");
+
   if(response.already_sent){
-
    button.textContent="Light Already Sent ✓";
-   button.classList.add("sent");
-
    status.textContent="You've already sent a little light to this wish. Thank you!";
-
   }else{
-
    button.textContent="Light Sent Successfully ❤️";
-   button.classList.add("sent");
-
    status.textContent="Your little light has reached this wish. Thank you! ✨";
+  }
 
-   try{
-
-    let sent=JSON.parse(
-     localStorage.getItem("thousand_wishes_personal_sent")||"[]"
-    );
-
-    if(!sent.includes(String(item.id))){
-     sent.push(String(item.id));
-    }
-
-    localStorage.setItem(
-     "thousand_wishes_personal_sent",
-     JSON.stringify(sent)
-    );
-
-   }catch(storageError){
-
-    console.warn("Could not save local appreciation status.");
-
-   }
-
+  /* Save local duplicate-prevention status after server success */
+  try{
+   let sent=JSON.parse(localStorage.getItem("thousand_wishes_personal_sent")||"[]");
+   if(!sent.includes(String(item.id)))sent.push(String(item.id));
+   localStorage.setItem("thousand_wishes_personal_sent",JSON.stringify(sent));
+  }catch(storageError){
+   console.warn("Could not save local appreciation status.");
   }
 
  }catch(error){
-
   console.error("Personal wish appreciation:",error);
-
   button.disabled=false;
   button.textContent="Try Again ❤️";
-
   status.textContent="Unable to send your light: "+error.message;
-
  }finally{
-
   personalLightBusy=false;
-
  }
-
 }
 
-
-/* =========================================
-   POSTER DESIGN
-========================================= */
-
+/* POSTER DESIGN */
 async function generatePoster(){
-
  const canvas=document.getElementById("sharePoster");
  const ctx=canvas.getContext("2d");
-
  const shareURL=document.getElementById("shareLink").textContent;
+ const universeName=document.getElementById("universeTitle").textContent.replace("'s Universe","");
 
- const universeName=document.getElementById("universeTitle")
-  .textContent.replace("'s Universe","");
-
- if(!shareURL||!shareURL.startsWith("http")){
-  throw new Error("Sharing link is not ready.");
- }
+ if(!shareURL||!shareURL.startsWith("http"))throw new Error("Sharing link is not ready.");
 
  canvas.width=1080;
  canvas.height=1080;
 
  const bg=ctx.createLinearGradient(0,0,1080,1080);
-
  bg.addColorStop(0,"#fffdf7");
  bg.addColorStop(.55,"#f8f2e7");
  bg.addColorStop(1,"#eee5d5");
-
  ctx.fillStyle=bg;
  ctx.fillRect(0,0,1080,1080);
 
  const glow=ctx.createRadialGradient(540,430,20,540,430,570);
-
  glow.addColorStop(0,"rgba(224,181,99,.28)");
  glow.addColorStop(1,"rgba(224,181,99,0)");
-
  ctx.fillStyle=glow;
  ctx.fillRect(0,0,1080,1080);
 
  ctx.strokeStyle="#bd9656";
  ctx.lineWidth=3;
  ctx.strokeRect(30,30,1020,1020);
-
  ctx.strokeStyle="rgba(183,143,72,.25)";
  ctx.lineWidth=1.5;
  ctx.strokeRect(44,44,992,992);
 
  for(let i=0;i<180;i++){
-
-  const x=Math.random()*1080;
-  const y=Math.random()*1080;
-  const r=Math.random()*2.2+.5;
-
+  const x=Math.random()*1080,y=Math.random()*1080,r=Math.random()*2.2+.5;
   ctx.beginPath();
   ctx.arc(x,y,r,0,Math.PI*2);
-
   ctx.fillStyle="rgba(170,128,58,.38)";
   ctx.fill();
-
  }
 
  function drawStar(x,y,size){
-
   ctx.save();
   ctx.translate(x,y);
-
   ctx.shadowColor="#d6ad5c";
   ctx.shadowBlur=16;
   ctx.fillStyle="#c99c4f";
-
   ctx.beginPath();
-
   for(let i=0;i<16;i++){
-
    const angle=i*Math.PI/8;
    const radius=i%2===0?size:size*.22;
-
-   const px=Math.cos(angle)*radius;
-   const py=Math.sin(angle)*radius;
-
-   if(i===0)ctx.moveTo(px,py);
-   else ctx.lineTo(px,py);
-
+   const px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;
+   if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
   }
-
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
+  ctx.closePath();ctx.fill();ctx.restore();
  }
 
  function drawBurst(x,y,radius){
-
-  ctx.save();
-  ctx.translate(x,y);
-
+  ctx.save();ctx.translate(x,y);
   for(let i=0;i<24;i++){
-
    const angle=i*Math.PI/12;
-
    ctx.beginPath();
-
-   ctx.moveTo(
-    Math.cos(angle)*radius*.25,
-    Math.sin(angle)*radius*.25
-   );
-
-   ctx.lineTo(
-    Math.cos(angle)*radius,
-    Math.sin(angle)*radius
-   );
-
+   ctx.moveTo(Math.cos(angle)*radius*.25,Math.sin(angle)*radius*.25);
+   ctx.lineTo(Math.cos(angle)*radius,Math.sin(angle)*radius);
    ctx.strokeStyle="rgba(183,143,72,.55)";
-   ctx.lineWidth=2;
-   ctx.stroke();
-
+   ctx.lineWidth=2;ctx.stroke();
   }
-
-  ctx.beginPath();
-  ctx.arc(0,0,5,0,Math.PI*2);
-  ctx.fillStyle="#c99d51";
-  ctx.fill();
-
-  ctx.restore();
-
+  ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);
+  ctx.fillStyle="#c99d51";ctx.fill();ctx.restore();
  }
 
- drawStar(145,160,25);
- drawStar(925,160,35);
- drawStar(255,420,12);
- drawStar(825,420,12);
- drawStar(145,690,20);
- drawStar(935,760,22);
- drawStar(235,940,14);
- drawStar(850,930,14);
+ drawStar(145,160,25);drawStar(925,160,35);drawStar(255,420,12);drawStar(825,420,12);
+ drawStar(145,690,20);drawStar(935,760,22);drawStar(235,940,14);drawStar(850,930,14);
+ drawBurst(145,275,48);drawBurst(935,300,38);drawBurst(145,870,42);drawBurst(935,850,42);
 
- drawBurst(145,275,48);
- drawBurst(935,300,38);
- drawBurst(145,870,42);
- drawBurst(935,850,42);
-
- ctx.textAlign="center";
- ctx.textBaseline="alphabetic";
-
- ctx.fillStyle="#966b2e";
- ctx.font="bold 40px Arial";
+ ctx.textAlign="center";ctx.textBaseline="alphabetic";
+ ctx.fillStyle="#966b2e";ctx.font="bold 40px Arial";
  ctx.fillText("A NEW BEGINNING WITH",540,105);
  ctx.fillText("THOUSANDS OF WISHES",540,150);
 
- ctx.beginPath();
- ctx.moveTo(170,175);
- ctx.lineTo(910,175);
- ctx.strokeStyle="#c99c4f";
- ctx.lineWidth=2;
- ctx.stroke();
-
+ ctx.beginPath();ctx.moveTo(170,175);ctx.lineTo(910,175);
+ ctx.strokeStyle="#c99c4f";ctx.lineWidth=2;ctx.stroke();
  drawStar(540,175,13);
 
- ctx.fillStyle="#26304b";
- ctx.font="bold 54px Georgia";
+ ctx.fillStyle="#26304b";ctx.font="bold 54px Georgia";
  ctx.fillText("WELCOME TO",540,245);
 
  const yearGradient=ctx.createLinearGradient(250,260,830,430);
-
  yearGradient.addColorStop(0,"#a77b35");
  yearGradient.addColorStop(.5,"#e1bd77");
  yearGradient.addColorStop(1,"#a77b35");
+ ctx.fillStyle=yearGradient;ctx.font="bold 210px Georgia";
+ ctx.shadowColor="rgba(185,140,62,.22)";ctx.shadowBlur=18;
+ ctx.fillText("2027",540,425);ctx.shadowBlur=0;
 
- ctx.fillStyle=yearGradient;
- ctx.font="bold 210px Georgia";
- ctx.shadowColor="rgba(185,140,62,.22)";
- ctx.shadowBlur=18;
- ctx.fillText("2027",540,425);
- ctx.shadowBlur=0;
+ ctx.fillStyle="#26304b";ctx.font="italic 36px Georgia";
+ ctx.fillText("Every wish is a star. Every star tells a story.",540,490,940);
 
- ctx.fillStyle="#26304b";
- ctx.font="italic 36px Georgia";
+ ctx.beginPath();ctx.roundRect(105,520,870,70,35);
+ ctx.strokeStyle="#d4a34f";ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle="#986522";ctx.font="italic 29px Georgia";
+ ctx.fillText("Create a wish. Share a little hope. Be part of the universe.",540,565,810);
 
- ctx.fillText(
-  "Every wish is a star. Every star tells a story.",
-  540,490,940
- );
-
- ctx.beginPath();
- ctx.roundRect(105,520,870,70,35);
- ctx.strokeStyle="#d4a34f";
- ctx.lineWidth=2;
- ctx.stroke();
-
- ctx.fillStyle="#986522";
- ctx.font="italic 29px Georgia";
-
- ctx.fillText(
-  "Create a wish. Share a little hope. Be part of the universe.",
-  540,565,810
- );
-
- ctx.fillStyle="#26304b";
- ctx.font="italic 64px Georgia";
-
- ctx.fillText(
-  universeName+"'s Universe",
-  540,675,930
- );
-
- ctx.fillStyle="#a77b35";
- ctx.font="bold 34px Georgia";
-
+ ctx.fillStyle="#26304b";ctx.font="italic 64px Georgia";
+ ctx.fillText(universeName+"'s Universe",540,675,930);
+ ctx.fillStyle="#a77b35";ctx.font="bold 34px Georgia";
  ctx.fillText("SHARE A WISH FOR 2027",540,740);
 
- if(typeof QRCode==="undefined"){
-  throw new Error("QR code library did not load.");
- }
+ if(typeof QRCode==="undefined")throw new Error("QR code library did not load.");
 
  const qrBox=document.createElement("div");
-
- new QRCode(qrBox,{
-  text:shareURL,
-  width:200,
-  height:200,
-  colorDark:"#172039",
-  colorLight:"#ffffff",
-  correctLevel:QRCode.CorrectLevel.H
- });
-
+ new QRCode(qrBox,{text:shareURL,width:200,height:200,colorDark:"#172039",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
  await new Promise(resolve=>setTimeout(resolve,300));
 
  const qrCanvas=qrBox.querySelector("canvas");
  const qrImage=qrBox.querySelector("img");
-
  let qrSource=qrCanvas;
 
  if(!qrSource&&qrImage){
-
-  if(!qrImage.complete){
-
-   await new Promise(resolve=>{
-    qrImage.onload=resolve;
-    qrImage.onerror=resolve;
-   });
-
-  }
-
+  if(!qrImage.complete)await new Promise(resolve=>{qrImage.onload=resolve;qrImage.onerror=resolve;});
   qrSource=qrImage;
-
  }
+ if(!qrSource)throw new Error("QR code could not be generated.");
 
- if(!qrSource){
-  throw new Error("QR code could not be generated.");
- }
-
- ctx.save();
- ctx.shadowColor="rgba(70,55,30,.15)";
- ctx.shadowBlur=18;
- ctx.fillStyle="#ffffff";
- ctx.fillRect(420,765,240,210);
- ctx.restore();
-
+ ctx.save();ctx.shadowColor="rgba(70,55,30,.15)";ctx.shadowBlur=18;
+ ctx.fillStyle="#ffffff";ctx.fillRect(420,765,240,210);ctx.restore();
  ctx.drawImage(qrSource,440,775,200,190);
-
- ctx.fillStyle="#a77b35";
- ctx.font="bold 30px Georgia";
+ ctx.fillStyle="#a77b35";ctx.font="bold 30px Georgia";
  ctx.fillText("SCAN TO SEND A WISH",540,1020);
-
  return canvas;
-
 }
 
-
-/* =========================================
-   DOWNLOAD POSTER
-========================================= */
-
+/* DOWNLOAD POSTER */
 async function downloadPoster(){
-
  try{
-
   const poster=await generatePoster();
-
   const link=document.createElement("a");
-
   link.download="my-personal-universe-2027.png";
   link.href=poster.toDataURL("image/png");
   link.click();
-
- }catch(error){
-
-  alert("Unable to create poster: "+error.message);
-
- }
-
+ }catch(error){alert("Unable to create poster: "+error.message);}
 }
 
-
-/* =========================================
-   SHARE POSTER
-========================================= */
-
+/* SHARE POSTER */
 async function sharePoster(){
-
  try{
-
   const poster=await generatePoster();
-
-  const blob=await new Promise(resolve=>{
-   poster.toBlob(resolve,"image/png");
-  });
-
-  if(!blob){
-   throw new Error("Unable to prepare poster.");
-  }
-
-  const file=new File(
-   [blob],
-   "my-personal-universe-2027.png",
-   {type:"image/png"}
-  );
-
+  const blob=await new Promise(resolve=>poster.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("Unable to prepare poster.");
+  const file=new File([blob],"my-personal-universe-2027.png",{type:"image/png"});
   const shareData={
    files:[file],
    title:"My Personal Universe | 2027",
-   text:
-    "Discover my universe and leave a wish ✨\n"+
-    document.getElementById("shareLink").textContent
+   text:"Discover my universe and leave a wish ✨\n"+document.getElementById("shareLink").textContent
   };
-
-  if(
-   navigator.canShare&&
-   navigator.canShare({files:[file]})
-  ){
-
-   await navigator.share(shareData);
-
-  }else{
-
+  if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share(shareData);
+  else{
    await downloadPoster();
-
    alert("Poster downloaded! You can now share it with your friends.");
-
   }
-
  }catch(error){
-
-  if(error.name!=="AbortError"){
-   alert("Sharing is unavailable. Please download the poster instead.");
-  }
-
+  if(error.name!=="AbortError")alert("Sharing is unavailable. Please download the poster instead.");
  }
-
 }
 
-
-/* =========================================
-   OPEN THE CORRECT PAGE
-========================================= */
-
+/* OPEN THE CORRECT PAGE */
 if(shareCode){
-
  hide("createSection");
  show("submitSection");
  loadUniverseName();
-
 }else if(ownerToken){
-
  hide("createSection");
  show("ownerSection");
  loadUniverseName();
-
- if(previewMode){
-  show("previewLabel");
- }
-
+ if(previewMode)show("previewLabel");
  loadOwnerWishes();
-
 }
-
 </script>
-
 </body>
 </html>
