@@ -427,8 +427,18 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
     <h3 style="text-align:center">Universe Management</h3>
 
     <p class="subtitle">
-      Your management tools will appear here.
-    </p>
+  Manage your private access to this universe.
+</p>
+
+<button type="button" onclick="copyPrivateOwnerLink()">
+  COPY PRIVATE OWNER LINK 🔐
+</button>
+
+<p class="small">
+  Keep this link secret. Anyone with it can access your private universe.
+</p>
+
+<p class="status" id="privateLinkStatus"></p>
 
     <p class="small" style="text-align:center">
       ✦ PRIVATE OWNER ACCESS VERIFIED ✦
@@ -1295,7 +1305,36 @@ async function loadOwnerSharingDetails() {
       "Sharing details could not be loaded. Please refresh the page.";
   }
 }
+/* COPY PRIVATE OWNER ACCESS LINK */
 
+async function copyPrivateOwnerLink() {
+
+  const privateLink =
+    pageURL + "?owner=" + encodeURIComponent(ownerToken);
+
+  const status = document.getElementById("privateLinkStatus");
+
+  try {
+
+    await navigator.clipboard.writeText(privateLink);
+
+    status.textContent =
+      "Your private owner link has been copied successfully. 🔐";
+
+  } catch (error) {
+
+    window.prompt(
+      "Copy and keep this private owner link safe:",
+      privateLink
+    );
+
+    status.textContent =
+      "Please keep your private owner link confidential.";
+
+  }
+
+}
+ 
 function copyOwnerShareLink() {
   const link = document.getElementById("ownerShareLink").textContent;
 
