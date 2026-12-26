@@ -962,7 +962,52 @@ async function loadPersonalLightCounts(){
   });
  }
 }
+/* LOAD PRIVATE UNIVERSE CREATION DATE */
 
+async function loadUniverseCreationDate() {
+
+  const dateElement =
+    document.getElementById("dashboardCreatedDate");
+
+  dateElement.textContent = "Loading...";
+
+  try {
+
+    const result = await callRPC(
+      "get_owner_universe_creation_date",
+      {
+        p_owner_token: ownerToken
+      }
+    );
+
+    if (!Array.isArray(result) || !result[0]?.created_at) {
+      throw new Error("Creation date not found.");
+    }
+
+    const createdDate = new Date(result[0].created_at);
+
+    if (Number.isNaN(createdDate.getTime())) {
+      throw new Error("Invalid creation date.");
+    }
+
+    dateElement.textContent =
+      createdDate.toLocaleDateString("en-LK", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Colombo"
+      });
+
+  } catch (error) {
+
+    console.error("Universe creation date:", error);
+
+    dateElement.textContent = "Unavailable";
+
+  }
+
+  }
+ 
 /* OWNER WISH COLLECTION */
 async function loadOwnerWishes(){
  const status=document.getElementById("ownerStatus");
@@ -1586,6 +1631,7 @@ if(shareCode){
     );
    }
 show("ownerDashboardSection");
+   await loadUniverseCreationDate();
    const name=result[0].display_name||"Your";
 
    // Save and verify private access again.
