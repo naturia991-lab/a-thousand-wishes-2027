@@ -1351,31 +1351,6 @@ wishesData.forEach((item, index) => {
   sky.appendChild(star);
 });
 
-
-  // Spread stars naturally within the circular globe
-  const radius = totalStars <= 1
-    ? 0
-    : Math.sqrt((index + 0.5) / totalStars) * 34;
-
-  const angle = index * goldenAngle;
-
-  const x = 50 + Math.cos(angle) * radius;
-  const y = 50 + Math.sin(angle) * radius;
-
-  star.style.left = x + "%";
-  star.style.top = y + "%";
-
-  star.setAttribute(
-    "aria-label",
-    "Discover wish " + (index + 1)
-  );
-
-  star.onclick = () => openWish(index);
-
-  sky.appendChild(star);
-
-});
-
   document.getElementById("ownerMessage").textContent=
    wishesData.length?
    "A sky full of wishes, written especially for you. Tap a star to discover its message.":
