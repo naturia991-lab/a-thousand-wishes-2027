@@ -236,7 +236,7 @@ footer {
   border-top: 1px solid #ffffff12;
 }
 
-/* THOUSAND WISHES CHALLENGE */
+/* A GROWING UNIVERSE */
 
 .challenge {
   width: min(90%, 570px);
@@ -293,44 +293,11 @@ footer {
   font-variant-numeric: tabular-nums;
 }
 
-.challenge-number small {
-  font: 400 16px 'DM Sans',sans-serif;
-  color: #8d91a8;
-  letter-spacing: 1px;
-}
-
 .challenge-caption {
   font-size: 9px;
   letter-spacing: 3px;
   color: #9998ac;
-  margin: 4px 0 22px;
-}
-
-.progress-track {
-  width: 100%;
-  height: 7px;
-  border-radius: 20px;
-  background: #ffffff12;
-  overflow: hidden;
-  border: 1px solid #ffffff12;
-}
-
-.progress-fill {
-  width: 0%;
-  height: 100%;
-  border-radius: 20px;
-  background: linear-gradient(90deg,#a9854c,#e8d09b,#fff0c8);
-  box-shadow: 0 0 12px #e8c77b99;
-  transition: width 1.2s cubic-bezier(.2,.8,.2,1);
-}
-
-.progress-labels {
-  display: flex;
-  justify-content: space-between;
-  color: #85869d;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  margin-top: 9px;
+  margin: 8px 0 22px;
 }
 
 .constellation {
@@ -348,17 +315,20 @@ footer {
   color: #454a66;
   font-size: 17px;
   transition: color .8s, text-shadow .8s, transform .8s;
-}
-
-.constellation-star.active {
-  color: #f1d99b;
-  text-shadow: 0 0 7px #f1d99b,0 0 18px #eac36d;
   animation: constellationPulse 3s ease-in-out infinite;
 }
 
+.constellation-star:nth-child(2n) {
+  animation-delay: .7s;
+}
+
+.constellation-star:nth-child(3n) {
+  animation-delay: 1.3s;
+}
+
 @keyframes constellationPulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.25); }
+  0%,100% { transform: scale(1); opacity: .55; }
+  50% { transform: scale(1.3); opacity: 1; }
 }
 
 .challenge-footer {
@@ -797,41 +767,26 @@ textarea {
 
   </section>
 
-  <!-- THOUSAND WISHES CHALLENGE -->
+  <!-- A GROWING UNIVERSE -->
 
   <section class="challenge">
 
     <div class="challenge-kicker">A COMMUNITY OF DREAMERS</div>
 
-    <h2>The Thousand Wishes Challenge</h2>
+    <h2>A Growing Universe</h2>
 
     <p class="challenge-description">
-      One wish at a time. One thousand dreams together.
-      Every wish brings our universe a little closer.
+      Every wish adds a little light.
+      Every dream becomes part of something beautiful.
+      Together, our universes keep growing.
     </p>
 
     <div class="challenge-number">
       <span id="wishTotal">—</span>
-      <small> / 1,000</small>
     </div>
 
-    <div class="challenge-caption">WISHES SHARED WITH THE UNIVERSE</div>
-
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-label="Progress towards one thousand wishes"
-      aria-valuemin="0"
-      aria-valuemax="1000"
-      aria-valuenow="0"
-      id="challengeProgress"
-    >
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-
-    <div class="progress-labels">
-      <span>THE JOURNEY BEGINS</span>
-      <span>1,000 WISHES</span>
+    <div class="challenge-caption">
+      WISHES SHARED ACROSS OUR UNIVERSES
     </div>
 
     <div class="constellation" id="challengeStars" aria-hidden="true">
@@ -854,7 +809,7 @@ textarea {
     </p>
 
     <p class="challenge-status" id="challengeStatus">
-      Gathering wishes from across the universe...
+      Gathering wishes from across our universes...
     </p>
 
   </section>
@@ -980,9 +935,7 @@ function createVisitorToken() {
 
 const visitorToken = createVisitorToken();
 
-/* THOUSAND WISHES CHALLENGE COUNTER */
-
-const CHALLENGE_TARGET = 1000;
+/* TOTAL WISHES ACROSS ALL UNIVERSES */
 
 function formatWishNumber(number) {
   return Number(number).toLocaleString("en-US");
@@ -992,46 +945,26 @@ function updateChallengeDisplay(count) {
 
   const safeCount = Math.max(0, Number(count) || 0);
 
-  const percentage = Math.min(
-    100,
-    (safeCount / CHALLENGE_TARGET) * 100
-  );
-
   document.getElementById("wishTotal").textContent =
     formatWishNumber(safeCount);
-
-  document.getElementById("progressFill").style.width =
-    percentage + "%";
-
-  const progress = document.getElementById("challengeProgress");
-
-  progress.setAttribute(
-    "aria-valuenow",
-    Math.min(CHALLENGE_TARGET, safeCount)
-  );
-
-  const stars = document.querySelectorAll(".constellation-star");
-
-  const litStars = Math.min(
-    stars.length,
-    Math.floor(percentage / (100 / stars.length))
-  );
-
-  stars.forEach((star, index) => {
-    star.classList.toggle("active", index < litStars);
-  });
 
   const status = document.getElementById("challengeStatus");
 
   if (safeCount === 0) {
-    status.textContent = "The first star is waiting to be born...";
-  } else if (safeCount < CHALLENGE_TARGET) {
+
     status.textContent =
-      formatWishNumber(CHALLENGE_TARGET - safeCount) +
-      " more wishes to reach our first thousand.";
+      "The first star is waiting to be born...";
+
+  } else if (safeCount === 1) {
+
+    status.textContent =
+      "Our universe has its first wish. ✨";
+
   } else {
+
     status.textContent =
-      "We reached our first thousand wishes! The universe keeps growing. ✨";
+      "Every wish makes our universe a little brighter. ✨";
+
   }
 
 }
@@ -1044,7 +977,7 @@ async function loadChallengeCount() {
 
     const response = await fetch(
       SUPABASE_URL.replace(/\/+$/, "") +
-      "/rest/v1/rpc/get_public_wish_count",
+      "/rest/v1/rpc/get_total_wish_count",
       {
         method: "POST",
         headers,
@@ -1059,9 +992,7 @@ async function loadChallengeCount() {
 
     const data = await response.json();
 
-    const count = typeof data === "number"
-      ? data
-      : Number(data);
+    const count = Number(data);
 
     if (!Number.isFinite(count)) {
       throw new Error("The server returned an invalid wish count.");
@@ -1071,9 +1002,10 @@ async function loadChallengeCount() {
 
   } catch (error) {
 
-    console.error("Challenge count loading failed:", error);
+    console.error("Total wish count loading failed:", error);
 
-    status.textContent = "Our wish counter will return shortly. ✨";
+    status.textContent =
+      "Our wish counter will return shortly. ✨";
 
   }
 
@@ -1739,7 +1671,7 @@ async function submitWish() {
 
     message.textContent = "";
 
-    /* UPDATE THE CHALLENGE COUNTER */
+    /* UPDATE COMBINED WISH COUNTER */
 
     await loadChallengeCount();
 
