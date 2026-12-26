@@ -694,6 +694,118 @@ textarea {
     transition-duration: .01ms !important;
   }
 }
+
+  
+/* COSMIC LOADING EXPERIENCE */
+
+.cosmic-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background:
+    radial-gradient(ellipse at center, #17152f 0%, #090c20 55%, #050817 100%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .65s ease, visibility .65s ease;
+}
+
+.cosmic-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cosmic-loader .loader-star {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  color: #fff0bd;
+  font-size: 49px;
+  text-shadow: 0 0 12px #f5d58b, 0 0 35px #d9ad60;
+  animation: cosmicPulse 2s ease-in-out infinite;
+}
+
+.cosmic-loader .loader-star::before,
+.cosmic-loader .loader-star::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8cc91, transparent);
+  animation: loaderOrbit 3s linear infinite;
+}
+
+.cosmic-loader .loader-star::after {
+  transform: rotate(90deg);
+}
+
+.cosmic-loader p {
+  margin: 0;
+  color: #e8d5ad;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  text-align: center;
+  animation: loaderText 2s ease-in-out infinite;
+}
+
+.cosmic-loader .loader-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.cosmic-loader .loader-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e8cc91;
+  box-shadow: 0 0 9px #e8cc91;
+  animation: loaderDot 1.2s infinite ease-in-out;
+}
+
+.cosmic-loader .loader-dots span:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.cosmic-loader .loader-dots span:nth-child(3) {
+  animation-delay: .4s;
+}
+
+@keyframes cosmicPulse {
+  0%, 100% { transform: scale(.88) rotate(0); opacity: .7; }
+  50% { transform: scale(1.12) rotate(45deg); opacity: 1; }
+}
+
+@keyframes loaderOrbit {
+  0% { transform: rotate(0); opacity: .4; }
+  50% { opacity: 1; }
+  100% { transform: rotate(360deg); opacity: .4; }
+}
+
+@keyframes loaderText {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+@keyframes loaderDot {
+  0%, 80%, 100% { transform: scale(.65); opacity: .45; }
+  40% { transform: scale(1.3); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-loader *,
+  .cosmic-loader *::before,
+  .cosmic-loader *::after {
+    animation: none !important;
+  }
+}
+
 </style>
 </head>
 
@@ -725,6 +837,15 @@ textarea {
 </div>
 
 <canvas id="sky"></canvas>
+  <div id="cosmicLoader" class="cosmic-loader hidden">
+  <div class="loader-star">✦</div>
+  <p id="cosmicLoaderMessage">Gathering your wishes among the stars...</p>
+  <div class="loader-dots">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  </div>
 
 <div class="glow one"></div>
 <div class="glow two"></div>
@@ -1204,6 +1325,29 @@ resize();
 draw();
 addEventListener("resize", resize);
 
+  /* COSMIC LOADER CONTROLS */
+
+function showCosmicLoader(message = "Gathering your wishes among the stars...") {
+  const loader = document.getElementById("cosmicLoader");
+  const text = document.getElementById("cosmicLoaderMessage");
+
+  if (!loader) return;
+
+  if (text) text.textContent = message;
+  loader.classList.remove("hidden");
+}
+  showCosmicLoader();
+
+function hideCosmicLoader() {
+  const loader = document.getElementById("cosmicLoader");
+
+  if (loader) loader.classList.add("hidden");
+}
+
+/* Hide the loader after the homepage has finished its initial setup */
+window.addEventListener("load", () => {
+  setTimeout(hideCosmicLoader, 500);
+});
 /* LOAD PUBLIC WISHES */
 
 async function loadWishes() {
