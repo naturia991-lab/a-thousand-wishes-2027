@@ -551,11 +551,6 @@ function updateSavedUniverseName(name){
  }
 }
 
-/* If the owner opens their private link directly,
-   remember the access token on this browser. */
-if(ownerToken){
- saveOwnerAccess(ownerToken,"");
-}
 
 function wishesAreOpen(){
  return previewMode||new Date()>=openingDate;
