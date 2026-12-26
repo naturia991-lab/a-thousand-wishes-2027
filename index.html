@@ -171,47 +171,49 @@ button {
   transition: .25s;
 }
 
+
 .primary {
-  background: #ddc18a;
-  color: #151523;
-  padding: 15px 27px;
-  border-radius: 3px;
+  background: linear-gradient(135deg,#e8d09b,#cba45f);
+  color: #171526;
+  padding: 16px 27px;
+  border: 1px solid #f5dfae;
+  border-radius: 18px;
   font-size: 12px;
-  letter-spacing: 1.5px;
-  box-shadow: 0 0 12px #ddc18a55, 0 0 25px #ddc18a25;
-  animation: goldenGlow 3s ease-in-out infinite;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  box-shadow: 0 4px 18px #d9b66f35;
+  transition: .3s ease;
 }
 
 .primary:hover {
-  background: #f3dca9;
-  transform: translateY(-2px);
-  box-shadow: 0 0 18px #ddc18a99, 0 0 35px #ddc18a55;
+  background: linear-gradient(135deg,#f7e5bb,#dfbd7c);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 25px #d9b66f55;
 }
 
 .primary:disabled {
   opacity: .6;
   cursor: wait;
-  animation: none;
-}
-
-@keyframes goldenGlow {
-  0%,100% { box-shadow: 0 0 12px #ddc18a44,0 0 22px #ddc18a22; }
-  50% { box-shadow: 0 0 18px #ddc18a88,0 0 32px #ddc18a44; }
 }
 
 .secondary {
-  background: transparent;
-  color: #e9dfc9;
-  padding: 14px 25px;
-  border: 1px solid #77728a;
-  border-radius: 3px;
+  background: linear-gradient(135deg,#b9934c18,#e8d09b12);
+  color: #e8cf99;
+  padding: 16px 25px;
+  border: 1px solid #c9a45e;
+  border-radius: 18px;
   font-size: 12px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.8px;
+  box-shadow: 0 3px 15px #d9b66f12;
+  transition: .3s ease;
 }
 
 .secondary:hover {
-  border-color: #e2c68e;
-  color: #e2c68e;
+  background: linear-gradient(135deg,#e8d09b,#cba45f);
+  border-color: #f5dfae;
+  color: #171526;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 22px #d9b66f44;
 }
 
 .hint {
@@ -748,11 +750,11 @@ textarea {
       </button>
 
       <button class="secondary" onclick="window.location.href='explore.html'">
-        EXPLORE THE STARS
+        EXPLORE THE STARS 🌟
       </button>
 
       <button class="secondary" onclick="showRandomWish()">
-        DISCOVER A RANDOM WISH ✨
+        DISCOVER A RANDOM WISH 
       </button>
 
       <button class="secondary" onclick="window.location.href='personal.html'">
