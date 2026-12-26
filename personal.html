@@ -611,8 +611,7 @@ const pageURL=location.origin+location.pathname;
 
 const openingDate=new Date("2027-01-01T00:00:00+05:30");
 
-/* PRIVATE PREVIEW MODE
-   Only activated on an owner link. */
+/* PRIVATE PREVIEW MODE */
 
 const previewMode=
  params.get("preview")==="1" && !!ownerToken;
@@ -1090,7 +1089,7 @@ async function loadOwnerWishes(){
       p_owner_token:ownerToken,
       p_preview:previewMode
    }
-);
+  );
 
   wishesData=Array.isArray(wishes)?wishes:[];
 
@@ -1105,11 +1104,15 @@ async function loadOwnerWishes(){
 
   }
 
+  const wishTotal=wishesData.length;
+  const starWord=wishTotal===1?"Star":"Stars";
+  const wishWord=wishTotal===1?"Wish":"Wishes";
+
   document.getElementById("wishStats").textContent=
-   wishesData.length+
-   " Wishes Received · "+
-   wishesData.length+
-   " Stars Shining ✨";
+   wishTotal+
+   " "+wishWord+" Received · "+
+   wishTotal+
+   " "+starWord+" Shining ✨";
 
   const sky=document.getElementById("wishSky");
 
@@ -1148,7 +1151,10 @@ async function loadOwnerWishes(){
    "Your sky is beautiful, but no wishes have arrived yet. Share your universe with friends.";
 
   status.textContent=wishesData.length?
-   wishesData.length+" stars are shining in your universe.":
+   wishesData.length+
+   (wishesData.length===1?
+    " star is shining in your universe.":
+    " stars are shining in your universe."):
    "Your universe is waiting for its first wish.";
 
  }catch(error){
