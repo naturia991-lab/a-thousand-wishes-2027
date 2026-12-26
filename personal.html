@@ -333,15 +333,41 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
  <p class="small">Keep your owner link private. Anyone possessing it can access your wishes after the reveal date.</p>
 </section>
 
+
 <section id="submitSection" class="card hidden">
- <div class="star-symbol">✧</div>
- <h2>Leave a Little Wish</h2>
- <p class="subtitle" id="recipientText">A little universe is waiting for your words.</p>
- <input id="senderName" maxlength="35" placeholder="Your name (optional)">
- <textarea id="wishText" maxlength="240" placeholder="Write something beautiful..."></textarea>
- <button id="sendButton" type="button" onclick="sendWish()">Send My Wish ✨</button>
- <p class="status" id="submitStatus"></p>
+  <div class="star-symbol">✧</div>
+  <h2>Leave a Little Wish</h2>
+
+  <p class="subtitle" id="recipientText">
+    A little universe is waiting for your words.
+  </p>
+
+  <p class="status" id="shareLinkStatus" role="status" aria-live="polite">
+    Finding this universe among the stars...
+  </p>
+
+  <input id="senderName" class="hidden"
+    maxlength="35" placeholder="Your name (optional)">
+
+  <textarea id="wishText" class="hidden"
+    maxlength="240" placeholder="Write something beautiful..."></textarea>
+
+  <button id="sendButton" class="hidden"
+    type="button" onclick="sendWish()">Send My Wish ✨</button>
+
+  <button id="retryShareButton" class="secondary hidden"
+    type="button" onclick="verifyPublicUniverse()">
+    TRY AGAIN
+  </button>
+
+  <button id="returnHomeButton" class="secondary hidden"
+    type="button" onclick="window.location.href='index.html'">
+    RETURN TO THE MAIN UNIVERSE
+  </button>
+
+  <p class="status" id="submitStatus"></p>
 </section>
+
 
 <section id="ownerSection" class="card hidden">
  <div class="star-symbol">✧</div>
@@ -659,6 +685,73 @@ async function loadUniverseName(){
    document.getElementById("universeTitle").textContent=name+"'s Universe";
    document.getElementById("recipientText").textContent="You are visiting "+name+"'s universe. Leave a beautiful wish beneath their stars.";
 
+   
+/* VERIFY PUBLIC UNIVERSE BEFORE SHOWING THE WISH FORM */
+
+async function verifyPublicUniverse() {
+  const status = document.getElementById("shareLinkStatus");
+  const sender = document.getElementById("senderName");
+  const wish = document.getElementById("wishText");
+  const sendButton = document.getElementById("sendButton");
+  const retryButton = document.getElementById("retryShareButton");
+  const homeButton = document.getElementById("returnHomeButton");
+
+  sender.classList.add("hidden");
+  wish.classList.add("hidden");
+  sendButton.classList.add("hidden");
+  retryButton.classList.add("hidden");
+  homeButton.classList.add("hidden");
+
+  status.textContent = "Finding this universe among the stars...";
+
+  try {
+    const result = await callRPC(
+      "get_universe_by_share_code",
+      { p_share_code: shareCode }
+    );
+
+    if (!Array.isArray(result) || result.length === 0) {
+      status.textContent =
+        "This universe could not be found. It may have been removed or the sharing link may be incorrect.";
+
+      homeButton.classList.remove("hidden");
+      return;
+    }
+
+    const name = result[0].display_name;
+
+    if (!name) {
+      status.textContent =
+        "We couldn't load this universe correctly. Please try again.";
+
+      retryButton.classList.remove("hidden");
+      return;
+    }
+
+    document.getElementById("universeTitle").textContent =
+      name + "'s Universe";
+
+    document.getElementById("recipientText").textContent =
+      "You are visiting " + name +
+      "'s universe. Leave a beautiful wish beneath their stars.";
+
+    status.textContent = "";
+
+    sender.classList.remove("hidden");
+    wish.classList.remove("hidden");
+    sendButton.classList.remove("hidden");
+
+  } catch (error) {
+    console.error("Public universe verification:", error);
+
+    status.textContent =
+      "We couldn't reach this universe right now. Please check your internet connection and try again.";
+
+    retryButton.classList.remove("hidden");
+  }
+}
+
+   
    /* Keep the saved owner details up to date. */
    if(ownerToken)updateSavedUniverseName(name);
   }
@@ -1243,18 +1336,14 @@ async function shareOwnerPoster() {
   }
      }
 /* OPEN THE CORRECT PAGE */
+
 if(shareCode){
  hide("createSection");
  show("submitSection");
- loadUniverseName();
-}else if(ownerToken){
- hide("createSection");
- show("ownerSection");
- loadUniverseName();
- if(previewMode)show("previewLabel");
- loadOwnerWishes();
- loadOwnerSharingDetails();
-}
+ verifyPublicUniverse();
+
+}else if(ownerToken){ 
+} 
 </script>
 </body>
 </html>
