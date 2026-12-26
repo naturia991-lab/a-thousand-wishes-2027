@@ -277,6 +277,26 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
     animation: none !important;
   }
 }
+
+ /* COMPACT PRIVATE OWNER DASHBOARD */
+
+#ownerDashboardSection button {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 7px auto;
+  padding: 12px 14px;
+}
+
+#ownerDashboardSection .status {
+  min-height: 0;
+  margin: 3px 0;
+  line-height: 1.4;
+}
+
+#ownerDashboardSection .small {
+  line-height: 1.5;
+}
 </style>
 </head>
 
@@ -433,31 +453,38 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
 
   </div>
 
-  <!-- PRIVATE ACCESS TOOLS -->
-  <div style="
-    padding:16px;
-    border:1px solid rgba(226,195,133,.2);
-    border-radius:14px;
-    background:rgba(255,255,255,.04);
-  ">
+  
+<!-- PRIVATE ACCESS TOOLS -->
+<div style="
+  padding:12px;
+  border:1px solid rgba(226,195,133,.2);
+  border-radius:14px;
+  background:rgba(255,255,255,.04);
+  text-align:center;
+">
 
-    <button type="button"
-      onclick="copyPrivateOwnerLink()">
-      COPY PRIVATE OWNER LINK 🔐
-    </button>
+  <button type="button"
+    onclick="copyPrivateOwnerLink()">
+    COPY PRIVATE OWNER LINK 🔐
+  </button>
 
-    <p class="status" id="privateLinkStatus"></p>
+  <p class="small" style="margin:3px 0 8px">
+    Please keep your private owner link confidential.
+  </p>
 
-    <button type="button"
-      id="refreshDashboardButton"
-      class="secondary"
-      onclick="refreshOwnerDashboard()">
-      ↻ REFRESH DASHBOARD
-    </button>
+  <p class="status" id="privateLinkStatus"></p>
 
-    <p class="status" id="dashboardRefreshStatus"></p>
+  <button type="button"
+    id="refreshDashboardButton"
+    class="secondary"
+    onclick="refreshOwnerDashboard()">
+    ↻ REFRESH DASHBOARD
+  </button>
 
-  </div>
+  <p class="status" id="dashboardRefreshStatus"></p>
+
+</div>
+
 
 </section>
 
