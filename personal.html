@@ -482,16 +482,89 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
 
 <p class="small">
   Keep this link secret. Anyone with it can access your private universe.
-</p>
 
-<p class="status" id="privateLinkStatus"></p>
+<!-- PRIVATE OWNER DASHBOARD -->
+<section id="ownerDashboardSection" class="card hidden">
 
-    <p class="small" style="text-align:center">
-      ✦ PRIVATE OWNER ACCESS VERIFIED ✦
-    </p>
+  <!-- UNIVERSE SUMMARY -->
+  <div style="
+    padding:16px;
+    border:1px solid rgba(226,195,133,.2);
+    border-radius:14px;
+    background:rgba(255,255,255,.04);
+    margin-bottom:12px;
+  ">
+
+    <div style="
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      text-align:center;
+    ">
+
+      <div>
+        <p class="small">WISHES RECEIVED</p>
+        <h2 id="dashboardWishCount">—</h2>
+      </div>
+
+      <div>
+        <p class="small">APPRECIATION LIGHTS</p>
+        <h2 id="dashboardLightCount">—</h2>
+      </div>
+
+    </div>
+
+    <div style="
+      border-top:1px solid #34334b;
+      margin-top:12px;
+      padding-top:12px;
+      text-align:center;
+    ">
+
+      <p class="small">CREATED</p>
+      <p id="dashboardCreatedDate"
+         style="font-weight:600;margin:5px 0 12px">
+        Loading...
+      </p>
+
+      <p class="small">LAST CHECKED</p>
+      <p id="dashboardLastUpdated"
+         style="font-weight:600;margin:5px 0 0">
+        Waiting for update...
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- PRIVATE ACCESS TOOLS -->
+  <div style="
+    padding:16px;
+    border:1px solid rgba(226,195,133,.2);
+    border-radius:14px;
+    background:rgba(255,255,255,.04);
+  ">
+
+    <button type="button"
+      onclick="copyPrivateOwnerLink()">
+      COPY PRIVATE OWNER LINK 🔐
+    </button>
+
+    <p class="status" id="privateLinkStatus"></p>
+
+    <button type="button"
+      id="refreshDashboardButton"
+      class="secondary"
+      onclick="refreshOwnerDashboard()">
+      ↻ REFRESH DASHBOARD
+    </button>
+
+    <p class="status" id="dashboardRefreshStatus"></p>
+
   </div>
 
 </section>
+
 
  
 <!-- OWNER SHARING SECTION -->
