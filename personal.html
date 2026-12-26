@@ -503,7 +503,6 @@ const previewMode=params.get("preview")==="1"&&!!ownerToken;
 const SAVED_UNIVERSE_KEY="thousand_wishes_saved_universe";
 
 function saveOwnerAccess(token,name){
-function saveOwnerAccess(token,name){
  if(!token || typeof token !== "string") return false;
 
  try{
@@ -695,106 +694,6 @@ async function copyText(id){
 async function loadUniverseName(){
  try{
   let result;
-  if(shareCode)result=await callRPC("get_universe_by_share_code",{p_share_code:shareCode});
-  else if(ownerToken)result=await callRPC("get_universe_by_owner_token",{p_owner_token:ownerToken});
-  if(result&&result.length){
-   const name=result[0].display_name;
-   document.getElementById("universeTitle").textContent=name+"'s Universe";
-   document.getElementById("recipientText").textContent="You are visiting "+name+"'s universe. Leave a beautiful wish beneath their stars.";
-
-   
-/* VERIFY PUBLIC UNIVERSE BEFORE SHOWING THE WISH FORM */
-
-async function verifyPublicUniverse() {
-  const status = document.getElementById("shareLinkStatus");
-  const sender = document.getElementById("senderName");
-  const wish = document.getElementById("wishText");
-  const sendButton = document.getElementById("sendButton");
-  const retryButton = document.getElementById("retryShareButton");
-  const homeButton = document.getElementById("returnHomeButton");
-
-  sender.classList.add("hidden");
-  wish.classList.add("hidden");
-  sendButton.classList.add("hidden");
-  retryButton.classList.add("hidden");
-  homeButton.classList.add("hidden");
-
-  status.textContent = "Finding this universe among the stars...";
-
-  try {
-    const result = await callRPC(
-      "get_universe_by_share_code",
-      { p_share_code: shareCode }
-    );
-
-    if (!Array.isArray(result) || result.length === 0) {
-      status.textContent =
-        "This universe could not be found. It may have been removed or the sharing link may be incorrect.";
-
-      homeButton.classList.remove("hidden");
-      return;
-    }
-/* OWNER LINK RECOVERY */
-const SAVED_UNIVERSE_KEY="thousand_wishes_saved_universe";
-
-function saveOwnerAccess(token,name){
- if(!token || typeof token !== "string") return false;
-
- try{
-  const saved={
-   owner_token:token,
-   display_name:name||"",
-   saved_at:new Date().toISOString()
-  };
-
-  localStorage.setItem(
-   SAVED_UNIVERSE_KEY,
-   JSON.stringify(saved)
-  );
-
-  const verification=JSON.parse(
-   localStorage.getItem(SAVED_UNIVERSE_KEY)||"null"
-  );
-
-  return !!(
-   verification &&
-   verification.owner_token === token
-  );
-
- }catch(error){
-  console.error("Could not save private universe access.",error);
-  return false;
- }
-}
-
-function updateSavedUniverseName(name){
- if(!ownerToken||!name)return;
-
- try{
-  const saved=JSON.parse(
-   localStorage.getItem(SAVED_UNIVERSE_KEY)||"null"
-  );
-
-  if(saved&&saved.owner_token===ownerToken){
-   saved.display_name=name;
-   localStorage.setItem(
-    SAVED_UNIVERSE_KEY,
-    JSON.stringify(saved)
-   );
-  }
- }catch(error){
-  console.warn("Could not update saved universe name.");
- }
-}
-
-if(ownerToken){
- saveOwnerAccess(ownerToken,"");
-}
-
-/* LOAD UNIVERSE NAME */
-async function loadUniverseName(){
- try{
-  let result;
 
   if(shareCode){
    result=await callRPC(
@@ -898,6 +797,7 @@ async function verifyPublicUniverse(){
   retryButton.classList.remove("hidden");
  }
 }
+
 
 /* FRIEND WISH SUBMISSION */
 async function sendWish(){
