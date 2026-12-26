@@ -1086,8 +1086,11 @@ async function loadOwnerWishes(){
 
   const wishes=await callRPC(
    "get_personal_wishes",
-   {p_owner_token:ownerToken}
-  );
+   {
+      p_owner_token:ownerToken,
+      p_preview:previewMode
+   }
+);
 
   wishesData=Array.isArray(wishes)?wishes:[];
 
