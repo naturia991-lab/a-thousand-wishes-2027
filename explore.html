@@ -1097,6 +1097,111 @@ async function loadChallengeCount(fallbackCount = 0) {
 }
   
 
+/* LOAD WISHES FROM SUPABASE */
+
+async function loadWishes() {
+
+  const status = document.getElementById("status");
+
+  if (stars.length === 0) {
+    status.textContent = "Connecting to the universe...";
+  }
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 12000);
+
+  try {
+
+    const response = await fetch(
+
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_public_wishes",
+
+      {
+
+        method: "POST",
+
+        headers,
+
+        body: JSON.stringify({}),
+
+        signal: controller.signal,
+
+        cache: "no-store"
+
+      }
+
+    );
+
+    clearTimeout(timeout);
+
+    if (!response.ok) {
+
+      throw new Error(
+        "Supabase error " +
+        response.status + ": " +
+        await response.text()
+      );
+
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("Unexpected wish data received.");
+    }
+
+    data.forEach(item => {
+
+      createStar({
+
+        id: item.id,
+        text: item.wish,
+        name: item.visitor_name || "Anonymous"
+
+      });
+
+    });
+
+    /*
+  Display up to 150 public stars, but count all
+  public and personal wishes for challenge progress.
+*/
+
+await loadChallengeCount(data.length);
+
+    status.textContent =
+      stars.length
+        ? "Touch a star to discover its secret"
+        : "The sky is waiting for its first wishes.";
+
+  } catch (error) {
+
+    clearTimeout(timeout);
+
+    console.error("Loading wishes failed:", error);
+
+    if (error.name === "AbortError") {
+
+      status.textContent =
+        "Connection timed out. Please check your internet.";
+
+    } else {
+
+      status.textContent =
+        "Unable to load wishes. Please try again.";
+
+    }
+
+  }
+
+}
+
+
+
 /* LOAD APPRECIATION COUNT */
 
 async function loadLightCount(wishId) {
