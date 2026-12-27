@@ -992,7 +992,7 @@ textarea {
 <div class="modal" id="wishModal">
   <div class="panel">
 
-    <button class="close" onclick="closeModal()">×</button>
+    <button class="close" type="button" aria-label="Close wish form" onclick="closeModal()">×</button>
 
     <h2 id="modalTitle">Make a wish</h2>
 
@@ -1002,9 +1002,9 @@ textarea {
 
     <div id="wishForm">
 
-      <input id="visitorName" maxlength="35" placeholder="Your name (optional)">
+      <input id="visitorName" type="text" maxlength="35" aria-label="Your name (optional)" placeholder="Your name (optional)">
 
-      <textarea id="wishText" maxlength="240" placeholder="Write your wish for 2027..." required></textarea>
+      <textarea id="wishText" maxlength="240" aria-label="Your wish for 2027" placeholder="Write your wish for 2027..." required></textarea>
 
       <div id="message"></div>
 
