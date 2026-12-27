@@ -168,6 +168,19 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
   box-shadow: 0 5px 18px #0005;
 }
 
+/* PRIVATE SQUARE MILESTONE POSTER */
+.personal-milestone-canvas {
+  display:block;
+  width:100%;
+  max-width:360px;
+  height:auto;
+  aspect-ratio:1 / 1;
+  margin:14px auto;
+  border-radius:15px;
+  border:1px solid rgba(234,208,154,.4);
+  box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 24px rgba(255,205,112,.12);
+}
+
  /* COSMIC LOADING EXPERIENCE */
 
 .cosmic-loader {
@@ -893,6 +906,15 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
 
 </section>
 
+<!-- PRIVATE PERSONAL UNIVERSE MILESTONE POSTER -->
+<section id="personalMilestonePosterSection" class="owner-share-section hidden">
+ <h2>Your Universe in One Picture ✨</h2>
+ <p class="subtitle">A little keepsake of all the wishes shining in your universe.</p>
+ <canvas id="personalMilestonePoster" class="personal-milestone-canvas" width="1080" height="1080"></canvas>
+ <button type="button" onclick="downloadPersonalMilestonePoster()">Download Square Poster</button>
+ <button type="button" onclick="sharePersonalMilestonePoster()">Share Square Poster</button>
+</section>
+
 <footer>
  A THOUSAND WISHES<br>
  EVERY STAR HOLDS A WISH<br>
@@ -1391,6 +1413,7 @@ async function loadUniverseCreationDate() {
 /* OWNER WISH COLLECTION */
 async function loadOwnerWishes(){
  const status=document.getElementById("ownerStatus");
+ hide("personalMilestonePosterSection");
 
  if(!wishesAreOpen()){
   document.getElementById("ownerMessage").textContent="Your universe is gathering its stars. Touch a star to discover when your wishes will be revealed.";
@@ -1417,6 +1440,15 @@ async function loadOwnerWishes(){
   }
 
   const wishTotal=wishesData.length;
+
+  // The square milestone poster is private and only appears after launch.
+  try{
+   await generatePersonalMilestonePoster(wishTotal);
+  }catch(posterError){
+   console.error("Personal milestone poster:",posterError);
+   hide("personalMilestonePosterSection");
+  }
+
   const starWord=wishTotal===1?"Star":"Stars";
   const wishWord=wishTotal===1?"Wish":"Wishes";
 
@@ -1484,6 +1516,111 @@ wishesData.forEach((item, index) => {
 
  }catch(error){
   status.textContent="Unable to load wishes: "+error.message;
+ }
+}
+
+/* PRIVATE SQUARE PERSONAL UNIVERSE MILESTONE POSTER */
+async function generatePersonalMilestonePoster(wishTotal){
+ if(!ownerToken||!wishesAreOpen()){
+  hide("personalMilestonePosterSection");
+  return null;
+ }
+
+ const canvas=document.getElementById("personalMilestonePoster");
+ const ctx=canvas.getContext("2d");
+ const name=(document.getElementById("universeTitle").textContent||"Your Universe")
+  .replace(/'s Universe$/,"").trim()||"My Universe";
+ const count=String(Number(wishTotal)||0);
+
+ canvas.width=1080;
+ canvas.height=1080;
+
+ const background=new Image();
+ background.src="personal-universe-square-art.jpg?v=20261227a";
+ await new Promise((resolve,reject)=>{
+  if(background.complete&&background.naturalWidth){resolve();return;}
+  background.onload=resolve;
+  background.onerror=()=>reject(new Error("The square poster artwork could not be loaded."));
+ });
+
+ ctx.clearRect(0,0,1080,1080);
+ ctx.drawImage(background,0,0,1080,1080);
+
+ // The centre star is intentionally left blank in the artwork.
+ // Add the owner's live wish total and its label here.
+ ctx.save();
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ ctx.fillStyle="#241326";
+ ctx.shadowColor="#fff0a6";
+ ctx.shadowBlur=7;
+
+ let countSize=112;
+ ctx.font="bold "+countSize+"px Georgia";
+ while(ctx.measureText(count).width>245&&countSize>48){
+  countSize-=4;
+  ctx.font="bold "+countSize+"px Georgia";
+ }
+ ctx.fillText(count,540,300,260);
+
+ ctx.font="italic 54px Georgia";
+ ctx.shadowBlur=4;
+ ctx.fillText("Wishes",540,365,250);
+
+ // Personalize the blank wooden nameplate at the bottom.
+ ctx.fillStyle="#fff0b6";
+ ctx.shadowColor="#9b4b16";
+ ctx.shadowBlur=9;
+ let nameSize=67;
+ ctx.font="italic "+nameSize+"px Georgia";
+ while(ctx.measureText(name).width>690&&nameSize>30){
+  nameSize-=2;
+  ctx.font="italic "+nameSize+"px Georgia";
+ }
+ ctx.fillText(name,540,925,700);
+
+ ctx.font="bold 25px Arial";
+ ctx.letterSpacing="4px";
+ ctx.shadowBlur=5;
+ ctx.fillText("MY PERSONAL UNIVERSE",540,980,620);
+ ctx.restore();
+
+ show("personalMilestonePosterSection");
+ return canvas;
+}
+
+async function downloadPersonalMilestonePoster(){
+ try{
+  const canvas=await generatePersonalMilestonePoster(wishesData.length);
+  if(!canvas)return;
+  const link=document.createElement("a");
+  link.download="my-personal-universe-stars.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+ }catch(error){
+  alert("Unable to create your poster: "+error.message);
+ }
+}
+
+async function sharePersonalMilestonePoster(){
+ try{
+  const canvas=await generatePersonalMilestonePoster(wishesData.length);
+  if(!canvas)return;
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("The poster could not be prepared.");
+  const file=new File([blob],"my-personal-universe-stars.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({
+    files:[file],
+    title:"My Personal Universe",
+    text:"Every star holds a little piece of my story. ✨"
+   });
+  }else{
+   await downloadPersonalMilestonePoster();
+   alert("Your poster has been downloaded. You can now share it.");
+  }
+ }catch(error){
+  if(error.name!=="AbortError")alert("Sharing is unavailable. Please download the poster instead.");
  }
 }
 
