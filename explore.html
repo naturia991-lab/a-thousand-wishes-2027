@@ -81,6 +81,7 @@ body {
 .back {
   position: fixed;
   bottom: 15px;
+
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -92,6 +93,27 @@ body {
   border-radius: 25px;
   background: #10172b;
   white-space: nowrap;
+}
+
+.release-wish-explore {
+  position:fixed;
+  z-index:5;
+  left:50%;
+  bottom:65px;
+  transform:translateX(-50%);
+  display:block;
+  width:min(330px,calc(100% - 60px));
+  padding:12px 18px;
+  border:1px solid #f0d38d;
+  border-radius:30px;
+  background:linear-gradient(120deg,#c9a45f,#f4dfa8);
+  color:#17152b;
+  font:bold 12px Arial,sans-serif;
+  letter-spacing:1px;
+  text-align:center;
+  text-decoration:none;
+  box-shadow:0 0 22px #d9bd8233;
+  white-space:nowrap;
 }
 
 #status {
@@ -110,7 +132,7 @@ body {
 .challenge-panel {
   position: fixed;
   z-index: 3;
-  bottom: 75px;
+  bottom: 128px;
   left: 50%;
   transform: translateX(-50%);
   width: min(430px, calc(100% - 30px));
@@ -662,6 +684,8 @@ VISITOR WISHES
   </div>
 
 </div>
+
+<a class="release-wish-explore" href="index.html?openWish=1">✦ RELEASE A WISH ✦</a>
 
 <div id="status">Connecting to the universe...</div>
 
