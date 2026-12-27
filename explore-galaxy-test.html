@@ -77,7 +77,7 @@ const headers={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content
 const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d",{alpha:false});
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const openingDate=new Date("2027-01-01T00:00:00+05:30");
-let W=innerWidth,H=innerHeight,DPR=1,clusters=[],decor=[],selectedWish=null,selectedCluster=null,lightBusy=false,clusterTapCount=0,zoomLevel=8,clusterRows=[],clusterPageIndex=0,clusterCursor=0,clusterHasMore=false,clusterLoading=false;
+let W=innerWidth,H=innerHeight,DPR=1,clusters=[],decor=[],selectedWish=null,selectedCluster=null,highlightedStar=null,lightBusy=false,clusterTapCount=0,zoomLevel=8,clusterRows=[],clusterPageIndex=0,clusterCursor=0,clusterHasMore=false,clusterLoading=false;
 const MAX32=4294967295n;
 function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+"px";canvas.style.height=H+"px";ctx.setTransform(DPR,0,0,DPR,0,0);decor=Array.from({length:Math.min(230,Math.round(W*H/3300))},()=>({x:Math.random()*W,y:Math.random()*H,r:.25+Math.random()*.9,a:.15+Math.random()*.45,p:Math.random()*6.28}));positionClusters()}
 window.addEventListener("resize",resize);
