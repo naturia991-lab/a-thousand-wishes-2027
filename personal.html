@@ -1553,13 +1553,13 @@ async function generatePersonalMilestonePoster(wishTotal){
  const ctx=canvas.getContext("2d");
  const name=(document.getElementById("universeTitle").textContent||"Your Universe")
   .replace(/'s Universe$/,"").trim()||"My Universe";
- // Use the actual Sri Lanka launch instant, not preview mode, as the
- // reveal gate. A preview link must never expose the count early.
  const revealCount=Date.now()>=new Date("2027-01-01T00:00:00+05:30").getTime();
  const count=String(Number(wishTotal)||0);
 
- canvas.width=1080;
- canvas.height=1080;
+ // Keep a square, high-density export. The source artwork remains the
+ // background; only the owner's count and name are drawn over its blank areas.
+ canvas.width=1536;
+ canvas.height=1536;
 
  const background=new Image();
  background.src="personal-universe-square-art.jpg?v=20261227a";
@@ -1569,48 +1569,41 @@ async function generatePersonalMilestonePoster(wishTotal){
   background.onerror=()=>reject(new Error("The square poster artwork could not be loaded."));
  });
 
- ctx.clearRect(0,0,1080,1080);
- ctx.drawImage(background,0,0,1080,1080);
+ ctx.clearRect(0,0,1536,1536);
+ ctx.drawImage(background,0,0,1536,1536);
 
- // The centre star is intentionally left blank in the artwork.
- // Add the owner's live wish total and its label here.
+ // The original artwork already contains the word “Wishes” and
+ // “My Personal Universe”. Do not redraw either phrase.
  ctx.save();
  ctx.textAlign="center";
  ctx.textBaseline="middle";
  ctx.fillStyle="#241326";
  ctx.shadowColor="#fff0a6";
- ctx.shadowBlur=7;
+ ctx.shadowBlur=9;
 
+ // The central star has a clear blank area above the original “Wishes” label.
  if(revealCount&&wishTotal!==null&&wishTotal!==undefined){
-  let countSize=112;
+  let countSize=154;
   ctx.font="bold "+countSize+"px Georgia";
-  while(ctx.measureText(count).width>245&&countSize>48){
+  while(ctx.measureText(count).width>350&&countSize>64){
    countSize-=4;
    ctx.font="bold "+countSize+"px Georgia";
   }
-  ctx.fillText(count,540,300,260);
+  ctx.fillText(count,768,390,370);
  }
 
- ctx.font="italic 54px Georgia";
- ctx.shadowBlur=4;
- ctx.fillText("Wishes",540,365,250);
-
- // Personalize the blank wooden nameplate at the bottom.
+ // Personalise the blank centre of the wooden nameplate, above its
+ // permanently printed “My Personal Universe” wording.
  ctx.fillStyle="#fff0b6";
  ctx.shadowColor="#9b4b16";
- ctx.shadowBlur=9;
- let nameSize=67;
+ ctx.shadowBlur=12;
+ let nameSize=92;
  ctx.font="italic "+nameSize+"px Georgia";
- while(ctx.measureText(name).width>690&&nameSize>30){
+ while(ctx.measureText(name).width>970&&nameSize>42){
   nameSize-=2;
   ctx.font="italic "+nameSize+"px Georgia";
  }
- ctx.fillText(name,540,925,700);
-
- ctx.font="bold 25px Arial";
- ctx.letterSpacing="4px";
- ctx.shadowBlur=5;
- ctx.fillText("MY PERSONAL UNIVERSE",540,980,620);
+ ctx.fillText(name,768,1320,980);
  ctx.restore();
 
  show("personalMilestonePosterSection");
