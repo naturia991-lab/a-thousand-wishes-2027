@@ -1515,20 +1515,33 @@ setInterval(loadWishes, 15000);
     return audio;
   }
 
-  function tone(ctx, frequency, start, duration, volume, endFrequency){
-    const oscillator = ctx.createOscillator();
-    const gain = ctx.createGain();
+  function tone(ctx, frequency, start, duration, volume, endFrequency, wave){
     const begin = ctx.currentTime + (start || 0);
-    oscillator.type = "sine";
+    const oscillator = ctx.createOscillator();
+    const envelope = ctx.createGain();
+    oscillator.type = wave || "sine";
     oscillator.frequency.setValueAtTime(frequency, begin);
     if(endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, begin + duration);
-    gain.gain.setValueAtTime(0.0001, begin);
-    gain.gain.exponentialRampToValueAtTime(volume || 0.24, begin + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
-    oscillator.connect(gain);
-    gain.connect(ctx.destination);
+    envelope.gain.setValueAtTime(0.0001, begin);
+    envelope.gain.exponentialRampToValueAtTime(volume || 0.16, begin + 0.012);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
+    oscillator.connect(envelope);
+    envelope.connect(ctx.destination);
     oscillator.start(begin);
-    oscillator.stop(begin + duration + 0.02);
+    oscillator.stop(begin + duration + 0.025);
+
+    // A quiet upper harmonic gives each note a soft, glass-bell character.
+    const overtone = ctx.createOscillator();
+    const overtoneGain = ctx.createGain();
+    overtone.type = "sine";
+    overtone.frequency.setValueAtTime(frequency * 2.01, begin);
+    overtoneGain.gain.setValueAtTime(0.0001, begin);
+    overtoneGain.gain.exponentialRampToValueAtTime((volume || 0.16) * 0.20, begin + 0.01);
+    overtoneGain.gain.exponentialRampToValueAtTime(0.0001, begin + duration * 0.72);
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(ctx.destination);
+    overtone.start(begin);
+    overtone.stop(begin + duration * 0.72 + 0.025);
   }
 
   async function play(kind){
@@ -1539,21 +1552,28 @@ setInterval(loadWishes, 15000);
       if(ctx.state !== "running") return;
 
       if(kind === "transition"){
-        tone(ctx, 440, 0, 0.22, 0.12, 590);
-        tone(ctx, 660, 0.05, 0.24, 0.18, 790);
+        // A light, upward sparkle for opening and closing panels.
+        tone(ctx, 587.33, 0, 0.20, 0.13);
+        tone(ctx, 880, 0.075, 0.25, 0.11);
       } else if(kind === "wish"){
-        tone(ctx, 523.25, 0, 0.19, 0.15);
-        tone(ctx, 659.25, 0.20, 0.20, 0.13);
-        tone(ctx, 783.99, 0.23, 0.28, 0.12);
+        // Three rising star-like chimes for a successfully sent wish.
+        tone(ctx, 523.25, 0, 0.25, 0.16);
+        tone(ctx, 659.25, 0.13, 0.28, 0.15);
+        tone(ctx, 783.99, 0.27, 0.42, 0.14);
+        tone(ctx, 1046.5, 0.34, 0.48, 0.075);
       } else if(kind === "light"){
-        tone(ctx, 659.25, 0, 0.16, 0.14);
-        tone(ctx, 880, 0.18, 0.23, 0.12);
+        // A tiny, bright shimmer when someone sends appreciation.
+        tone(ctx, 783.99, 0, 0.20, 0.15);
+        tone(ctx, 1174.66, 0.10, 0.30, 0.11);
       } else if(kind === "universe"){
-        tone(ctx, 392, 0, 0.17, 0.14);
-        tone(ctx, 587.33, 0.20, 0.20, 0.13);
-        tone(ctx, 783.99, 0.23, 0.29, 0.12);
+        // A warmer, more magical rising sequence for a new universe.
+        tone(ctx, 392, 0, 0.30, 0.15);
+        tone(ctx, 587.33, 0.15, 0.34, 0.15);
+        tone(ctx, 783.99, 0.30, 0.40, 0.14);
+        tone(ctx, 1174.66, 0.42, 0.55, 0.075);
       } else {
-        tone(ctx, 560, 0, 0.09, 0.20, 470);
+        // Quiet, rounded tap rather than a harsh digital click.
+        tone(ctx, 740, 0, 0.075, 0.13, 560);
       }
     } catch(error) {
       console.warn("Sound effect unavailable:", error);
