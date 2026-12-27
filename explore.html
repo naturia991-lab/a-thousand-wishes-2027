@@ -26,8 +26,8 @@
 body {
   margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
+  height: 100dvh;
   background: #050817;
   color: #f7e7bd;
   font-family: Georgia, serif;
@@ -41,8 +41,14 @@ body {
   height: 100%;
   display: block;
   pointer-events: auto;
-  touch-action: manipulation;
+  touch-action: none;
+  cursor: grab;
 }
+#sky:active { cursor: grabbing; }
+.sky-controls { position:fixed; z-index:4; top:112px; right:14px; display:flex; flex-direction:column; gap:8px; }
+.sky-controls button { width:42px; height:42px; border-radius:50%; border:1px solid #b99a5c88; background:#10172bef; color:#f4d58b; font-size:22px; }
+#zoomLabel { color:#aeb3c7; font:10px Arial,sans-serif; text-align:center; }
+.sky-hint { position:fixed; z-index:2; top:83px; left:50%; right:auto; width:calc(100% - 24px); padding:0; transform:translateX(-50%); text-align:center; color:#b9b7ca; font:10px Arial,sans-serif; pointer-events:none; }
 
 .header {
   position: fixed;
@@ -609,7 +615,7 @@ body {
   <p>EVERY STAR HOLDS A WISH</p>
 </div>
 
-<canvas id="sky"></canvas>
+<div class="sky-hint">Pinch to zoom · Drag to explore · Tap a star</div><div class="sky-controls"><button type="button" id="zoomIn">+</button><button type="button" id="zoomOut">−</button><button type="button" id="resetView">⌂</button><div id="zoomLabel">1.0×</div></div><canvas id="sky"></canvas>
   <div id="cosmicLoader" class="cosmic-loader hidden">
   <div class="loader-star">✦</div>
   <p id="cosmicLoaderMessage">Gathering your wishes among the stars...</p>
@@ -986,222 +992,140 @@ function isUniverseUnlocked() {
 }
 
 
-/* CANVAS SETUP */
-
+/* UPPER-SKY CANVAS — fixed viewport, adaptive stars and touch zoom */
 const canvas = document.getElementById("sky");
-const ctx = canvas.getContext("2d");
+const ctx = canvas.getContext("2d", {alpha:true});
+let stars = [], backgroundStars = [];
+let viewScale=1, viewX=0, viewY=0;
+const pointers=new Map();
+let pinchStart=null;
+const MIN_ZOOM=1, MAX_ZOOM=12;
 
-let stars = [];
-let backgroundStars = [];
-
-function resize() {
-
-  const dpr = Math.min(
-    window.devicePixelRatio || 1,
-    2
-  );
-
-  canvas.width = innerWidth * dpr;
-  canvas.height = innerHeight * dpr;
-
-  canvas.style.width = innerWidth + "px";
-  canvas.style.height = innerHeight + "px";
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  backgroundStars = Array.from(
-    { length: 130 },
-    () => ({
-      x: Math.random() * innerWidth,
-      y: Math.random() * innerHeight,
-      r: Math.random() * 1.4,
-      phase: Math.random() * Math.PI * 2
-    })
-  );
-
+function skyBounds(){
+  const top=Math.max(112,Math.min(145,innerHeight*.18));
+  return {left:18,top,width:Math.max(1,innerWidth-36),
+    height:Math.max(100,innerHeight-top-275)};
 }
-
-window.addEventListener("resize", resize);
+function hashNumber(value){
+  let h=2166136261, str=String(value);
+  for(let i=0;i<str.length;i++) h=Math.imul(h^str.charCodeAt(i),16777619);
+  return h>>>0;
+}
+function layoutStars(){
+  const b=skyBounds(), count=stars.length;
+  if(!count)return;
+  const golden=Math.PI*(3-Math.sqrt(5));
+  const aspect=b.width/b.height;
+  const nx=Math.min(1,Math.sqrt(aspect)), ny=Math.min(1,1/Math.sqrt(aspect));
+  stars.forEach((star,i)=>{
+    const radius=Math.sqrt((i+.5)/count)*.47;
+    const angle=i*golden+(hashNumber(star.wish.id)%628)/100;
+    const jitter=.94+(hashNumber(String(star.wish.id)+"x")%13)/100;
+    star.x=b.left+b.width*(.5+Math.cos(angle)*radius*2*nx*jitter);
+    star.y=b.top+b.height*(.5+Math.sin(angle)*radius*2*ny*jitter);
+    star.baseR=Math.max(1.15,3.15-Math.log10(Math.max(1,count))*.72);
+  });
+}
+function resize(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(innerWidth*dpr); canvas.height=Math.round(innerHeight*dpr);
+  canvas.style.width=innerWidth+"px"; canvas.style.height=innerHeight+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  backgroundStars=Array.from({length:130},()=>({x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,r:Math.random()*1.25,phase:Math.random()*Math.PI*2}));
+  layoutStars();
+}
+window.addEventListener("resize",resize);
+function createStar(item){
+  const old=stars.find(s=>String(s.wish.id)===String(item.id));
+  if(old){old.wish.text=item.text;old.wish.name=item.name;return;}
+  stars.push({x:0,y:0,alpha:0,phase:(hashNumber(item.id)%10000)/1000,baseR:3,
+    wish:{id:item.id,text:item.text,name:item.name}});
+  layoutStars();
+}
+function worldPoint(x,y){return {x:(x-viewX)/viewScale,y:(y-viewY)/viewScale};}
+function setZoom(next,cx=innerWidth/2,cy=skyBounds().top+skyBounds().height/2){
+  const anchor=worldPoint(cx,cy);
+  viewScale=Math.max(MIN_ZOOM,Math.min(MAX_ZOOM,next));
+  viewX=cx-anchor.x*viewScale; viewY=cy-anchor.y*viewScale; updateZoomLabel();
+}
+function updateZoomLabel(){document.getElementById("zoomLabel").textContent=viewScale.toFixed(1)+"×";}
+document.getElementById("zoomIn").addEventListener("click",()=>setZoom(viewScale*1.5));
+document.getElementById("zoomOut").addEventListener("click",()=>setZoom(viewScale/1.5));
+document.getElementById("resetView").addEventListener("click",()=>{viewScale=1;viewX=0;viewY=0;updateZoomLabel();});
 resize();
 
-
-/* CREATE OR UPDATE A STABLE STAR FOR EACH WISH */
-
-function createStar(item) {
-
-  const existing = stars.find(
-    s => String(s.wish.id) === String(item.id)
-  );
-
-  if (existing) {
-
-    existing.wish.text = item.text;
-    existing.wish.name = item.name;
-
-    return;
-
-  }
-
-  let seed = 0;
-
-  const str = String(item.id);
-
-  for (let i = 0; i < str.length; i++) {
-    seed = (seed * 31 + str.charCodeAt(i)) >>> 0;
-  }
-
-  function random() {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  }
-
-  const margin = 45;
-  const topSpace = Math.min(190, innerHeight * 0.22);
-  const bottomSpace = 225;
-
-  const usableWidth = Math.max(
-    1,
-    innerWidth - margin * 2
-  );
-
-  
-// Expand the universe as more wishes are added.
-const columns = Math.max(2, Math.floor(usableWidth / 85));
-const requiredRows = Math.ceil((stars.length + 1) / columns);
-
-const universeHeight = Math.max(
-  innerHeight,
-  topSpace + bottomSpace + requiredRows * 110
-);
-
-document.body.style.minHeight = universeHeight + "px";
-
-const usableHeight = Math.max(
-  1,
-  universeHeight - topSpace - bottomSpace
-);
-
-let x, y;
-let suitable = false;
-
-for (let attempt = 0; attempt < 200; attempt++) {
-
-  x = margin + random() * usableWidth;
-  y = topSpace + random() * usableHeight;
-
-  suitable = stars.every(s =>
-    Math.hypot(s.x - x, s.y - y) >= 75
-  );
-
-  if (suitable) break;
-
-}
-
-  stars.push({
-
-    x,
-    y,
-
-    alpha: 0,
-
-    phase: random() * Math.PI * 2,
-
-    wish: {
-      id: item.id,
-      text: item.text,
-      name: item.name
-    }
-
+function draw(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  const now=Date.now();
+  backgroundStars.forEach(s=>{
+    const glow=.25+.45*Math.sin(now/1000+s.phase);
+    ctx.fillStyle="rgba(210,220,255,"+Math.max(.1,glow)+")";
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
   });
-
-}
-
-
-/* DRAW THE UNIVERSE */
-
-function draw() {
-
-  const scrollTop = window.scrollY || 0;
-ctx.clearRect(0, 0, innerWidth, innerHeight);
-
-  backgroundStars.forEach(s => {
-
-    const glow = 0.25 +
-      0.45 * Math.sin(Date.now() / 1000 + s.phase);
-
-    ctx.fillStyle =
-      `rgba(210,220,255,${Math.max(0.1, glow)})`;
-
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fill();
-
+  stars.forEach(s=>{
+    s.alpha=Math.min(1,s.alpha+.025);
+    const p={x:s.x*viewScale+viewX,y:s.y*viewScale+viewY};
+    if(p.x < -20 || p.x > innerWidth+20 || p.y < -20 || p.y > innerHeight+20)return;
+    const pulse=Math.sin(now/900+s.phase),r=Math.max(.8,s.baseR*(.94+.06*pulse)*viewScale);
+    ctx.save();ctx.globalAlpha=s.alpha*(.78+.22*pulse);ctx.translate(p.x,p.y);
+    ctx.shadowBlur=Math.min(22,4+viewScale*1.7);ctx.shadowColor="#ffd76a";ctx.fillStyle="#fff0bd";
+    ctx.beginPath();ctx.moveTo(0,-r*2.7);ctx.lineTo(r*.35,-r*.35);ctx.lineTo(r*2.7,0);
+    ctx.lineTo(r*.35,r*.35);ctx.lineTo(0,r*2.7);ctx.lineTo(-r*.35,r*.35);
+    ctx.lineTo(-r*2.7,0);ctx.lineTo(-r*.35,-r*.35);ctx.closePath();ctx.fill();ctx.restore();
   });
-
-  stars.forEach(s => {
-
-    s.alpha = Math.min(1, s.alpha + 0.015);
-
-    const pulse = Math.sin(
-      Date.now() / 900 + s.phase
-    );
-
-    const twinkle = 0.75 + 0.25 * pulse;
-const r = 3 * (0.92 + 0.08 * pulse);
-
-// Draw only stars currently visible on screen.
-if (
-  s.y < scrollTop - 30 ||
-  s.y > scrollTop + innerHeight + 30
-) {
-  return;
-}
-
-ctx.save();
-
-ctx.globalAlpha = s.alpha * twinkle;
-ctx.translate(s.x, s.y - scrollTop);
-
-    ctx.shadowBlur =
-      4 + 2 * (0.5 + 0.5 * pulse);
-
-    ctx.shadowColor = "#ffd76a";
-    ctx.fillStyle = "#fff0bd";
-
-    ctx.beginPath();
-
-    ctx.moveTo(0, -r * 3);
-    ctx.lineTo(r * 0.35, -r * 0.65);
-    ctx.lineTo(r * 2.12, -r * 2.12);
-    ctx.lineTo(r * 0.65, -r * 0.35);
-
-    ctx.lineTo(r * 3, 0);
-    ctx.lineTo(r * 0.65, r * 0.35);
-    ctx.lineTo(r * 2.12, r * 2.12);
-    ctx.lineTo(r * 0.35, r * 0.65);
-
-    ctx.lineTo(0, r * 3);
-    ctx.lineTo(-r * 0.35, r * 0.65);
-    ctx.lineTo(-r * 2.12, r * 2.12);
-    ctx.lineTo(-r * 0.65, r * 0.35);
-
-    ctx.lineTo(-r * 3, 0);
-    ctx.lineTo(-r * 0.65, -r * 0.35);
-    ctx.lineTo(-r * 2.12, -r * 2.12);
-    ctx.lineTo(-r * 0.35, -r * 0.65);
-
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.restore();
-
-  });
-
   requestAnimationFrame(draw);
-
 }
-
 draw();
+
+/* One-finger pan and two-finger pinch zoom */
+canvas.addEventListener("pointerdown",e=>{
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  canvas.setPointerCapture(e.pointerId);
+  if(pointers.size===2){
+    canvas.dataset.moved="true";
+    const a=[...pointers.values()];
+    pinchStart={distance:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),scale:viewScale};
+  }else if(pointers.size===1){
+    canvas.dataset.downX=e.clientX;canvas.dataset.downY=e.clientY;canvas.dataset.moved="false";
+  }
+});
+canvas.addEventListener("pointermove",e=>{
+  if(!pointers.has(e.pointerId))return;
+  const prev=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pointers.size===2&&pinchStart){
+    const a=[...pointers.values()],dist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+    const midX=(a[0].x+a[1].x)/2,midY=(a[0].y+a[1].y)/2;
+    const anchor=worldPoint(midX,midY);
+    viewScale=Math.max(MIN_ZOOM,Math.min(MAX_ZOOM,pinchStart.scale*dist/Math.max(1,pinchStart.distance)));
+    viewX=midX-anchor.x*viewScale;viewY=midY-anchor.y*viewScale;updateZoomLabel();
+  }else if(pointers.size===1){
+    const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+    if(Math.abs(e.clientX-Number(canvas.dataset.downX))+Math.abs(e.clientY-Number(canvas.dataset.downY))>7)canvas.dataset.moved="true";
+    viewX+=dx;viewY+=dy;
+  }
+});
+function openNearestStar(sx,sy){
+  if(document.getElementById("modal").classList.contains("show")||
+     document.getElementById("launchMessage").classList.contains("show"))return;
+  const p=worldPoint(sx,sy);let nearest=null,shortest=Math.max(15,22/viewScale);
+  stars.forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<shortest){shortest=d;nearest=s;}});
+  if(!nearest)return;
+  if(!isUniverseUnlocked()){document.getElementById("launchMessage").classList.add("show");return;}
+  selectedWish=nearest.wish;
+  if(!selectedWish.text){document.getElementById("status").textContent="Please wait while the wish is loading.";loadWishes();return;}
+  document.getElementById("wishText").textContent=selectedWish.text;
+  document.getElementById("wishName").textContent="— "+selectedWish.name;
+  document.getElementById("modal").classList.add("show");loadLightCount(selectedWish.id);
+}
+function finishPointer(e){
+  const tap=pointers.size===1&&canvas.dataset.moved!=="true";
+  const x=e.clientX,y=e.clientY;pointers.delete(e.pointerId);pinchStart=null;
+  if(tap)openNearestStar(x,y);
+}
+canvas.addEventListener("pointerup",finishPointer);
+canvas.addEventListener("pointercancel",e=>{pointers.delete(e.pointerId);pinchStart=null;});
+canvas.addEventListener("wheel",e=>{e.preventDefault();setZoom(viewScale*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY);},{passive:false});
 
 /* LOAD THE COMPLETE COMMUNITY CHALLENGE COUNT */
 
@@ -1594,75 +1518,6 @@ function createLightAnimation(button) {
   }
 
 }
-
-
-/* OPEN WISH OR ANNOUNCEMENT WHEN TOUCHING A STAR */
-
-canvas.addEventListener("pointerdown", function(event) {
-
-  if (
-    document.getElementById("modal").classList.contains("show") ||
-    document.getElementById("launchMessage").classList.contains("show")
-  ) return;
-
-  const rect = canvas.getBoundingClientRect();
-
-  const x = event.clientX - rect.left;
-const y = event.clientY - rect.top +
-          (window.scrollY || 0);
-
-  let nearest = null;
-  let shortest = 25;
-
-  stars.forEach(s => {
-
-    const distance = Math.hypot(
-      s.x - x,
-      s.y - y
-    );
-
-    if (distance < shortest) {
-      shortest = distance;
-      nearest = s;
-    }
-
-  });
-
-  if (!nearest) return;
-
-  if (!isUniverseUnlocked()) {
-
-    document.getElementById("launchMessage")
-      .classList.add("show");
-
-    return;
-
-  }
-
-  selectedWish = nearest.wish;
-
-  if (!selectedWish.text) {
-
-    document.getElementById("status").textContent =
-      "Please wait while the wish is loading.";
-
-    loadWishes();
-
-    return;
-
-  }
-
-  document.getElementById("wishText").textContent =
-    selectedWish.text;
-
-  document.getElementById("wishName").textContent =
-    "— " + selectedWish.name;
-
-  document.getElementById("modal").classList.add("show");
-
-  loadLightCount(selectedWish.id);
-
-});
 
 
 /* CLOSE WISH */
