@@ -110,25 +110,53 @@ es: {
 };
 const KEY="athw_language";
 let current="en";
+const originalText=new WeakMap();
+const originalAttrs=new WeakMap();
 const normalize=s=>String(s||"").replace(/\s+/g," ").trim();
+const excluded="#modalWish,#modalSender,#shareLink,#displayName";
+function isExcluded(node){
+ const el=node.parentElement;
+ return !el || !!el.closest("script,style,textarea,input,select,option,"+excluded);
+}
 function translateNode(node){
- const raw=node.nodeValue, key=normalize(raw);
- const dict=LANGS[current];
- if(dict[key] && raw.trim()) node.nodeValue=raw.replace(raw.trim(),dict[key]);
+ if(!node || !node.nodeValue || isExcluded(node)) return;
+ if(!originalText.has(node)) originalText.set(node,node.nodeValue);
+ const original=originalText.get(node), key=normalize(original), dict=LANGS[current];
+ const translated=dict[key];
+ if(translated && original.trim()){
+   node.nodeValue=original.replace(original.trim(),translated);
+ } else if(node.nodeValue!==original && !Object.values(LANGS).some(d=>Object.values(d).includes(node.nodeValue.trim()))){
+   node.nodeValue=original;
+ }
+}
+function translateAttributes(root){
+ const elements=[];
+ if(root.nodeType===1) elements.push(root);
+ if(root.querySelectorAll) elements.push(...root.querySelectorAll("[placeholder],[aria-label],[title]"));
+ for(const el of elements){
+  ["placeholder","aria-label","title"].forEach(attr=>{
+   if(!el.hasAttribute(attr)) return;
+   let store=originalAttrs.get(el);
+   if(!store){store={};originalAttrs.set(el,store);}
+   if(!(attr in store)) store[attr]=el.getAttribute(attr);
+   const original=store[attr], translated=LANGS[current][normalize(original)];
+   if(translated) el.setAttribute(attr,translated);
+   else el.setAttribute(attr,original);
+  });
+ }
+}
+function translateTree(root){
+ if(root.nodeType===3){translateNode(root);return;}
+ if(root.nodeType!==1 && root!==document.body) return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(translateNode);
+ translateAttributes(root);
 }
 function applyLanguage(lang){
  current=LANGS[lang]?lang:"en";
  document.documentElement.lang=current==="pt"?"pt-BR":current;
- const dict=LANGS[current];
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
- nodes.forEach(translateNode);
- document.querySelectorAll("[placeholder],[aria-label],[title]").forEach(el=>{
-  ["placeholder","aria-label","title"].forEach(attr=>{
-   const v=el.getAttribute(attr), k=normalize(v);
-   if(v && dict[k]) el.setAttribute(attr,dict[k]);
-  });
- });
+ translateTree(document.body);
  const picker=document.getElementById("athwLanguageSelect");
  if(picker) picker.value=current;
  try{localStorage.setItem(KEY,current)}catch(e){}
@@ -144,6 +172,20 @@ function init(){
  picker.addEventListener("change",()=>applyLanguage(picker.value));
  let saved="en";try{saved=localStorage.getItem(KEY)||"en"}catch(e){}
  applyLanguage(saved);
+ const observer=new MutationObserver(records=>{
+  for(const record of records){
+   if(record.type==="characterData"){
+    const node=record.target, value=node.nodeValue;
+    if(originalText.has(node)){
+     const original=originalText.get(node), expected=LANGS[current][normalize(original)];
+     if(!expected || normalize(value)!==normalize(expected)) originalText.set(node,value);
+    }
+    translateNode(node);
+   }
+   record.addedNodes && record.addedNodes.forEach(n=>translateTree(n));
+  }
+ });
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
