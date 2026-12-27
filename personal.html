@@ -2196,6 +2196,15 @@ if(shareCode){
 
 }else if(ownerToken){
 
+ // Unlock automatically if the owner keeps this page open through midnight.
+ if(Date.now()<openingDate.getTime()){
+  setTimeout(()=>{
+   if(ownerToken)loadOwnerWishes();
+  },openingDate.getTime()-Date.now()+250);
+ }
+
+ // Open the owner's private universe.
+
  // Open the owner's private universe.
  hide("createSection");
  hide("submitSection");
