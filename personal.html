@@ -991,6 +991,17 @@ window.addEventListener("load", () => {
 const SUPABASE_URL="https://oafvebluabzpctgklwiu.supabase.co";
 const SUPABASE_KEY="sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
 const API=SUPABASE_URL+"/rest/v1/rpc/";
+const SECURE_SUBMIT_URL=SUPABASE_URL+"/functions/v1/secure-submit";
+async function secureSubmit(payload){
+ const response=await fetch(SECURE_SUBMIT_URL,{
+  method:"POST",
+  headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},
+  body:JSON.stringify(payload)
+ });
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(result.error||"Submission failed ("+response.status+").");
+ return result;
+}
 
 const params=new URLSearchParams(location.search);
 const shareCode=params.get("share");
@@ -1167,7 +1178,8 @@ async function createUniverse(){
  button.disabled=true;
  status.textContent="Creating your universe...";
  try{
-  const result=await callRPC("create_personal_universe",{p_display_name:name});
+  const response=await secureSubmit({action:"create",name});
+   const result=response.result;
   if(!result||!result.share_code||!result.owner_token)throw new Error("The server did not return the sharing details.");
 
   /* Save private access immediately after successful creation. */
