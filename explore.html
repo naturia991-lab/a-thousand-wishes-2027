@@ -50,11 +50,11 @@ body {
 .sky-controls { position:fixed; z-index:4; top:112px; right:14px; display:flex; flex-direction:column; gap:8px; }
 .sky-controls button { width:42px; height:42px; border-radius:50%; border:1px solid #b99a5c88; background:#10172bef; color:#f4d58b; font-size:22px; }
 #zoomLabel { color:#aeb3c7; font:10px Arial,sans-serif; text-align:center; }
-.sky-hint { position:fixed; z-index:2; bottom:245px; left:50%; right:auto; width:calc(100% - 24px); padding:0; transform:translateX(-50%); text-align:center; color:#b9b7ca; font:10px Arial,sans-serif; pointer-events:none; }
+.sky-hint { position:fixed; z-index:2; bottom:270px; left:50%; right:auto; width:calc(100% - 24px); padding:0; transform:translateX(-50%); text-align:center; color:#b9b7ca; font:10px Arial,sans-serif; pointer-events:none; }
 
 .header {
   position: fixed;
-  bottom: 250px;
+  bottom: 300px;
   left: 15px;
   right: 15px;
   text-align: center;
@@ -116,7 +116,7 @@ body {
   position:fixed;
   z-index:5;
   left:50%;
-  bottom:48px;
+  bottom:24px;
   transform:translateX(-50%);
   display:block;
   width:min(270px,calc(100% - 80px));
@@ -135,7 +135,7 @@ body {
 
 #status {
   position: fixed;
-  bottom: 225px;
+  bottom: 240px;
   width: 100%;
   box-sizing: border-box;
   text-align: center;
@@ -502,7 +502,7 @@ body {
   .light-button { max-width: 100%; }
 
   .challenge-panel {
-    bottom: 105px;
+    bottom: 82px;
     width: min(370px, calc(100% - 44px));
     padding: 9px 13px 8px;
   }
@@ -522,20 +522,21 @@ body {
   }
 
   .release-wish-explore {
-    bottom: 42px;
+    bottom: 18px;
     padding: 8px 14px;
   }
 
   .back {
-    bottom: 6px;
+    top: 18px;
+    bottom: auto;
     padding: 8px 20px;
   }
 
-  #status { bottom: 215px; }
+  #status { bottom: 240px; }
 
-  .sky-hint { bottom: 235px; }
+  .sky-hint { bottom: 270px; }
 
-  .header { bottom: 240px; }
+  .header { bottom: 285px; }
 
   .challenge-number { font-size: 25px; }
 
