@@ -2403,14 +2403,15 @@ document.getElementById("wishModal").addEventListener("click", e => {
   "use strict";
   let audio = null;
   let lastTransition = 0;
+  let muted = false;
+  try { muted = localStorage.getItem("athw_muted") === "true"; } catch(error) {}
 
-  function getAudio(){
-    if(audio) return audio;
-    const AudioEngine = window.AudioContext || window.webkitAudioContext;
-    if(!AudioEngine) return null;
-    try { audio = new AudioEngine(); } catch(error) { return null; }
-    return audio;
-  }
+  window.addEventListener("athw:mute-change", function(event){
+    muted = !!(event.detail && event.detail.muted);
+    if(muted && audio && audio.state === "running"){
+      audio.suspend().catch(function(){});
+    }
+  });
 
   function sparkle(ctx, frequency, start, duration, volume){
     const begin = ctx.currentTime + start;
@@ -2477,6 +2478,7 @@ document.getElementById("wishModal").addEventListener("click", e => {
   }
 
   async function play(kind){
+    if(muted) return;
     const ctx = getAudio();
     if(!ctx) return;
     try {
