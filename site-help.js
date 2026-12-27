@@ -74,18 +74,8 @@ const trigger=document.createElement("button");trigger.type="button";trigger.cla
 trigger.style.cssText="display:inline-grid;place-items:center;width:36px;height:36px;flex:0 0 36px;padding:0;margin:0 0 0 12px;border:1px solid rgba(224,199,145,.62);border-radius:50%;background:rgba(13,18,42,.78);color:#f3dfb0;font:600 18px/1 Arial,sans-serif;cursor:pointer;z-index:20";
 const nav=document.querySelector("body > main > nav");
 const isPersonalPage=location.pathname.endsWith("/personal.html");
-if(isPersonalPage){
- trigger.style.setProperty("position","fixed","important");
- trigger.style.setProperty("top","max(12px, env(safe-area-inset-top))","important");
- trigger.style.setProperty("right","17px","important");
- trigger.style.setProperty("left","auto","important");
- trigger.style.setProperty("bottom","auto","important");
- trigger.style.setProperty("z-index","2147482000","important");
- trigger.style.setProperty("transform","none","important");
- trigger.style.setProperty("margin","0","important");
- trigger.style.setProperty("display","grid","important");
- document.body.appendChild(trigger);
-}else if(nav){nav.appendChild(trigger);nav.style.gap="10px";nav.style.paddingRight="7%";}
+if(nav){nav.appendChild(trigger);nav.style.gap="10px";nav.style.paddingRight="7%";}
+else{trigger.style.position="fixed";trigger.style.top="17px";trigger.style.right="17px";trigger.style.zIndex="100";document.body.appendChild(trigger);}
 else{trigger.style.position="fixed";trigger.style.top="17px";trigger.style.right="17px";trigger.style.zIndex="100";document.body.appendChild(trigger);}
 trigger.addEventListener("click",open);render();
 })();
