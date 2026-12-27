@@ -223,11 +223,8 @@ function translateNode(node){
  if(!originalText.has(node)) originalText.set(node,node.nodeValue);
  const original=originalText.get(node), key=normalize(original), dict=LANGS[current];
  const translated=dict[key];
- if(translated && original.trim()){
-   node.nodeValue=original.replace(original.trim(),translated);
- } else if(node.nodeValue!==original && !Object.values(LANGS).some(d=>Object.values(d).includes(node.nodeValue.trim()))){
-   node.nodeValue=original;
- }
+ const next=translated && original.trim() ? original.replace(original.trim(),translated) : original;
+ if(node.nodeValue!==next) node.nodeValue=next;
 }
 function translateAttributes(root){
  const elements=[];
@@ -278,7 +275,8 @@ function init(){
     const node=record.target, value=node.nodeValue;
     if(originalText.has(node)){
      const original=originalText.get(node), expected=LANGS[current][normalize(original)];
-     if(!expected || normalize(value)!==normalize(expected)) originalText.set(node,value);
+     if(expected && normalize(value)===normalize(expected)) continue;
+     originalText.set(node,value);
     }
     translateNode(node);
    }
