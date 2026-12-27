@@ -1060,21 +1060,180 @@ async function loadChallengeCount(fallbackCount = 0) {
   try {
 
     const response = await fetch(
-      SUPABASE_URL.replace(/\/+$/, "") + "/functions/v1/secure-submit",
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_total_wish_count",
       {
         method: "POST",
-        headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "community_light",
-          wish_id: Number(selectedWish.id),
-          visitor_token: visitorToken
-        })
+        headers,
+        body: JSON.stringify({}),
+        cache: "no-store"
       }
     );
-    const secured = await response.json();
-    if (!response.ok) throw new Error(secured.error || "Unable to send a light.");
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+    const count = Number(data);
+
+    if (!Number.isFinite(count)) {
+      throw new Error("The server returned an invalid wish count.");
+    }
+
+    updateChallenge(count);
+
+  } catch (error) {
+
+    console.error("Total challenge count loading failed:", error);
+    updateChallenge(fallbackCount);
+
+  }
+
+}
+  
+
+/* LOAD APPRECIATION COUNT */
+
+async function loadLightCount(wishId) {
+
+  const countElement =
+    document.getElementById("lightCount");
+
+  const statusElement =
+    document.getElementById("lightStatus");
+
+  const button =
+    document.getElementById("lightButton");
+
+  countElement.textContent =
+    "✨ Loading appreciation...";
+
+  statusElement.textContent = "";
+
+  button.disabled = false;
+  button.classList.remove("lit");
+
+  button.innerHTML =
+    '<span class="heart">♥</span> SEND A LITTLE LIGHT <span>✦</span>';
+
+  try {
+
+    const response = await fetch(
+
+      SUPABASE_URL.replace(/\/+$/, "") +
+      "/rest/v1/rpc/get_wish_light_counts",
+
+      {
+
+        method: "POST",
+
+        headers,
+
+        body: JSON.stringify({
+
+          p_wish_ids: [Number(wishId)]
+
+        }),
+
+        cache: "no-store"
+
+      }
+
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    const data = await response.json();
+
+    if (
+      selectedWish &&
+      String(selectedWish.id) === String(wishId)
+    ) {
+
+      const result = data.find(
+        item => String(item.wish_id) === String(wishId)
+      );
+
+      const count = result
+        ? Number(result.light_count)
+        : 0;
+
+      countElement.textContent =
+        "✧ " + count +
+        (count === 1
+          ? " person sent a little light"
+          : " people sent a little light");
+
+    }
+
+  } catch (error) {
+
+    console.error("Light count loading failed:", error);
+
+    if (
+      selectedWish &&
+      String(selectedWish.id) === String(wishId)
+    ) {
+
+      countElement.textContent =
+        "Appreciation count unavailable";
+
+    }
+
+  }
+
+}
+
+
+/* SEND A LITTLE LIGHT */
+
+async function sendLittleLight() {
+
+  if (!selectedWish || lightRequestInProgress) return;
+
+  const button =
+    document.getElementById("lightButton");
+
+  const status =
+    document.getElementById("lightStatus");
+
+  const countElement =
+    document.getElementById("lightCount");
+
+  lightRequestInProgress = true;
+
+  button.disabled = true;
+
+  status.textContent = "Sending a little light...";
+
+  try {
+
+    const secured = await (async () => {
+      const response = await fetch(
+        SUPABASE_URL.replace(/\/+$/, "") + "/functions/v1/secure-submit",
+        {
+          method: "POST",
+          headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "community_light",
+            wish_id: Number(selectedWish.id),
+            visitor_token: visitorToken
+          })
+        }
+      );
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "Unable to send a light.");
+      return payload;
+    })();
+
     const data = secured.result;
-    const result = Array.isArray(data) ? data[0] : data;
+
+    const result = Array.isArray(data)
+      ? data[0]
+      : data;
 
     if (!result) {
       throw new Error("No reaction result was returned.");
