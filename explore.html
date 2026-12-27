@@ -1043,7 +1043,6 @@ function openNearestStar(sx,sy){
   const p=worldPoint(sx,sy);let nearest=null,shortest=Math.max(15,22/viewScale);
   stars.forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<shortest){shortest=d;nearest=s;}});
   if(!nearest)return;
-  play("star");
   if(!isUniverseUnlocked()){document.getElementById("launchMessage").classList.add("show");return;}
   selectedWish=nearest.wish;
   if(!selectedWish.text){document.getElementById("status").textContent="Please wait while the wish is loading.";loadWishes();return;}
@@ -1600,13 +1599,6 @@ setInterval(loadWishes, 15000);
         sparkle(ctx, 1760, 0.31, 0.54, 0.046);
         sparkle(ctx, 2093, 0.48, 0.68, 0.035);
         sparkle(ctx, 2637, 0.60, 0.76, 0.022);
-      } else if(kind === "star"){
-        // A distinct close-up star touch: a soft celestial bell with a falling stardust tail.
-        warmGlow(ctx, 440, 0, 0.42, 0.025);
-        sparkle(ctx, 1760, 0, 0.48, 0.052);
-        sparkle(ctx, 2637, 0.075, 0.58, 0.034);
-        sparkle(ctx, 2093, 0.19, 0.66, 0.025);
-        airySweep(ctx, 0.03, 0.42, 0.016, 2400, 700);
       } else if(kind === "light"){
         // A delicate cluster of tiny stars, like a distant constellation lighting up.
         airySweep(ctx, 0, 0.25, 0.018, 1500, 6200);
