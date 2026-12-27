@@ -2640,7 +2640,7 @@ document.getElementById("wishModal").addEventListener("click", e => {
   }
   function formatHeartCount(value){
     const count=Number(value)||0;
-    return count>=1000?(Math.floor(count/10)/100).toFixed(2)+"k":count.toLocaleString();
+    return count>=1000?(count/1000).toFixed(1)+"k":count.toLocaleString();
   }
   async function loadHeartCount(){
     if(!heartCount)return;
