@@ -287,15 +287,6 @@ button {
   color: #89899e;
 }
 
-.curated-note {
-  max-width: 340px;
-  margin: 10px auto 0;
-  color: #85879c;
-  font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: .2px;
-}
-
   .wish-load-status {
   display: none;
   margin-top: 16px;
@@ -1099,10 +1090,6 @@ textarea {
       ✧ &nbsp; TAP A STAR TO DISCOVER A WISH &nbsp; ✧
     </div>
 
-    <div class="curated-note">
-      Includes 50,000 curated example wishes. They are clearly labelled and are not visitor submissions.
-    </div>
-
     <div id="wishLoadStatus" class="wish-load-status" role="status" aria-live="polite"></div>
 
 <button
@@ -1134,7 +1121,7 @@ textarea {
     </div>
 
     <div class="challenge-caption">
-      WISHES + CURATED EXAMPLES ACROSS OUR UNIVERSES
+WISHES ACROSS OUR UNIVERSES
     </div>
 
     <div class="constellation" id="challengeStars" aria-hidden="true">
@@ -1965,12 +1952,8 @@ function showWish(wish) {
   document.getElementById("modalTitle").textContent =
     "A wish from the universe";
 
-  const isCuratedExample = (wish.name || "").includes("· Curated example");
-
   document.getElementById("modalDescription").textContent =
-    isCuratedExample
-      ? "A curated example created to inspire. This is not a visitor submission."
-      : "Someone left this little light in the sky.";
+    "Someone left this little light in the sky.";
 
   document.getElementById("displayText").textContent =
     "“" + wish.text + "”";
