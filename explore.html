@@ -696,7 +696,7 @@ body {
    }
    if(audio.state!=="running")await audio.resume();
    if(audio.state==="running"){
-    master.gain.setTargetAtTime(.20,audio.currentTime,.9);
+    master.gain.setTargetAtTime(.42,audio.currentTime,.9);
     if(!started){started=true;playBar();}
     else if(timer===null&&!document.hidden)playBar();
    }
@@ -711,12 +711,16 @@ body {
    if(master&&audio)master.gain.setTargetAtTime(0,audio.currentTime,.12);
   }else startMusic();
  });
- const firstGesture=()=>{
+ const firstGesture=(event)=>{
+  // Let the music button's own click handler control mute/unmute.
+  if(event&&button.contains(event.target))return;
   if(!muted)startMusic();
   document.removeEventListener("pointerdown",firstGesture,true);
+  document.removeEventListener("touchstart",firstGesture,true);
   document.removeEventListener("keydown",firstGesture,true);
  };
  document.addEventListener("pointerdown",firstGesture,true);
+ document.addEventListener("touchstart",firstGesture,{capture:true,passive:true});
  document.addEventListener("keydown",firstGesture,true);
  document.addEventListener("visibilitychange",()=>{
   if(!audio||!master)return;
@@ -724,7 +728,7 @@ body {
    stopTimer();
    master.gain.setTargetAtTime(0,audio.currentTime,.15);
   }else if(!muted){
-   master.gain.setTargetAtTime(.20,audio.currentTime,.9);
+   master.gain.setTargetAtTime(.42,audio.currentTime,.9);
    if(started&&timer===null)playBar();
   }
  });
