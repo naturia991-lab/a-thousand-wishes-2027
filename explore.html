@@ -50,7 +50,17 @@ body {
 .sky-controls { position:fixed; z-index:4; top:112px; right:14px; display:flex; flex-direction:column; gap:8px; }
 .sky-controls button { width:42px; height:42px; border-radius:50%; border:1px solid #b99a5c88; background:#10172bef; color:#f4d58b; font-size:22px; }
 #zoomLabel { color:#aeb3c7; font:10px Arial,sans-serif; text-align:center; }
-.sky-hint { position:fixed; z-index:2; bottom:245px; left:50%; right:auto; width:calc(100% - 24px); padding:0; transform:translateX(-50%); text-align:center; color:#b9b7ca; font:10px Arial,sans-serif; pointer-events:none; }
+.explore-instructions {
+  position:fixed; z-index:2; bottom:205px; left:50%;
+  transform:translateX(-50%); display:flex; flex-direction:column;
+  align-items:center; gap:6px; width:calc(100% - 24px);
+  text-align:center; pointer-events:none;
+}
+.sky-hint { position:static; width:100%; padding:0; color:#b9b7ca; font:10px Arial,sans-serif; }
+.explore-instructions #status {
+  position:static; width:100%; padding:0 15px; box-sizing:border-box;
+  text-align:center; font:11px Arial,sans-serif; color:#aeb3c7;
+}
 
 .header {
   position: fixed;
@@ -137,17 +147,7 @@ body {
   white-space:nowrap;
 }
 
-#status {
-  position: fixed;
-  bottom: 230px;
-  width: 100%;
-  box-sizing: border-box;
-  text-align: center;
-  font: 11px Arial, sans-serif;
-  color: #aeb3c7;
-  pointer-events: none;
-  padding: 0 15px;
-}
+#status { pointer-events:none; }
 
 /* COMMUNITY CHALLENGE */
 
