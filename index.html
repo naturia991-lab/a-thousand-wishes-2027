@@ -1803,24 +1803,12 @@ async function sendLittleLight() {
 
   try {
 
-    const response = await fetch(
-      SUPABASE_URL.replace(/\/+$/, "") +
-      "/rest/v1/rpc/send_wish_light",
-      {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          p_wish_id: Number(selectedWish.id),
-          p_visitor_token: visitorToken
-        })
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error(await response.text());
-    }
-
-    const data = await response.json();
+    const secured = await secureSubmit({
+      action: "community_light",
+      wish_id: Number(selectedWish.id),
+      visitor_token: visitorToken
+    });
+    const data = secured.result;
     const result = Array.isArray(data) ? data[0] : data;
 
     if (!result) {
