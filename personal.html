@@ -1192,6 +1192,7 @@ async function createUniverse(){
   document.getElementById("universeTitle").textContent=name+"'s Universe";
   hide("createSection");
   show("createdSection");
+   window.dispatchEvent(new Event("universe:created"));
   try{await generatePoster();}
   catch(posterError){console.error("Poster generation:",posterError);}
  }catch(error){
@@ -2303,5 +2304,108 @@ show("ownerDashboardSection");
 
 }
 </script>
+
+<!-- INTERACTION-ONLY CELESTIAL SOUND EFFECTS -->
+<script id="wishInteractionSounds">
+(function(){
+  "use strict";
+  let audio = null;
+  let lastTransition = 0;
+
+  function getAudio(){
+    if(audio) return audio;
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    if(!AudioEngine) return null;
+    try { audio = new AudioEngine(); } catch(error) { return null; }
+    return audio;
+  }
+
+  function tone(frequency, start, duration, volume, endFrequency){
+    const ctx = getAudio();
+    if(!ctx) return;
+    if(ctx.state === "suspended") ctx.resume().catch(function(){});
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const begin = ctx.currentTime + (start || 0);
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(frequency, begin);
+    if(endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, begin + duration);
+    gain.gain.setValueAtTime(0.0001, begin);
+    gain.gain.exponentialRampToValueAtTime(volume || 0.018, begin + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+    oscillator.start(begin);
+    oscillator.stop(begin + duration + 0.015);
+  }
+
+  function play(kind){
+    if(kind === "transition"){
+      tone(440, 0, 0.11, 0.012, 590);
+      tone(660, 0.045, 0.12, 0.009, 790);
+    } else if(kind === "wish"){
+      tone(523.25, 0, 0.18, 0.018);
+      tone(659.25, 0.10, 0.19, 0.016);
+      tone(783.99, 0.21, 0.27, 0.014);
+    } else if(kind === "light"){
+      tone(659.25, 0, 0.15, 0.015);
+      tone(880, 0.09, 0.22, 0.012);
+    } else if(kind === "universe"){
+      tone(392, 0, 0.16, 0.014);
+      tone(587.33, 0.10, 0.19, 0.014);
+      tone(783.99, 0.21, 0.28, 0.012);
+    } else {
+      tone(560, 0, 0.055, 0.009, 470);
+    }
+  }
+
+  document.addEventListener("click", function(event){
+    const control = event.target && event.target.closest
+      ? event.target.closest("button, a, [role='button'], input[type='submit']")
+      : null;
+    if(!control || control.disabled || control.getAttribute("aria-disabled") === "true") return;
+    const label = (control.innerText || control.value || "").toLowerCase();
+    if(/release my wish|send.*wish|send wish/.test(label)) play("wish");
+    else if(/send a little light|send.*light/.test(label)) play("light");
+    else if(/create.*universe/.test(label)) play("universe");
+    else play("tap");
+  }, true);
+
+  window.addEventListener("wish:sent", function(){ play("wish"); });
+  window.addEventListener("light:sent", function(){ play("light"); });
+  window.addEventListener("universe:created", function(){ play("universe"); });
+
+  function watchTransitions(){
+    const targets = document.querySelectorAll(
+      ".modal, [role='dialog'], #createSection, #createdSection, #submitSection, #ownerSection, #ownerDashboardSection, #launchMessage, #personalLaunchModal"
+    );
+    if(!targets.length || !("MutationObserver" in window)) return;
+    const observer = new MutationObserver(function(records){
+      const now = Date.now();
+      if(now - lastTransition < 180) return;
+      for(const record of records){
+        if(record.attributeName !== "class") continue;
+        const before = (record.oldValue || "").split(/\\s+/);
+        const after = (record.target.className || "").toString().split(/\\s+/);
+        const changed = ["show", "hidden"].some(function(token){
+          return before.includes(token) !== after.includes(token);
+        });
+        if(changed){
+          lastTransition = now;
+          play("transition");
+          break;
+        }
+      }
+    });
+    targets.forEach(function(target){
+      observer.observe(target, {attributes:true, attributeFilter:["class"], attributeOldValue:true});
+    });
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchTransitions, {once:true});
+  else watchTransitions();
+})();
+</script>
+
 </body>
 </html>
