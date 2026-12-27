@@ -56,8 +56,9 @@ body {
   align-items:center; gap:6px; width:calc(100% - 24px);
   text-align:center; pointer-events:none;
 }
-.sky-hint { position:static; width:100%; padding:0; color:#b9b7ca; font:10px Arial,sans-serif; }
+.sky-hint { position:static; width:100%; padding:0; color:#ffffff; font:13px Arial,sans-serif; font-weight:500; white-space:nowrap; }
 .explore-instructions #status {
+  display:none;
   position:static; width:100%; padding:0 15px; box-sizing:border-box;
   text-align:center; font:11px Arial,sans-serif; color:#aeb3c7;
 }
@@ -681,7 +682,7 @@ body {
   <h1>Explore the Stars</h1>
 </div>
 
-<div class="explore-instructions"><div class="sky-hint">Pinch to zoom · Drag to explore</div><div id="status">Connecting to the universe...</div></div><div class="sky-controls"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="resetView" aria-label="Reset zoom and position" title="Reset view">⌂</button><div id="zoomLabel">1.0×</div></div><canvas id="sky"></canvas>
+<div class="explore-instructions"><div class="sky-hint">Pinch to zoom · Drag to explore · Touch to reveal</div><div id="status">Connecting to the universe...</div></div><div class="sky-controls"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="resetView" aria-label="Reset zoom and position" title="Reset view">⌂</button><div id="zoomLabel">1.0×</div></div><canvas id="sky"></canvas>
   <div id="cosmicLoader" class="cosmic-loader hidden">
   <div class="loader-star">✦</div>
   <p id="cosmicLoaderMessage">Gathering your wishes among the stars...</p>
