@@ -1441,6 +1441,21 @@ async function loadOwnerWishes(){
  hide("personalMilestonePosterSection");
 
  if(!wishesAreOpen()){
+  // Show only the owner's aggregate wish count before launch.
+  // Wish messages and individual stars remain locked until 1 January 2027.
+  const dashboardWishCount=document.getElementById("dashboardWishCount");
+  dashboardWishCount.textContent="…";
+  try{
+   const countResult=await callRPC("get_owner_personal_wish_count",{
+    p_owner_token:ownerToken
+   });
+   const countRow=Array.isArray(countResult)?countResult[0]:null;
+   if(!countRow||countRow.wish_count===undefined)throw new Error("Wish count unavailable");
+   dashboardWishCount.textContent=String(Number(countRow.wish_count)||0);
+  }catch(countError){
+   console.error("Private wish count:",countError);
+   dashboardWishCount.textContent="—";
+  }
   document.getElementById("ownerMessage").textContent="Your universe is gathering its stars. Touch a star to discover when your wishes will be revealed.";
   document.getElementById("wishStats").textContent="YOUR WISHES WILL BE REVEALED ON 1 JANUARY 2027";
   createPersonalStars();
