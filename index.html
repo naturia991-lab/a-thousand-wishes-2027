@@ -1039,6 +1039,17 @@ textarea {
 .founder-wish-signoff{padding-top:5px;color:#c9c4d4;font-style:italic}
 .founder-wish-signoff span{display:inline-block;margin-top:6px;color:#e9d5a4;font:italic 25px/1.2 'Cormorant Garamond',Georgia,serif}
 .founder-wish-end{margin-top:14px;color:#e8d29d;font-size:20px}
+
+.founder-wish-love{margin:2px auto 8px;padding:18px 12px 8px;border-top:1px solid rgba(218,211,196,.14);text-align:center}
+.founder-wish-love>p:first-child{margin:0 0 14px;color:#d6cbaF;font:14px/1.6 Arial,sans-serif}
+.founder-wish-heart{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:154px;padding:12px 20px;border:1px solid rgba(224,169,177,.48);border-radius:999px;background:rgba(183,80,111,.1);color:#f0c3cd;font:600 12px/1 Arial,sans-serif;letter-spacing:1.4px;cursor:pointer;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+.founder-wish-heart span:first-child{font-size:23px;line-height:1}
+.founder-wish-heart[aria-pressed=true]{background:rgba(205,94,126,.23);border-color:#e5a0b1;box-shadow:0 0 22px rgba(205,94,126,.18)}
+.founder-wish-heart[aria-pressed=true] span:first-child{color:#ff8da8}
+.founder-wish-heart:active{transform:scale(.96)}
+.founder-wish-heart-thanks{margin:12px 0 0;color:#e5c7cf;font:italic 14px/1.5 'Cormorant Garamond',Georgia,serif}
+.founder-wish-heart-thanks[hidden]{display:none}
+
 .founder-wish-card button:focus-visible,.founder-wish-open:focus-visible{outline:2px solid #f4d58b;outline-offset:3px}
 @media(max-width:480px){.founder-wish-card{padding:30px 22px 24px}.founder-wish-message{font-size:14px;line-height:1.75}.founder-wish-open{padding:14px 18px;font-size:11px;letter-spacing:1.7px}}
 @media(prefers-reduced-motion:reduce){.founder-wish-modal,.founder-wish-open{transition:none}}
@@ -1230,6 +1241,14 @@ WISHES ACROSS OUR UNIVERSES
       <p>My wish is that the year ahead brings you reasons to smile, courage when life feels difficult, people who make you feel loved, and the chance to see at least one of your dreams come true.</p>
       <p>May you never lose hope in the dark, and may you always remember that even the smallest light can make a difference.</p>
       <p class="founder-wish-signoff">With hope and warm wishes,<br><span>The Founder</span></p>
+    </div>
+    <div class="founder-wish-divider" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</div>
+    <div class="founder-wish-love">
+      <p>If you love this idea, leave a little heart for the creator. ❤️</p>
+      <button type="button" class="founder-wish-heart" id="founderWishHeart" aria-pressed="false">
+        <span aria-hidden="true">♡</span> <span class="founder-wish-heart-label">SEND A HEART</span>
+      </button>
+      <p class="founder-wish-heart-thanks" id="founderWishHeartThanks" aria-live="polite" hidden>Thank you for sharing a little love. ❤️</p>
     </div>
     <div class="founder-wish-end" aria-hidden="true">✦</div>
   </section>
@@ -2606,6 +2625,17 @@ document.getElementById("wishModal").addEventListener("click", e => {
     modal.setAttribute("aria-hidden","true");
     document.body.style.overflow="";
     if(previousFocus&&previousFocus.focus)previousFocus.focus();
+  }
+  const heartButton=document.getElementById("founderWishHeart");
+  const heartThanks=document.getElementById("founderWishHeartThanks");
+  if(heartButton&&heartThanks){
+    heartButton.addEventListener("click",()=>{
+      const liked=heartButton.getAttribute("aria-pressed")==="true";
+      heartButton.setAttribute("aria-pressed",String(!liked));
+      heartButton.querySelector("span:first-child").textContent=liked?"♡":"♥";
+      heartButton.querySelector(".founder-wish-heart-label").textContent=liked?"SEND A HEART":"HEART SENT";
+      heartThanks.hidden=liked;
+    });
   }
   openButton.addEventListener("click",open);
   closeButton.addEventListener("click",close);
