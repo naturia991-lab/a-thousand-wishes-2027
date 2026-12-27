@@ -259,7 +259,9 @@ function applyLanguage(lang){
  try{localStorage.setItem(KEY,current)}catch(e){}
 }
 function init(){
- const isHomePage=location.pathname.endsWith("/") || location.pathname.endsWith("/index.html");
+ const pathParts=location.pathname.split("/").filter(Boolean);
+ const lastPathPart=pathParts.length?pathParts[pathParts.length-1]:"";
+ const isHomePage=lastPathPart==="index.html" || lastPathPart==="a-thousand-wishes-2027" || pathParts.length===0;
  if(isHomePage){
   const pickerWrap=document.createElement("div");
   pickerWrap.id="athwLanguagePicker";
