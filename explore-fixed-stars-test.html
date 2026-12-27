@@ -989,16 +989,42 @@ function draw(){
     ctx.fillStyle="rgba(210,220,255,"+Math.max(.1,glow)+")";
     ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
   });
+  // Keep every wish at its permanent world coordinate. At the current
+  // zoom, combine stars that would visually collide into one cluster marker.
+  // Zooming in naturally separates the underlying stars again.
+  const cellSize=22;
+  const groups=new Map();
   stars.forEach(s=>{
     s.alpha=Math.min(1,s.alpha+.025);
     const p={x:s.x*viewScale+viewX,y:s.y*viewScale+viewY};
-    if(p.x < -20 || p.x > innerWidth+20 || p.y < -20 || p.y > innerHeight+20)return;
-    const pulse=Math.sin(now/900+s.phase),r=Math.max(.8,s.baseR*(.94+.06*pulse)*viewScale);
-    ctx.save();ctx.globalAlpha=s.alpha*(.78+.22*pulse);ctx.translate(p.x,p.y);
-    ctx.shadowBlur=Math.min(22,4+viewScale*1.7);ctx.shadowColor="#ffd76a";ctx.fillStyle="#fff0bd";
-    ctx.beginPath();ctx.moveTo(0,-r*2.7);ctx.lineTo(r*.35,-r*.35);ctx.lineTo(r*2.7,0);
-    ctx.lineTo(r*.35,r*.35);ctx.lineTo(0,r*2.7);ctx.lineTo(-r*.35,r*.35);
-    ctx.lineTo(-r*2.7,0);ctx.lineTo(-r*.35,-r*.35);ctx.closePath();ctx.fill();ctx.restore();
+    if(p.x < -cellSize || p.x > innerWidth+cellSize || p.y < -cellSize || p.y > innerHeight+cellSize)return;
+    const key=Math.floor(p.x/cellSize)+":"+Math.floor(p.y/cellSize);
+    if(!groups.has(key))groups.set(key,{items:[],x:0,y:0,alpha:0,phase:0});
+    const g=groups.get(key);g.items.push(s);g.x+=p.x;g.y+=p.y;g.alpha+=s.alpha;g.phase+=s.phase;
+  });
+  groups.forEach(g=>{
+    const count=g.items.length,x=g.x/count,y=g.y/count;
+    const pulse=Math.sin(now/900+g.phase/count);
+    ctx.save();
+    ctx.globalAlpha=(g.alpha/count)*(.78+.22*pulse);
+    ctx.translate(x,y);
+    ctx.shadowBlur=Math.min(22,4+viewScale*1.7);
+    ctx.shadowColor="#ffd76a";
+    if(count===1){
+      const r=Math.max(.8,g.items[0].baseR*(.94+.06*pulse)*viewScale);
+      ctx.fillStyle="#fff0bd";
+      ctx.beginPath();ctx.moveTo(0,-r*2.7);ctx.lineTo(r*.35,-r*.35);ctx.lineTo(r*2.7,0);
+      ctx.lineTo(r*.35,r*.35);ctx.lineTo(0,r*2.7);ctx.lineTo(-r*.35,r*.35);
+      ctx.lineTo(-r*2.7,0);ctx.lineTo(-r*.35,-r*.35);ctx.closePath();ctx.fill();
+    }else{
+      const r=Math.min(9,4+Math.log2(count)*1.5);
+      ctx.fillStyle="#f4d58b";
+      ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();
+      ctx.shadowBlur=0;ctx.fillStyle="#17152f";
+      ctx.font="bold 9px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText(count>99?"99+":String(count),0,.5);
+    }
+    ctx.restore();
   });
   requestAnimationFrame(draw);
 }
@@ -1034,9 +1060,12 @@ canvas.addEventListener("pointermove",e=>{
 function openNearestStar(sx,sy){
   if(document.getElementById("modal").classList.contains("show")||
      document.getElementById("launchMessage").classList.contains("show"))return;
-  const p=worldPoint(sx,sy);let nearest=null,shortest=Math.max(15,22/viewScale);
-  stars.forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<shortest){shortest=d;nearest=s;}});
+  const p=worldPoint(sx,sy);let nearest=null,shortest=Math.max(15,22/viewScale),nearby=0;
+  stars.forEach(s=>{const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<shortest){shortest=d;nearest=s;}if(d<Math.max(12,22/viewScale))nearby++;});
   if(!nearest)return;
+  // A crowded marker is a cluster, not a pile of selectable overlapping stars.
+  // Zoom toward it so individual fixed-position stars become accessible.
+  if(nearby>1){setZoom(Math.min(MAX_ZOOM,viewScale*2),sx,sy);return;}
   if(!isUniverseUnlocked()){document.getElementById("launchMessage").classList.add("show");return;}
   selectedWish=nearest.wish;
   if(!selectedWish.text){document.getElementById("status").textContent="Please wait while the wish is loading.";loadWishes();return;}
