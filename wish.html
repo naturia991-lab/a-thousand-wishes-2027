@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#050817">
+<title>Make a Wish | A Thousand Wishes 2027</title>
+<meta name="description" content="Leave a little hope in the universe. Your wish will become a star.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif}
+body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 16px;color:#f2e6c9;background:radial-gradient(ellipse at 50% 38%,#20203d 0%,#0b1022 48%,#050817 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#f5dfa7 98%,transparent),radial-gradient(1.5px 1.5px at 78% 22%,#e7d6ac 98%,transparent),radial-gradient(1px 1px at 28% 76%,#d8c6a1 98%,transparent),radial-gradient(1.5px 1.5px at 88% 82%,#f5dfa7 98%,transparent),radial-gradient(1px 1px at 56% 9%,#e7d6ac 98%,transparent);background-size:230px 210px;opacity:.7}
+main{position:relative;width:min(100%,460px);z-index:1}
+.brand{text-align:center;color:#a9a8bb;font-size:10px;letter-spacing:4px;margin:0 0 18px;text-transform:uppercase}
+.card{position:relative;padding:34px 25px 28px;border:1px solid #c8ad7455;border-radius:22px;background:linear-gradient(155deg,#171b32f2,#10152af5);box-shadow:0 20px 80px #0009,0 0 35px #d9bd8210;text-align:center}
+.symbol{color:#f1dba8;font:42px 'Cormorant Garamond',serif;text-shadow:0 0 20px #e5c77c88;margin-bottom:8px}
+h1{font:500 38px/1.05 'Cormorant Garamond',serif;color:#ead5a5;margin:0 0 10px}
+.intro{font:16px/1.65 'Cormorant Garamond',serif;color:#c6c1d1;margin:0 auto 22px;max-width:340px}
+input,textarea{display:block;width:100%;margin-top:12px;padding:15px;background:#080d1c;border:1px solid #ffffff30;color:#fff;font:14px 'DM Sans',sans-serif;border-radius:5px;outline:none}
+input:focus,textarea:focus{border-color:#d9bd82}
+textarea{height:132px;resize:vertical}
+#message{min-height:22px;margin-top:9px;text-align:left;color:#e6cc91;font-size:12px;line-height:1.5}
+button,.back{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border:1px solid #d9bd82;border-radius:999px;font:600 11px 'DM Sans',sans-serif;letter-spacing:1px;text-decoration:none;cursor:pointer}
+.primary{width:100%;color:#171526;background:linear-gradient(120deg,#c9a45f,#f4dfa8);box-shadow:0 0 22px #d9bd8233}
+.primary:disabled{opacity:.65;cursor:wait}
+.secondary{color:#ead5a5;background:transparent}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions>*{flex:1}
+.note{font-size:11px;line-height:1.6;color:#9294aa;margin:18px 0 0}
+#success{display:none}
+#success h2{font:500 34px/1.1 'Cormorant Garamond',serif;color:#ead5a5;margin:8px 0}
+#success p{font:17px/1.6 'Cormorant Garamond',serif;color:#c6c1d1}
+.back{margin:18px auto 0;color:#ead5a5;background:#10172b;border-color:#8b7449;min-height:40px;padding:9px 23px}
+@media(max-width:380px){.card{padding:27px 18px 23px}h1{font-size:34px}.intro{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">A Thousand Wishes 2027</p>
+  <section class="card" aria-labelledby="pageTitle">
+    <div id="formView">
+      <div class="symbol" aria-hidden="true">✧</div>
+      <h1 id="pageTitle">Make a Wish</h1>
+      <p class="intro">Leave a little hope in the universe. Your wish will become a star.</p>
+      <form id="wishForm">
+        <input id="visitorName" type="text" maxlength="35" aria-label="Your name (optional)" placeholder="Your name (optional)" autocomplete="name">
+        <textarea id="wishText" maxlength="240" aria-label="Your wish for 2027" placeholder="Write your wish for 2027..." required></textarea>
+        <div id="message" role="status" aria-live="polite"></div>
+        <button class="primary" id="submitButton" type="submit">RELEASE MY WISH ✦</button>
+      </form>
+      <p class="note">Your wish will be kept private until the New Year reveal.</p>
+    </div>
+    <div id="success" role="status" aria-live="polite">
+      <div class="symbol" aria-hidden="true">✧</div>
+      <h2>Your wish is safe</h2>
+      <p>A little light has been added to the universe.</p>
+      <p>Your wish has been received. It will join the stars when the universe opens.</p>
+      <p>See you on 1 January 2027 ✨</p>
+    </div>
+  </section>
+  <div style="text-align:center"><a class="back" href="explore.html">← BACK TO THE STARS</a></div>
+</main>
+<script>
+"use strict";
+const SUPABASE_URL = "https://oafvebluabzpctgklwiu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+const form = document.getElementById("wishForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitButton");
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  const wish = document.getElementById("wishText").value.trim();
+  const name = document.getElementById("visitorName").value.trim() || "Anonymous";
+  if (!wish) { message.textContent = "Please write your wish first."; return; }
+  if (wish.length > 240 || name.length > 35) { message.textContent = "Your wish or name is too long."; return; }
+  button.disabled = true;
+  button.textContent = "SENDING...";
+  message.textContent = "";
+  try {
+    const response = await fetch(SUPABASE_URL.replace(/\/+$/, "") + "/functions/v1/secure-submit", {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "community", name: name, wish: wish })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Submission failed (" + response.status + ").");
+    document.getElementById("formView").style.display = "none";
+    document.getElementById("success").style.display = "block";
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Could not save your wish: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "RELEASE MY WISH ✦";
+  }
+});
+</script>
+</body>
+</html>
