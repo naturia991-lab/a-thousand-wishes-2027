@@ -83,7 +83,8 @@ if(isPersonalPage){
  trigger.style.setProperty("z-index","2147482000","important");
  trigger.style.setProperty("transform","none","important");
  trigger.style.setProperty("margin","0","important");
- document.documentElement.appendChild(trigger);
+ trigger.style.setProperty("display","grid","important");
+ document.body.appendChild(trigger);
 }else if(nav){nav.appendChild(trigger);nav.style.gap="10px";nav.style.paddingRight="7%";}
 else{trigger.style.position="fixed";trigger.style.top="17px";trigger.style.right="17px";trigger.style.zIndex="100";document.body.appendChild(trigger);}
 trigger.addEventListener("click",open);render();
