@@ -5,11 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://naturia991-lab.github.io/a-thousand-wishes-2027/">
-<link rel="alternate" hreflang="en" href="https://naturia991-lab.github.io/a-thousand-wishes-2027/">
-<link rel="alternate" hreflang="si" href="https://naturia991-lab.github.io/a-thousand-wishes-2027/si/">
-<link rel="alternate" hreflang="ta" href="https://naturia991-lab.github.io/a-thousand-wishes-2027/ta/">
-<link rel="alternate" hreflang="es" href="https://naturia991-lab.github.io/a-thousand-wishes-2027/es/">
-<link rel="alternate" hreflang="x-default" href="https://naturia991-lab.github.io/a-thousand-wishes-2027/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 
 <meta property="og:type" content="website">
@@ -98,41 +93,6 @@ nav {
   font-size: 12px;
   letter-spacing: 3px;
   color: #c9c2b4;
-}
-
-.home-nav-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.language-select-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #aaaec1;
-  font: 9px 'DM Sans', sans-serif;
-  letter-spacing: 1.2px;
-}
-.language-select {
-  max-width: 112px;
-  padding: 7px 22px 7px 9px;
-  border: 1px solid rgba(217,189,130,.42);
-  border-radius: 999px;
-  background: rgba(12,18,39,.88);
-  color: #e8d6a8;
-  font: 11px 'DM Sans', sans-serif;
-  letter-spacing: .2px;
-  outline: none;
-}
-.language-select:focus-visible {
-  border-color: #e8d09b;
-  box-shadow: 0 0 0 2px rgba(232,208,155,.18);
-}
-@media (max-width: 480px) {
-  nav { padding: 18px 5%; letter-spacing: 1.5px; }
-  .home-nav-right { gap: 8px; }
-  .language-select-label { display: none; }
-  .language-select { max-width: 96px; }
 }
 
 .brand {
@@ -1081,17 +1041,8 @@ textarea {
     <div class="brand">✦ A THOUSAND WISHES</div>
     <div class="home-nav-right">
       <span>2027</span>
-      <label class="language-select-wrap">
-        <span class="language-select-label">LANGUAGE</span>
-        <select class="language-select" aria-label="Choose website language" onchange="if(this.value) window.location.href=this.value">
-          <option value="?lang=en">English</option>
-          <option value="?lang=si">සිංහල</option>
-          <option value="?lang=ta">தமிழ்</option>
-          <option value="?lang=es">Español</option>
-        </select>
-      </label>
     </div>
-  </nav>
+ </nav>
 
   <div class="new-year-countdown" id="newYearCountdown" role="timer" aria-live="off" aria-label="Countdown to New Year 2027 in Sri Lanka time">
     <div class="new-year-countdown-label">✦ COUNTDOWN TO 2027 ✦</div>
@@ -2540,111 +2491,7 @@ document.getElementById("wishModal").addEventListener("click", e => {
 </script>
 
 
-<script id="homepageTranslations">
-(function () {
-  "use strict";
-  const params = new URLSearchParams(window.location.search);
-  const lang = ["en", "si", "ta", "es"].includes(params.get("lang")) ? params.get("lang") : "en";
-  const translations = {
-    si: {
-      "LANGUAGE":"භාෂාව","COUNTDOWN TO 2027":"2027 දක්වා ගණන් කිරීම","Days":"දින","Hours":"පැය","Minutes":"මිනිත්තු","Seconds":"තත්පර",
-      "A new year · A new beginning":"අලුත් අවුරුද්දක් · අලුත් ආරම්භයක්","A Thousand":"දහසක්","Wishes":"පැතුම්",
-      "Every star holds a wish. Every wish begins a new story. Let us fill the night sky with hopes, dreams and beautiful beginnings.":"සෑම තරුවකම පැතුමක් ඇත. සෑම පැතුමකින්ම අලුත් කතාවක් ඇරඹේ. බලාපොරොත්තු, සිහින සහ සුන්දර ආරම්භයන්ගෙන් රාත්‍රී අහස පුරවමු.",
-      "MAKE A WISH ✦":"පැතුමක් එක් කරන්න ✦","CREATE YOUR UNIVERSE ✨":"ඔබේ විශ්වය සාදන්න ✨","EXPLORE THE STARS 🌟":"තරු ගවේෂණය කරන්න 🌟","DISCOVER A RANDOM WISH":"අහඹු පැතුමක් සොයාගන්න",
-      "✧   TAP A STAR TO DISCOVER A WISH   ✧":"✧   පැතුමක් සොයාගැනීමට තරුවක් ස්පර්ශ කරන්න   ✧","TRY AGAIN":"නැවත උත්සාහ කරන්න",
-      "A COMMUNITY OF DREAMERS":"සිහින දකින්නන්ගේ ප්‍රජාව","A Growing Universe":"වර්ධනය වන විශ්වයක්",
-      "Every wish adds a little light. Every dream becomes part of something beautiful. Together, our universes keep growing.":"සෑම පැතුමක්ම කුඩා ආලෝකයක් එක් කරයි. සෑම සිහිනයක්ම සුන්දර දෙයක කොටසක් වේ. එක්ව අපගේ විශ්වයන් වර්ධනය වේ.",
-      "WISHES ACROSS OUR UNIVERSES":"අපගේ විශ්වයන් පුරා ඇති පැතුම්","A thousand beautiful beginnings. An endless universe of possibilities.":"සුන්දර ආරම්භයන් දහසක්. නිමක් නැති හැකියාවන්ගෙන් පිරි විශ්වයක්.",
-      "Gathering wishes from across our universes...":"අපගේ විශ්වයන්ගෙන් පැතුම් එකතු කරමින්...","MADE OF DREAMS · WELCOMING 2027":"සිහිනවලින් නිමවූ · 2027 පිළිගනිමු",
-      "HAPPY NEW YEAR":"සුබ නව වසරක්","One universe of wishes. Thousands of beautiful beginnings. Let your dreams find their stars.":"පැතුම්වලින් පිරි එක් විශ්වයක්. සුන්දර ආරම්භයන් දහසක්. ඔබේ සිහිනවලට තරු සොයාගැනීමට ඉඩ දෙන්න.",
-      "ENTER THE UNIVERSE ✦":"විශ්වයට පිවිසෙන්න ✦","Make a wish":"පැතුමක් එක් කරන්න","Leave a little hope in the universe. Your wish will become a star.":"විශ්වයට පුංචි බලාපොරොත්තුවක් එක් කරන්න. ඔබේ පැතුම තරුවක් බවට පත්වේ.",
-      "Your name (optional)":"ඔබේ නම (අත්‍යවශ්‍ය නොවේ)","Your wish for 2027":"2027 සඳහා ඔබේ පැතුම","Write your wish for 2027...":"2027 සඳහා ඔබේ පැතුම ලියන්න...",
-      "RELEASE MY WISH ✦":"මගේ පැතුම මුදාහරින්න ✦","CLOSE":"වසන්න","BACK TO THE SKY":"අහසට ආපසු","DISCOVER ANOTHER WISH":"තවත් පැතුමක් සොයාගන්න",
-      "Please write your wish first.":"කරුණාකර පළමුව ඔබේ පැතුම ලියන්න.","Your wish or name is too long.":"ඔබේ පැතුම හෝ නම දිග වැඩියි.",
-      "SENDING...":"යවමින්...","Your wish is safe":"ඔබේ පැතුම සුරක්ෂිතයි","A little light has been added to the universe.":"විශ්වයට කුඩා ආලෝකයක් එක් කර ඇත.",
-      "Your wish has been received. It will join the stars when the universe opens.":"ඔබේ පැතුම ලැබී ඇත. විශ්වය විවෘත වූ විට එය තරු අතරට එක් වේ.",
-      "See you on 1 January 2027 ✨":"2027 ජනවාරි 1 දා හමුවෙමු ✨"
-    },
-    ta: {
-      "LANGUAGE":"மொழி","COUNTDOWN TO 2027":"2027-க்கான கவுண்ட்டவுன்","Days":"நாட்கள்","Hours":"மணி","Minutes":"நிமிடங்கள்","Seconds":"விநாடிகள்",
-      "A new year · A new beginning":"புதிய ஆண்டு · புதிய தொடக்கம்","A Thousand":"ஆயிரம்","Wishes":"விருப்பங்கள்",
-      "Every star holds a wish. Every wish begins a new story. Let us fill the night sky with hopes, dreams and beautiful beginnings.":"ஒவ்வொரு நட்சத்திரத்திலும் ஒரு விருப்பம் உள்ளது. ஒவ்வொரு விருப்பமும் ஒரு புதிய கதையைத் தொடங்குகிறது. நம்பிக்கைகள், கனவுகள், அழகான தொடக்கங்களால் இரவு வானத்தை நிரப்புவோம்.",
-      "MAKE A WISH ✦":"ஒரு விருப்பத்தைச் சேர்க்கவும் ✦","CREATE YOUR UNIVERSE ✨":"உங்கள் பிரபஞ்சத்தை உருவாக்குங்கள் ✨","EXPLORE THE STARS 🌟":"நட்சத்திரங்களை ஆராயுங்கள் 🌟","DISCOVER A RANDOM WISH":"சீரற்ற விருப்பத்தைக் கண்டறியுங்கள்",
-      "✧   TAP A STAR TO DISCOVER A WISH   ✧":"✧   ஒரு விருப்பத்தைக் காண நட்சத்திரத்தைத் தொடுங்கள்   ✧","TRY AGAIN":"மீண்டும் முயற்சிக்கவும்",
-      "A COMMUNITY OF DREAMERS":"கனவு காண்போரின் சமூகம்","A Growing Universe":"வளரும் பிரபஞ்சம்",
-      "Every wish adds a little light. Every dream becomes part of something beautiful. Together, our universes keep growing.":"ஒவ்வொரு விருப்பமும் சிறிது ஒளியைச் சேர்க்கிறது. ஒவ்வொரு கனவும் அழகான ஒன்றின் பகுதியாகிறது. ஒன்றாக நமது பிரபஞ்சங்கள் வளர்கின்றன.",
-      "WISHES ACROSS OUR UNIVERSES":"நமது பிரபஞ்சங்களில் உள்ள விருப்பங்கள்","A thousand beautiful beginnings. An endless universe of possibilities.":"ஆயிரம் அழகான தொடக்கங்கள். முடிவில்லா சாத்தியங்கள் கொண்ட பிரபஞ்சம்.",
-      "Gathering wishes from across our universes...":"நமது பிரபஞ்சங்களிலிருந்து விருப்பங்கள் சேகரிக்கப்படுகின்றன...","MADE OF DREAMS · WELCOMING 2027":"கனவுகளால் உருவாக்கப்பட்டது · 2027-ஐ வரவேற்கிறோம்",
-      "HAPPY NEW YEAR":"புத்தாண்டு வாழ்த்துகள்","One universe of wishes. Thousands of beautiful beginnings. Let your dreams find their stars.":"விருப்பங்களின் ஒரு பிரபஞ்சம். ஆயிரம் அழகான தொடக்கங்கள். உங்கள் கனவுகள் தங்கள் நட்சத்திரங்களைக் கண்டடையட்டும்.",
-      "ENTER THE UNIVERSE ✦":"பிரபஞ்சத்திற்குள் நுழையுங்கள் ✦","Make a wish":"ஒரு விருப்பத்தைச் சேர்க்கவும்","Leave a little hope in the universe. Your wish will become a star.":"பிரபஞ்சத்தில் சிறிது நம்பிக்கையைச் சேருங்கள். உங்கள் விருப்பம் ஒரு நட்சத்திரமாக மாறும்.",
-      "Your name (optional)":"உங்கள் பெயர் (விருப்பத்திற்குரியது)","Your wish for 2027":"2027-க்கான உங்கள் விருப்பம்","Write your wish for 2027...":"2027-க்கான உங்கள் விருப்பத்தை எழுதுங்கள்...",
-      "RELEASE MY WISH ✦":"எனது விருப்பத்தை அனுப்புங்கள் ✦","CLOSE":"மூடுக","BACK TO THE SKY":"வானத்திற்குத் திரும்பு","DISCOVER ANOTHER WISH":"மற்றொரு விருப்பத்தைக் கண்டறியுங்கள்",
-      "Please write your wish first.":"முதலில் உங்கள் விருப்பத்தை எழுதுங்கள்.","Your wish or name is too long.":"உங்கள் விருப்பம் அல்லது பெயர் மிக நீளமாக உள்ளது.",
-      "SENDING...":"அனுப்பப்படுகிறது...","Your wish is safe":"உங்கள் விருப்பம் பாதுகாப்பாக உள்ளது","A little light has been added to the universe.":"பிரபஞ்சத்தில் சிறிது ஒளி சேர்க்கப்பட்டுள்ளது.",
-      "Your wish has been received. It will join the stars when the universe opens.":"உங்கள் விருப்பம் பெறப்பட்டது. பிரபஞ்சம் திறக்கும்போது அது நட்சத்திரங்களுடன் சேரும்.",
-      "See you on 1 January 2027 ✨":"2027 ஜனவரி 1 அன்று சந்திப்போம் ✨"
-    },
-    es: {
-      "LANGUAGE":"IDIOMA","COUNTDOWN TO 2027":"CUENTA ATRÁS PARA 2027","Days":"Días","Hours":"Horas","Minutes":"Minutos","Seconds":"Segundos",
-      "A new year · A new beginning":"Un año nuevo · Un nuevo comienzo","A Thousand":"Mil","Wishes":"Deseos",
-      "Every star holds a wish. Every wish begins a new story. Let us fill the night sky with hopes, dreams and beautiful beginnings.":"Cada estrella guarda un deseo. Cada deseo inicia una nueva historia. Llenemos el cielo nocturno de esperanzas, sueños y comienzos hermosos.",
-      "MAKE A WISH ✦":"PIDE UN DESEO ✦","CREATE YOUR UNIVERSE ✨":"CREA TU UNIVERSO ✨","EXPLORE THE STARS 🌟":"EXPLORA LAS ESTRELLAS 🌟","DISCOVER A RANDOM WISH":"DESCUBRE UN DESEO AL AZAR",
-      "✧   TAP A STAR TO DISCOVER A WISH   ✧":"✧   TOCA UNA ESTRELLA PARA DESCUBRIR UN DESEO   ✧","TRY AGAIN":"INTENTAR DE NUEVO",
-      "A COMMUNITY OF DREAMERS":"UNA COMUNIDAD DE SOÑADORES","A Growing Universe":"Un universo en crecimiento",
-      "Every wish adds a little light. Every dream becomes part of something beautiful. Together, our universes keep growing.":"Cada deseo añade un poco de luz. Cada sueño forma parte de algo hermoso. Juntos, nuestros universos siguen creciendo.",
-      "WISHES ACROSS OUR UNIVERSES":"DESEOS EN NUESTROS UNIVERSOS","A thousand beautiful beginnings. An endless universe of possibilities.":"Mil comienzos hermosos. Un universo infinito de posibilidades.",
-      "Gathering wishes from across our universes...":"Reuniendo deseos de todos nuestros universos...","MADE OF DREAMS · WELCOMING 2027":"HECHO DE SUEÑOS · RECIBIENDO 2027",
-      "HAPPY NEW YEAR":"FELIZ AÑO NUEVO","One universe of wishes. Thousands of beautiful beginnings. Let your dreams find their stars.":"Un universo de deseos. Miles de comienzos hermosos. Deja que tus sueños encuentren sus estrellas.",
-      "ENTER THE UNIVERSE ✦":"ENTRA EN EL UNIVERSO ✦","Make a wish":"Pide un deseo","Leave a little hope in the universe. Your wish will become a star.":"Deja un poco de esperanza en el universo. Tu deseo se convertirá en una estrella.",
-      "Your name (optional)":"Tu nombre (opcional)","Your wish for 2027":"Tu deseo para 2027","Write your wish for 2027...":"Escribe tu deseo para 2027...",
-      "RELEASE MY WISH ✦":"ENVIAR MI DESEO ✦","CLOSE":"CERRAR","BACK TO THE SKY":"VOLVER AL CIELO","DISCOVER ANOTHER WISH":"DESCUBRIR OTRO DESEO",
-      "Please write your wish first.":"Escribe tu deseo primero.","Your wish or name is too long.":"Tu deseo o tu nombre es demasiado largo.",
-      "SENDING...":"ENVIANDO...","Your wish is safe":"Tu deseo está a salvo","A little light has been added to the universe.":"Se ha añadido una pequeña luz al universo.",
-      "Your wish has been received. It will join the stars when the universe opens.":"Hemos recibido tu deseo. Se unirá a las estrellas cuando se abra el universo.",
-      "See you on 1 January 2027 ✨":"¡Nos vemos el 1 de enero de 2027! ✨"
-    }
-  };
-  const dictionary = translations[lang] || {};
-  document.documentElement.lang = lang;
-  const selector = document.querySelector(".language-select");
-  if (selector) selector.value = "?lang=" + lang;
-  function translateTree(root) {
-    if (!dictionary || !Object.keys(dictionary).length) return;
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      const original = node.nodeValue.trim();
-      if (dictionary[original]) {
-        const leading = node.nodeValue.match(/^\s*/)[0];
-        const trailing = node.nodeValue.match(/\s*$/)[0];
-        node.nodeValue = leading + dictionary[original] + trailing;
-      }
-    }
-    root.querySelectorAll("[placeholder],[aria-label]").forEach(el => {
-      ["placeholder","aria-label"].forEach(attr => {
-        const value = el.getAttribute(attr);
-        if (dictionary[value]) el.setAttribute(attr, dictionary[value]);
-      });
-    });
-  }
-  translateTree(document.body);
-  if (lang !== "en" && "MutationObserver" in window) {
-    const observer = new MutationObserver(records => {
-      records.forEach(record => {
-        record.addedNodes.forEach(node => {
-          if (node.nodeType === Node.TEXT_NODE && dictionary[node.nodeValue.trim()]) {
-            node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), dictionary[node.nodeValue.trim()]);
-          } else if (node.nodeType === Node.ELEMENT_NODE) translateTree(node);
-        });
-        if (record.type === "characterData" && dictionary[record.target.nodeValue.trim()]) {
-          record.target.nodeValue = dictionary[record.target.nodeValue.trim()];
-        }
-      });
-    });
-    observer.observe(document.body, {subtree:true, childList:true, characterData:true});
-  }
-})();
-</script>
+
 
 </body>
 </html>
