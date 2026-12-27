@@ -1374,8 +1374,17 @@ const homepageAction = new URLSearchParams(window.location.search);
 if (homepageAction.get("openCreateUniverse") === "1") {
   openPersonalUniverse();
 } else if (homepageAction.get("openWish") === "1") {
-  enterUniverse();
-  openWish();
+  // Wait until the homepage UI is fully ready, then perform the exact
+  // same actions as tapping its own MAKE A WISH button.
+  const launchHomepageWishForm = () => {
+    enterUniverse();
+    openWish();
+  };
+  if (document.readyState === "complete") {
+    launchHomepageWishForm();
+  } else {
+    window.addEventListener("load", launchHomepageWishForm, { once: true });
+  }
 }
 
 /* CHECK WHEN THE HOMEPAGE LOADS */
