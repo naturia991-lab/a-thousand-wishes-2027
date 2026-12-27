@@ -1181,6 +1181,15 @@ const skyCanvas=document.getElementById("sky");
 const skyContext=skyCanvas.getContext("2d");
 let backgroundStars=[];
 
+function drawSky(){
+ skyContext.clearRect(0,0,innerWidth,innerHeight);
+ backgroundStars.forEach(s=>{
+  skyContext.beginPath();
+  skyContext.arc(s.x,s.y,s.r,0,Math.PI*2);
+  skyContext.fillStyle="rgba(245,220,165,"+s.opacity+")";
+  skyContext.fill();
+ });
+}
 function resizeSky(){
  const dpr=Math.min(window.devicePixelRatio||1,2);
  skyCanvas.width=innerWidth*dpr;
@@ -1190,23 +1199,12 @@ function resizeSky(){
   x:Math.random()*innerWidth,
   y:Math.random()*innerHeight,
   r:Math.random()*1.2+.3,
-  phase:Math.random()*6
+  opacity:.25+.55*Math.random()
  }));
-}
-function drawSky(){
- skyContext.clearRect(0,0,innerWidth,innerHeight);
- backgroundStars.forEach(s=>{
-  const opacity=.25+.55*(.5+.5*Math.sin(Date.now()/1100+s.phase));
-  skyContext.beginPath();
-  skyContext.arc(s.x,s.y,s.r,0,Math.PI*2);
-  skyContext.fillStyle="rgba(245,220,165,"+opacity+")";
-  skyContext.fill();
- });
- requestAnimationFrame(drawSky);
+ drawSky();
 }
 resizeSky();
 window.addEventListener("resize",resizeSky);
-drawSky();
 
 /* CREATE PERSONAL UNIVERSE */
 async function createUniverse(){
