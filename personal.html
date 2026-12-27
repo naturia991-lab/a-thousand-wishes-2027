@@ -1419,6 +1419,13 @@ async function loadOwnerWishes(){
   document.getElementById("ownerMessage").textContent="Your universe is gathering its stars. Touch a star to discover when your wishes will be revealed.";
   document.getElementById("wishStats").textContent="YOUR WISHES WILL BE REVEALED ON 1 JANUARY 2027";
   createPersonalStars();
+  // Show the approved square poster as a preview, but never expose the
+  // personal star total before the real launch date.
+  try{await generatePersonalMilestonePoster(null);}
+  catch(posterError){
+   console.error("Personal milestone poster preview:",posterError);
+   hide("personalMilestonePosterSection");
+  }
   status.textContent="Touch a star to discover what's waiting.";
   return;
  }
@@ -1521,7 +1528,7 @@ wishesData.forEach((item, index) => {
 
 /* PRIVATE SQUARE PERSONAL UNIVERSE MILESTONE POSTER */
 async function generatePersonalMilestonePoster(wishTotal){
- if(!ownerToken||!wishesAreOpen()){
+ if(!ownerToken){
   hide("personalMilestonePosterSection");
   return null;
  }
@@ -1530,6 +1537,9 @@ async function generatePersonalMilestonePoster(wishTotal){
  const ctx=canvas.getContext("2d");
  const name=(document.getElementById("universeTitle").textContent||"Your Universe")
   .replace(/'s Universe$/,"").trim()||"My Universe";
+ // Use the actual Sri Lanka launch instant, not preview mode, as the
+ // reveal gate. A preview link must never expose the count early.
+ const revealCount=Date.now()>=new Date("2027-01-01T00:00:00+05:30").getTime();
  const count=String(Number(wishTotal)||0);
 
  canvas.width=1080;
@@ -1555,13 +1565,15 @@ async function generatePersonalMilestonePoster(wishTotal){
  ctx.shadowColor="#fff0a6";
  ctx.shadowBlur=7;
 
- let countSize=112;
- ctx.font="bold "+countSize+"px Georgia";
- while(ctx.measureText(count).width>245&&countSize>48){
-  countSize-=4;
+ if(revealCount&&wishTotal!==null&&wishTotal!==undefined){
+  let countSize=112;
   ctx.font="bold "+countSize+"px Georgia";
+  while(ctx.measureText(count).width>245&&countSize>48){
+   countSize-=4;
+   ctx.font="bold "+countSize+"px Georgia";
+  }
+  ctx.fillText(count,540,300,260);
  }
- ctx.fillText(count,540,300,260);
 
  ctx.font="italic 54px Georgia";
  ctx.shadowBlur=4;
