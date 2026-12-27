@@ -2090,33 +2090,68 @@ document.getElementById("wishModal").addEventListener("click", e => {
     return audio;
   }
 
-  function tone(ctx, frequency, start, duration, volume, endFrequency, wave){
-    const begin = ctx.currentTime + (start || 0);
+  function sparkle(ctx, frequency, start, duration, volume){
+    const begin = ctx.currentTime + start;
+    // Inharmonic, glassy partials create a tiny star-like shimmer rather than a plain beep.
+    [[1,1],[2.756,0.24],[5.404,0.075]].forEach(function(partial){
+      const oscillator = ctx.createOscillator();
+      const envelope = ctx.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency * partial[0], begin);
+      oscillator.frequency.exponentialRampToValueAtTime(frequency * partial[0] * 0.992, begin + duration);
+      envelope.gain.setValueAtTime(0.0001, begin);
+      envelope.gain.exponentialRampToValueAtTime(volume * partial[1], begin + 0.008);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
+      oscillator.connect(envelope);
+      envelope.connect(ctx.destination);
+      oscillator.start(begin);
+      oscillator.stop(begin + duration + 0.03);
+    });
+  }
+
+  function airySweep(ctx, start, duration, volume, fromFrequency, toFrequency){
+    const begin = ctx.currentTime + start;
+    const length = Math.max(1, Math.floor(ctx.sampleRate * duration));
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for(let i = 0; i < length; i++) samples[i] = (Math.random() * 2 - 1) * 0.7;
+
+    const source = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const envelope = ctx.createGain();
+    source.buffer = buffer;
+    filter.type = "lowpass";
+    filter.Q.setValueAtTime(0.45, begin);
+    filter.frequency.setValueAtTime(fromFrequency || 650, begin);
+    filter.frequency.exponentialRampToValueAtTime(toFrequency || 5200, begin + duration * 0.82);
+    envelope.gain.setValueAtTime(0.0001, begin);
+    envelope.gain.linearRampToValueAtTime(volume, begin + duration * 0.28);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
+    source.connect(filter);
+    filter.connect(envelope);
+    envelope.connect(ctx.destination);
+    source.start(begin);
+    source.stop(begin + duration + 0.02);
+  }
+
+  function warmGlow(ctx, frequency, start, duration, volume){
+    const begin = ctx.currentTime + start;
     const oscillator = ctx.createOscillator();
     const envelope = ctx.createGain();
-    oscillator.type = wave || "sine";
+    const filter = ctx.createBiquadFilter();
+    oscillator.type = "sine";
     oscillator.frequency.setValueAtTime(frequency, begin);
-    if(endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, begin + duration);
+    oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.5, begin + duration * 0.7);
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(900, begin);
     envelope.gain.setValueAtTime(0.0001, begin);
-    envelope.gain.exponentialRampToValueAtTime(volume || 0.16, begin + 0.012);
+    envelope.gain.linearRampToValueAtTime(volume, begin + duration * 0.25);
     envelope.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
-    oscillator.connect(envelope);
+    oscillator.connect(filter);
+    filter.connect(envelope);
     envelope.connect(ctx.destination);
     oscillator.start(begin);
-    oscillator.stop(begin + duration + 0.025);
-
-    // A quiet upper harmonic gives each note a soft, glass-bell character.
-    const overtone = ctx.createOscillator();
-    const overtoneGain = ctx.createGain();
-    overtone.type = "sine";
-    overtone.frequency.setValueAtTime(frequency * 2.01, begin);
-    overtoneGain.gain.setValueAtTime(0.0001, begin);
-    overtoneGain.gain.exponentialRampToValueAtTime((volume || 0.16) * 0.20, begin + 0.01);
-    overtoneGain.gain.exponentialRampToValueAtTime(0.0001, begin + duration * 0.72);
-    overtone.connect(overtoneGain);
-    overtoneGain.connect(ctx.destination);
-    overtone.start(begin);
-    overtone.stop(begin + duration * 0.72 + 0.025);
+    oscillator.stop(begin + duration + 0.03);
   }
 
   async function play(kind){
@@ -2127,28 +2162,36 @@ document.getElementById("wishModal").addEventListener("click", e => {
       if(ctx.state !== "running") return;
 
       if(kind === "transition"){
-        // A light, upward sparkle for opening and closing panels.
-        tone(ctx, 587.33, 0, 0.20, 0.13);
-        tone(ctx, 880, 0.075, 0.25, 0.11);
+        // A breath of stardust with two distant twinkles.
+        airySweep(ctx, 0, 0.34, 0.025, 900, 5600);
+        sparkle(ctx, 1760, 0.045, 0.34, 0.045);
+        sparkle(ctx, 2349, 0.13, 0.30, 0.026);
       } else if(kind === "wish"){
-        // Three rising star-like chimes for a successfully sent wish.
-        tone(ctx, 523.25, 0, 0.25, 0.16);
-        tone(ctx, 659.25, 0.13, 0.28, 0.15);
-        tone(ctx, 783.99, 0.27, 0.42, 0.14);
-        tone(ctx, 1046.5, 0.34, 0.48, 0.075);
+        // A wish travels upward through a soft cosmic shimmer and leaves a trail of stars.
+        airySweep(ctx, 0, 0.72, 0.042, 520, 6800);
+        warmGlow(ctx, 220, 0, 0.66, 0.026);
+        sparkle(ctx, 1318.5, 0.13, 0.48, 0.052);
+        sparkle(ctx, 1760, 0.31, 0.54, 0.046);
+        sparkle(ctx, 2093, 0.48, 0.68, 0.035);
+        sparkle(ctx, 2637, 0.60, 0.76, 0.022);
       } else if(kind === "light"){
-        // A tiny, bright shimmer when someone sends appreciation.
-        tone(ctx, 783.99, 0, 0.20, 0.15);
-        tone(ctx, 1174.66, 0.10, 0.30, 0.11);
+        // A delicate cluster of tiny stars, like a distant constellation lighting up.
+        airySweep(ctx, 0, 0.25, 0.018, 1500, 6200);
+        sparkle(ctx, 1976, 0, 0.28, 0.048);
+        sparkle(ctx, 2637, 0.09, 0.34, 0.038);
+        sparkle(ctx, 3136, 0.17, 0.42, 0.024);
       } else if(kind === "universe"){
-        // A warmer, more magical rising sequence for a new universe.
-        tone(ctx, 392, 0, 0.30, 0.15);
-        tone(ctx, 587.33, 0.15, 0.34, 0.15);
-        tone(ctx, 783.99, 0.30, 0.40, 0.14);
-        tone(ctx, 1174.66, 0.42, 0.55, 0.075);
+        // A warm, spacious reveal: a gentle cosmic swell followed by a field of twinkling stars.
+        airySweep(ctx, 0, 1.05, 0.052, 260, 5600);
+        warmGlow(ctx, 196, 0, 0.95, 0.032);
+        warmGlow(ctx, 293.66, 0.10, 0.82, 0.022);
+        sparkle(ctx, 1046.5, 0.22, 0.62, 0.052);
+        sparkle(ctx, 1568, 0.39, 0.70, 0.047);
+        sparkle(ctx, 2093, 0.57, 0.82, 0.037);
+        sparkle(ctx, 2637, 0.73, 0.90, 0.025);
       } else {
-        // Quiet, rounded tap rather than a harsh digital click.
-        tone(ctx, 740, 0, 0.075, 0.13, 560);
+        // A near-silent, single star twinkle for ordinary taps.
+        sparkle(ctx, 1760, 0, 0.13, 0.022);
       }
     } catch(error) {
       console.warn("Sound effect unavailable:", error);
