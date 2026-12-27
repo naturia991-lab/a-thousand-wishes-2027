@@ -1331,11 +1331,7 @@ async function sendWish(){
  button.disabled=true;
  status.textContent="Sending your wish among the stars...";
  try{
-  await callRPC("submit_personal_wish",{
-   p_share_code:shareCode,
-   p_sender_name:sender,
-   p_wish:wish
-  });
+  await secureSubmit({action:"personal",share_code:shareCode,name:sender,wish});
   document.getElementById("senderName").value="";
   document.getElementById("wishText").value="";
   status.textContent="Your wish has found its universe. ✨";
