@@ -72,10 +72,17 @@ close.addEventListener("click",shut);root.addEventListener("click",e=>{if(e.targ
 document.addEventListener("keydown",e=>{if(root.classList.contains("athw-open")&&e.key==="Escape")shut();});
 const trigger=document.createElement("button");trigger.type="button";trigger.className="athw-help-trigger";trigger.textContent="?";trigger.setAttribute("aria-label","Open help and frequently asked questions");trigger.title="Help";
 trigger.style.cssText="display:inline-grid;place-items:center;width:36px;height:36px;flex:0 0 36px;padding:0;margin:0 0 0 12px;border:1px solid rgba(224,199,145,.62);border-radius:50%;background:rgba(13,18,42,.78);color:#f3dfb0;font:600 18px/1 Arial,sans-serif;cursor:pointer;z-index:20";
-const nav=document.querySelector("body > main > nav");
-const isPersonalPage=location.pathname.endsWith("/personal.html");
-if(nav){nav.appendChild(trigger);nav.style.gap="10px";nav.style.paddingRight="7%";}
-else{trigger.style.position="fixed";trigger.style.top="17px";trigger.style.right="17px";trigger.style.zIndex="100";document.body.appendChild(trigger);}
-else{trigger.style.position="fixed";trigger.style.top="17px";trigger.style.right="17px";trigger.style.zIndex="100";document.body.appendChild(trigger);}
+const nav=document.querySelector("main nav, body > nav");
+if(nav){
+ nav.appendChild(trigger);
+ nav.style.gap="10px";
+ nav.style.paddingRight="7%";
+}else{
+ trigger.style.position="fixed";
+ trigger.style.top="17px";
+ trigger.style.right="17px";
+ trigger.style.zIndex="100";
+ document.body.appendChild(trigger);
+}
 trigger.addEventListener("click",open);render();
 })();
