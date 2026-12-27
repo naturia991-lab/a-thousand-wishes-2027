@@ -447,7 +447,7 @@ footer {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 1100;
   background: #02040bdc;
   align-items: center;
   justify-content: center;
@@ -1374,6 +1374,7 @@ const homepageAction = new URLSearchParams(window.location.search);
 if (homepageAction.get("openCreateUniverse") === "1") {
   openPersonalUniverse();
 } else if (homepageAction.get("openWish") === "1") {
+  enterUniverse();
   openWish();
 }
 
