@@ -100,6 +100,41 @@ nav {
   color: #c9c2b4;
 }
 
+.home-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.language-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #aaaec1;
+  font: 9px 'DM Sans', sans-serif;
+  letter-spacing: 1.2px;
+}
+.language-select {
+  max-width: 112px;
+  padding: 7px 22px 7px 9px;
+  border: 1px solid rgba(217,189,130,.42);
+  border-radius: 999px;
+  background: rgba(12,18,39,.88);
+  color: #e8d6a8;
+  font: 11px 'DM Sans', sans-serif;
+  letter-spacing: .2px;
+  outline: none;
+}
+.language-select:focus-visible {
+  border-color: #e8d09b;
+  box-shadow: 0 0 0 2px rgba(232,208,155,.18);
+}
+@media (max-width: 480px) {
+  nav { padding: 18px 5%; letter-spacing: 1.5px; }
+  .home-nav-right { gap: 8px; }
+  .language-select-label { display: none; }
+  .language-select { max-width: 96px; }
+}
+
 .brand {
   color: #e8d6a8;
   font-size: 13px;
@@ -1044,7 +1079,18 @@ textarea {
 
   <nav>
     <div class="brand">✦ A THOUSAND WISHES</div>
-    <div>2027</div>
+    <div class="home-nav-right">
+      <span>2027</span>
+      <label class="language-select-wrap">
+        <span class="language-select-label">LANGUAGE</span>
+        <select class="language-select" aria-label="Choose website language" onchange="if(this.value) window.location.href=this.value">
+          <option value="./" selected>English</option>
+          <option value="si/">සිංහල</option>
+          <option value="ta/">தமிழ்</option>
+          <option value="es/">Español</option>
+        </select>
+      </label>
+    </div>
   </nav>
 
   <div class="new-year-countdown" id="newYearCountdown" role="timer" aria-live="off" aria-label="Countdown to New Year 2027 in Sri Lanka time">
