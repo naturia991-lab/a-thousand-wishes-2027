@@ -169,17 +169,12 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
 }
 
 /* PRIVATE SQUARE MILESTONE POSTER */
-.personal-milestone-canvas {
-  display:block;
-  width:100%;
-  max-width:360px;
-  height:auto;
-  aspect-ratio:1 / 1;
-  margin:14px auto;
-  border-radius:15px;
-  border:1px solid rgba(234,208,154,.4);
-  box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 24px rgba(255,205,112,.12);
-}
+.personal-poster-preview{position:relative;width:100%;max-width:360px;margin:14px auto;overflow:hidden;border-radius:15px}
+.personal-milestone-canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;margin:0 auto;border-radius:15px;border:1px solid rgba(234,208,154,.4);box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 24px rgba(255,205,112,.12)}
+.personal-poster-lock{position:absolute;left:0;right:0;bottom:0;min-height:40%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:18px 14px;box-sizing:border-box;text-align:center;color:#fff0c6;background:linear-gradient(180deg,rgba(8,10,28,.08),rgba(8,10,28,.88) 30%,rgba(8,10,28,.97));border-top:1px solid rgba(255,224,160,.35);backdrop-filter:blur(3px)}
+.personal-poster-lock strong{font-family:Georgia,serif;font-size:clamp(13px,3.8vw,17px);letter-spacing:.04em}
+.personal-poster-lock span{font-size:11px;line-height:1.5;color:#e4d9bd}
+.personal-poster-button:disabled{opacity:.48;filter:saturate(.55);cursor:not-allowed}
 
  /* COSMIC LOADING EXPERIENCE */
 
@@ -780,9 +775,15 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
 <section id="personalMilestonePosterSection" class="owner-share-section hidden">
  <h2>Your Universe in One Picture ✨</h2>
  <p class="subtitle">A little keepsake of all the wishes shining in your universe.</p>
- <canvas id="personalMilestonePoster" class="personal-milestone-canvas" width="1080" height="1080"></canvas>
- <button type="button" onclick="downloadPersonalMilestonePoster()">Download Square Poster</button>
- <button type="button" onclick="sharePersonalMilestonePoster()">Share Square Poster</button>
+ <div class="personal-poster-preview">
+  <canvas id="personalMilestonePoster" class="personal-milestone-canvas" width="1080" height="1080"></canvas>
+  <div id="personalPosterLock" class="personal-poster-lock">
+   <strong>✨ A LITTLE MORE MAGIC IS COMING ✨</strong>
+   <span>The full poster will be unveiled on 1 January 2027.<br>Download and sharing will open then.</span>
+  </div>
+ </div>
+ <button id="downloadPersonalPosterButton" class="personal-poster-button" type="button" onclick="downloadPersonalMilestonePoster()" disabled>Download Square Poster</button>
+ <button id="sharePersonalPosterButton" class="personal-poster-button" type="button" onclick="sharePersonalMilestonePoster()" disabled>Share Square Poster</button>
 </section>
 
 <!-- PRIVATE OWNER DASHBOARD -->
@@ -1549,6 +1550,17 @@ wishesData.forEach((item, index) => {
 }
 
 /* PRIVATE SQUARE PERSONAL UNIVERSE MILESTONE POSTER */
+function syncPersonalPosterAvailability(){
+ const unlocked=Date.now()>=openingDate.getTime();
+ const lock=document.getElementById("personalPosterLock");
+ const downloadButton=document.getElementById("downloadPersonalPosterButton");
+ const shareButton=document.getElementById("sharePersonalPosterButton");
+ if(lock)lock.hidden=unlocked;
+ if(downloadButton)downloadButton.disabled=!unlocked;
+ if(shareButton)shareButton.disabled=!unlocked;
+ return unlocked;
+}
+
 async function generatePersonalMilestonePoster(wishTotal){
  if(!ownerToken){
   hide("personalMilestonePosterSection");
@@ -1617,10 +1629,15 @@ async function generatePersonalMilestonePoster(wishTotal){
  ctx.restore();
 
  show("personalMilestonePosterSection");
+ syncPersonalPosterAvailability();
  return canvas;
 }
 
 async function downloadPersonalMilestonePoster(){
+ if(!syncPersonalPosterAvailability()){
+  alert("Your full poster will be available to download from 1 January 2027.");
+  return;
+ }
  try{
   const canvas=await generatePersonalMilestonePoster(wishesData.length);
   if(!canvas)return;
@@ -1634,6 +1651,10 @@ async function downloadPersonalMilestonePoster(){
 }
 
 async function sharePersonalMilestonePoster(){
+ if(!syncPersonalPosterAvailability()){
+  alert("Your full poster will be available to share from 1 January 2027.");
+  return;
+ }
  try{
   const canvas=await generatePersonalMilestonePoster(wishesData.length);
   if(!canvas)return;
