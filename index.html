@@ -1050,6 +1050,13 @@ textarea {
 
 const SUPABASE_URL = "https://oafvebluabzpctgklwiu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+
+// Public headers for read-only Supabase RPC calls.
+const headers = {
+  apikey: SUPABASE_KEY,
+  Authorization: "Bearer " + SUPABASE_KEY,
+  "Content-Type": "application/json"
+};
   
 /* PERSONAL UNIVERSE ACCESS RECOVERY */
 
