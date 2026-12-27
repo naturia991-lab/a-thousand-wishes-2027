@@ -1807,16 +1807,17 @@ async function generatePoster(){
  ctx.shadowBlur=12;
 
  const nameText=universeName+"'s Universe";
+ const nameMaxWidth=720;
  let fontSize=68;
  ctx.font="italic bold "+fontSize+"px Georgia";
 
- while(ctx.measureText(nameText).width>850&&fontSize>30){
+ while(ctx.measureText(nameText).width>nameMaxWidth&&fontSize>26){
   fontSize-=2;
   ctx.font="italic bold "+fontSize+"px Georgia";
  }
 
- /* Empty name area between the tagline and invitation */
- ctx.fillText(nameText,540,515,870);
+ /* Keep every owner's name inside the reserved name area. */
+ ctx.fillText(nameText,540,515,nameMaxWidth);
  ctx.restore();
 
  /* Generate the unique QR code for this user's sharing link */
@@ -2085,17 +2086,19 @@ async function generateOwnerPoster() {
   ctx.shadowColor = "#ffb9dc";
   ctx.shadowBlur = 12;
 
-  let fontSize = 68;
   const nameText = universeName + "'s Universe";
+  const nameMaxWidth = 720;
+  let fontSize = 68;
 
   ctx.font = "italic bold " + fontSize + "px Georgia";
 
-  while (ctx.measureText(nameText).width > 850 && fontSize > 30) {
+  while (ctx.measureText(nameText).width > nameMaxWidth && fontSize > 26) {
     fontSize -= 2;
     ctx.font = "italic bold " + fontSize + "px Georgia";
   }
 
-  ctx.fillText(nameText, 540, 515, 870);
+  // Final maxWidth keeps even exceptionally long names inside the artwork.
+  ctx.fillText(nameText, 540, 515, nameMaxWidth);
   ctx.restore();
 
   const qrBox = document.createElement("div");
