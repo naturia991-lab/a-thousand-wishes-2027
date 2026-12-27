@@ -1189,13 +1189,18 @@ function openPersonalUniverse() {
 
 checkPersonalUniverseAccess();
 
-const API = SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/wishes";
+const SECURE_SUBMIT_URL = SUPABASE_URL.replace(/\/+$/, "") + "/functions/v1/secure-submit";
 
-const headers = {
-  apikey: SUPABASE_KEY,
-  Authorization: "Bearer " + SUPABASE_KEY,
-  "Content-Type": "application/json"
-};
+async function secureSubmit(payload) {
+  const response = await fetch(SECURE_SUBMIT_URL, {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error || "Submission failed (" + response.status + ").");
+  return result;
+}
 
 /* OFFICIAL OPENING DATE */
 
@@ -2027,21 +2032,7 @@ async function submitWish() {
 
   try {
 
-    const response = await fetch(API, {
-      method: "POST",
-      headers: {
-        ...headers,
-        Prefer: "return=minimal"
-      },
-      body: JSON.stringify({
-        visitor_name: name,
-        wish: text
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error(await response.text());
-    }
+    await secureSubmit({ action: "community", name, wish: text });
 
     document.getElementById("wishText").value = "";
     document.getElementById("visitorName").value = "";
