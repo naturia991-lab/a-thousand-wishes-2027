@@ -259,19 +259,22 @@ function applyLanguage(lang){
  try{localStorage.setItem(KEY,current)}catch(e){}
 }
 function init(){
- const pickerWrap=document.createElement("div");
- pickerWrap.id="athwLanguagePicker";
- pickerWrap.innerHTML='<select id="athwLanguageSelect" aria-label="Select language"><option value="en">EN</option><option value="pt">PT</option><option value="es">ES</option></select>';
- const style=document.createElement("style");
- style.textContent='#athwLanguagePicker{position:static;z-index:30;display:flex;flex:0 0 auto;align-items:center;gap:0;margin-left:auto;padding:5px 7px;border:1px solid rgba(218,190,133,.42);border-radius:22px;background:rgba(8,12,31,.9);box-shadow:0 5px 22px #0005;backdrop-filter:blur(12px);color:#e8d09b;font:11px Arial,sans-serif;letter-spacing:.3px;white-space:nowrap}#athwLanguagePicker select{max-width:42px;min-width:0;border:0;outline:0;background:transparent;color:#f2dfb6;font:11px Arial,sans-serif;cursor:pointer}#athwLanguagePicker option{background:#10142c;color:#f8efd9}@media(max-width:420px){#athwLanguagePicker{gap:0;padding:5px 6px}#athwLanguagePicker select{max-width:42px;font-size:10px}}';
- document.head.appendChild(style); const nav=document.querySelector("body > main > nav");
- const helpTrigger=nav&&nav.querySelector(".athw-help-trigger");
- if(nav&&helpTrigger){nav.insertBefore(pickerWrap,helpTrigger);}
- else if(nav){nav.appendChild(pickerWrap);}
- else{document.body.appendChild(pickerWrap);}
-
- const picker=document.getElementById("athwLanguageSelect");
- picker.addEventListener("change",()=>applyLanguage(picker.value));
+ const isHomePage=location.pathname.endsWith("/") || location.pathname.endsWith("/index.html");
+ if(isHomePage){
+  const pickerWrap=document.createElement("div");
+  pickerWrap.id="athwLanguagePicker";
+  pickerWrap.innerHTML='<select id="athwLanguageSelect" aria-label="Select language"><option value="en">EN</option><option value="pt">PT</option><option value="es">ES</option></select>';
+  const style=document.createElement("style");
+  style.textContent='#athwLanguagePicker{position:static;z-index:30;display:flex;flex:0 0 auto;align-items:center;gap:0;margin-left:auto;padding:5px 7px;border:1px solid rgba(218,190,133,.42);border-radius:22px;background:rgba(8,12,31,.9);box-shadow:0 5px 22px #0005;backdrop-filter:blur(12px);color:#e8d09b;font:11px Arial,sans-serif;letter-spacing:.3px;white-space:nowrap}#athwLanguagePicker select{max-width:42px;min-width:0;border:0;outline:0;background:transparent;color:#f2dfb6;font:11px Arial,sans-serif;cursor:pointer}#athwLanguagePicker option{background:#10142c;color:#f8efd9}@media(max-width:420px){#athwLanguagePicker{gap:0;padding:5px 6px}#athwLanguagePicker select{max-width:42px;font-size:10px}}';
+  document.head.appendChild(style);
+  const nav=document.querySelector("body > main > nav");
+  const helpTrigger=nav&&nav.querySelector(".athw-help-trigger");
+  if(nav&&helpTrigger){nav.insertBefore(pickerWrap,helpTrigger);}
+  else if(nav){nav.appendChild(pickerWrap);}
+  else{document.body.appendChild(pickerWrap);}
+  const picker=document.getElementById("athwLanguageSelect");
+  picker.addEventListener("change",()=>applyLanguage(picker.value));
+ }
  let saved="en";try{saved=localStorage.getItem(KEY)||"en"}catch(e){}
  applyLanguage(saved);
  const observer=new MutationObserver(records=>{
