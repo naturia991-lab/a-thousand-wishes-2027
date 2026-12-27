@@ -10,6 +10,7 @@ on:
       - sitemap.xml
       - robots.txt
       - b4515ca3ffdc0da724de5a1cdedaad78.txt
+      - .github/workflows/indexnow.yml
 
 permissions:
   contents: read
