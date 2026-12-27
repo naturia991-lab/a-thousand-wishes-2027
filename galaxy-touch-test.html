@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Galaxy Touch Test | A Thousand Wishes 2027</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050817;color:#f7e7bd;font-family:Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
+header{position:fixed;z-index:2;top:18px;left:10px;right:10px;text-align:center;pointer-events:none}
+h1{font-size:clamp(23px,6vw,36px);font-weight:400;letter-spacing:2px;margin:0 0 5px;text-shadow:0 0 18px #d9b66d}
+#status{font:12px Arial,sans-serif;color:#d6c9a9;margin-top:8px;overflow-wrap:anywhere}
+#count{font:13px Arial,sans-serif;color:#f4d58b;margin-top:5px}
+.hint{position:fixed;z-index:2;bottom:22px;left:12px;right:12px;text-align:center;font:12px Arial,sans-serif;color:#d6c9a9;pointer-events:none}
+.overlay{display:none;position:fixed;z-index:5;inset:0;background:#020512dd;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}.panel{width:min(440px,100%);max-height:82vh;overflow:auto;background:#111a30;border:1px solid #b99a5c;border-radius:18px;padding:18px;box-shadow:0 0 35px #d5ad5b33}
+.panel h2{font-weight:400;text-align:center;margin:0 0 8px}.panel p{text-align:center;color:#c5c0b5;font:12px Arial,sans-serif}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{min-height:58px;border:1px solid #927746;border-radius:12px;background:#202b45;color:#ffe7ae;font:15px Georgia,serif;padding:9px;touch-action:manipulation}
+.choice small{display:block;font:11px Arial,sans-serif;color:#c5c0b5;margin-top:5px}
+.close{display:block;margin:14px auto 0;padding:10px 25px;border:1px solid #b99a5c;border-radius:22px;background:#17213a;color:#f7e7bd}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<header><h1>Explore the Stars</h1><div id="status">Connecting to the wish universe…</div><div id="count"></div></header>
+<div class="hint">Tap anywhere in the galaxy to choose a nearby star cluster</div>
+<div class="overlay" id="picker"><div class="panel"><h2>Nearby Star Clusters</h2><p>Choose a cluster to explore its wishes.</p><div id="choices"></div><button class="close" onclick="closePicker()">CLOSE</button></div></div>
+<div class="overlay" id="notice"><div class="panel"><h2>Our wishes are waiting to shine</h2><p>Individual wishes will be revealed on 1 January 2027.</p><button class="close" onclick="document.getElementById('notice').classList.remove('show')">CLOSE</button></div></div>
+<script>
+"use strict";
+const URL_BASE="https://oafvebluabzpctgklwiu.supabase.co";
+const KEY="sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+const headers={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};
+const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");
+const statusEl=document.getElementById("status"),countEl=document.getElementById("count");
+let W=0,H=0,stars=[],decor=[];
+async function rpc(name,args){
+ const response=await fetch(URL_BASE+"/rest/v1/rpc/"+name,{method:"POST",headers,body:JSON.stringify(args||{}),cache:"no-store"});
+ const body=await response.text();
+ if(!response.ok)throw new Error(name+" returned HTTP "+response.status+": "+body.slice(0,240));
+ try{return JSON.parse(body)}catch(e){throw new Error(name+" returned invalid JSON: "+body.slice(0,160))}
+}
+function resize(){
+ const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
+ decor=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,r:.3+Math.random()*.8,a:.2+Math.random()*.5}));
+ placeStars();draw();
+}
+function placeStars(){
+ const z=8,n=Math.pow(2,z),rad=Math.min(W*.57,H*.43);
+ stars.forEach(s=>{s.x=W/2+((Number(s.tile_x)+.5)/n-.5)*2*rad;s.y=H*.49+((Number(s.tile_y)+.5)/n-.5)*2*rad*.68;s.r=Math.min(8,3.2+Math.log2(1+Number(s.wish_count))*.8)});
+}
+function draw(){
+ ctx.fillStyle="#050817";ctx.fillRect(0,0,W,H);
+ const cx=W/2,cy=H*.49,rad=Math.min(W*.57,H*.43),g=ctx.createRadialGradient(cx,cy,1,cx,cy,rad);
+ g.addColorStop(0,"rgba(255,218,153,.24)");g.addColorStop(.3,"rgba(123,105,177,.13)");g.addColorStop(1,"rgba(5,8,23,0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ decor.forEach(d=>{ctx.fillStyle="rgba(210,220,255,"+d.a+")";ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,7);ctx.fill()});
+ ctx.save();ctx.translate(cx,cy);ctx.scale(1,.68);
+ for(let a=0;a<4;a++){ctx.beginPath();for(let k=0;k<=120;k++){let f=k/120,r=rad*(.08+.85*f),t=a*Math.PI/2+r/rad*4.7,x=Math.cos(t)*r,y=Math.sin(t)*r;k?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle="#a99ac022";ctx.lineWidth=Math.max(5,rad*.045);ctx.stroke()}ctx.restore();
+ stars.forEach(s=>{ctx.save();ctx.fillStyle="#fff0bd";ctx.shadowColor="#ffcf70";ctx.shadowBlur=15;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();ctx.restore()});
+}
+async function load(){
+ try{
+  statusEl.textContent="Checking total wish count…";
+  const total=await rpc("get_total_wish_count");
+  countEl.textContent=Number(total).toLocaleString("en-US")+" wishes in the universe";
+  statusEl.textContent="Loading star clusters…";
+  const data=await rpc("get_wish_star_clusters",{p_zoom_level:8,p_min_x:0,p_min_y:0,p_max_x:255,p_max_y:255});
+  if(!Array.isArray(data))throw new Error("Cluster request did not return a list.");
+  stars=data;placeStars();draw();
+  const represented=stars.reduce((sum,s)=>sum+Number(s.wish_count),0);
+  statusEl.textContent="Galaxy ready · "+stars.length+" clusters loaded";
+  countEl.textContent=represented.toLocaleString("en-US")+" wishes represented";
+ }catch(error){
+  console.error(error);statusEl.textContent="Loading error: "+error.message;countEl.textContent="Please send a screenshot of this message.";
+ }
+}
+function openPicker(x,y){
+ if(!stars.length){statusEl.textContent="The galaxy has not loaded yet.";return}
+ const nearest=stars.map(s=>({s,d:Math.hypot(s.x-x,s.y-y)})).sort((a,b)=>a.d-b.d).slice(0,24);
+ const choices=document.getElementById("choices");choices.innerHTML="";
+ nearest.forEach(({s},i)=>{
+  const b=document.createElement("button");b.className="choice";
+  b.innerHTML="✦ Cluster "+(i+1)+"<small>"+Number(s.wish_count).toLocaleString("en-US")+" wishes</small>";
+  b.addEventListener("click",()=>{closePicker();document.getElementById("notice").classList.add("show")});
+  choices.appendChild(b);
+ });
+ document.getElementById("picker").classList.add("show");
+}
+function closePicker(){document.getElementById("picker").classList.remove("show")}
+canvas.addEventListener("pointerup",e=>{if(!document.getElementById("picker").classList.contains("show")&&!document.getElementById("notice").classList.contains("show"))openPicker(e.clientX,e.clientY)});
+window.addEventListener("resize",resize);
+resize();load();
+</script>
+</body>
+</html>
