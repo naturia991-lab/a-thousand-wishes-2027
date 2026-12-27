@@ -1553,7 +1553,7 @@ async function generatePersonalMilestonePoster(wishTotal){
  const ctx=canvas.getContext("2d");
  const name=(document.getElementById("universeTitle").textContent||"Your Universe")
   .replace(/'s Universe$/,"").trim()||"My Universe";
- const revealCount=Date.now()>=new Date("2027-01-01T00:00:00+05:30").getTime();
+ const revealCount=previewMode||Date.now()>=new Date("2027-01-01T00:00:00+05:30").getTime();
  const count=String(Number(wishTotal)||0);
 
  // Keep a square, high-density export. The source artwork remains the
