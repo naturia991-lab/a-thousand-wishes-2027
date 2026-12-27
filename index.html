@@ -2638,13 +2638,17 @@ document.getElementById("wishModal").addEventListener("click", e => {
     if(!token){token=(crypto.randomUUID?crypto.randomUUID():("heart-"+Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2)));localStorage.setItem(tokenKey,token);}
     return token;
   }
+  function formatHeartCount(value){
+    const count=Number(value)||0;
+    return count>=1000?(Math.floor(count/10)/100).toFixed(2)+"k":count.toLocaleString();
+  }
   async function loadHeartCount(){
     if(!heartCount)return;
     try{
       const response=await fetch(apiUrl+"/rest/v1/rpc/get_founder_wish_heart_count",{method:"POST",headers:{apikey:apiKey,Authorization:"Bearer "+apiKey,"Content-Type":"application/json"},body:"{}"});
       if(!response.ok)throw new Error("Could not load heart count");
       const count=await response.json();
-      heartCount.textContent=Number(count).toLocaleString()+" hearts shared";
+      heartCount.textContent=formatHeartCount(count)+" hearts shared";
     }catch(error){heartCount.textContent="Hearts shared by our community";}
   }
   if(heartButton&&heartThanks){
@@ -2661,7 +2665,7 @@ document.getElementById("wishModal").addEventListener("click", e => {
         heartButton.querySelector("span:first-child").textContent="♥";
         heartButton.querySelector(".founder-wish-heart-label").textContent=row&&row.already_sent?"HEART ALREADY SENT":"HEART SENT";
         heartThanks.hidden=false;
-        if(heartCount&&row&&row.heart_count!==undefined)heartCount.textContent=Number(row.heart_count).toLocaleString()+" hearts shared";
+        if(heartCount&&row&&row.heart_count!==undefined)heartCount.textContent=formatHeartCount(row.heart_count)+" hearts shared";
       }catch(error){
         heartButton.disabled=false;
         heartButton.querySelector(".founder-wish-heart-label").textContent="TRY AGAIN";
