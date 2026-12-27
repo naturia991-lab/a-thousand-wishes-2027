@@ -1559,11 +1559,7 @@ setInterval(loadWishes, 15000);
       ? event.target.closest("button, a, [role='button'], input[type='submit']")
       : null;
     if(!control || control.disabled || control.getAttribute("aria-disabled") === "true") return;
-    const label = (control.innerText || control.value || "").toLowerCase();
-    if(/release my wish|send.*wish|send wish/.test(label)) play("wish");
-    else if(/send a little light|send.*light/.test(label)) play("light");
-    else if(/create.*universe/.test(label)) play("universe");
-    else play("tap");
+    play("tap");
   }, true);
 
   window.addEventListener("wish:sent", function(){ play("wish"); });
