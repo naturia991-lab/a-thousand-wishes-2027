@@ -1722,15 +1722,13 @@ async function sendPersonalLight(){
  status.textContent="A little light is travelling among the stars.";
 
  try{
-  const result=await callRPC(
-   "send_personal_wish_light",
-   {
-    p_owner_token:ownerToken,
-    p_wish_id:Number(item.id),
-    p_visitor_token:personalVisitorToken
-   }
-  );
-
+  const secured=await secureSubmit({
+   action:"personal_light",
+   owner_token:ownerToken,
+   wish_id:Number(item.id),
+   visitor_token:personalVisitorToken
+  });
+  const result=secured.result;
   const response=Array.isArray(result)?result[0]:result;
   if(!response)throw new Error("The server did not return an appreciation count.");
 
