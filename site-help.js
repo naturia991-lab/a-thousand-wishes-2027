@@ -87,7 +87,7 @@ if(nav){
 trigger.addEventListener("click",open);
 
 // The sound toggle belongs on the homepage, immediately after Help.
-const isHome = location.pathname === "/" || /\\/index\\.html$/i.test(location.pathname);
+const isHome = location.pathname === "/" || /\/index\.html$/i.test(location.pathname);
 if(isHome){
  const mute=document.createElement("button");
  mute.type="button";
