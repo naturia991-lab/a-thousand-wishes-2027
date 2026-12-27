@@ -1,0 +1,54 @@
+name: Notify search engines with IndexNow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - index.html
+      - explore.html
+      - sitemap.xml
+      - robots.txt
+      - b4515ca3ffdc0da724de5a1cdedaad78.txt
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages deployment
+        run: sleep 60
+
+      - name: Verify IndexNow key file is publicly available
+        run: |
+          KEY_URL="https://naturia991-lab.github.io/a-thousand-wishes-2027/b4515ca3ffdc0da724de5a1cdedaad78.txt"
+          for attempt in 1 2 3 4 5; do
+            BODY="$(curl -fsS "$KEY_URL" || true)"
+            if [ "$BODY" = "b4515ca3ffdc0da724de5a1cdedaad78" ]; then
+              echo "IndexNow key file is available."
+              exit 0
+            fi
+            echo "Key file not ready; retrying..."
+            sleep 20
+          done
+          echo "IndexNow key file could not be verified."
+          exit 1
+
+      - name: Notify IndexNow
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @- <<'JSON'
+          {
+            "host": "naturia991-lab.github.io",
+            "key": "b4515ca3ffdc0da724de5a1cdedaad78",
+            "keyLocation": "https://naturia991-lab.github.io/a-thousand-wishes-2027/b4515ca3ffdc0da724de5a1cdedaad78.txt",
+            "urlList": [
+              "https://naturia991-lab.github.io/a-thousand-wishes-2027/",
+              "https://naturia991-lab.github.io/a-thousand-wishes-2027/explore.html"
+            ]
+          }
+          JSON
