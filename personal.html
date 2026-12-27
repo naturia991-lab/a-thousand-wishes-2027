@@ -1597,13 +1597,16 @@ async function generatePersonalMilestonePoster(wishTotal){
  ctx.fillStyle="#fff0b6";
  ctx.shadowColor="#9b4b16";
  ctx.shadowBlur=12;
+ const posterName=name+"\'s";
+ const nameMaxWidth=720;
  let nameSize=92;
  ctx.font="italic "+nameSize+"px Georgia";
- while(ctx.measureText(name).width>970&&nameSize>42){
+ while(ctx.measureText(posterName).width>nameMaxWidth&&nameSize>28){
   nameSize-=2;
   ctx.font="italic "+nameSize+"px Georgia";
  }
- ctx.fillText(name+"\'s",768,1320,980);
+ // Final maxWidth safety net keeps exceptionally long names inside the plaque.
+ ctx.fillText(posterName,768,1320,nameMaxWidth);
  ctx.restore();
 
  show("personalMilestonePosterSection");
