@@ -646,17 +646,25 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
 }
 
 
-/* FIRST-VISIT INTRODUCTION FOR PERSONAL UNIVERSE GUESTS */
-.visitor-welcome{margin:20px auto 18px;padding:19px 18px 17px;border:1px solid rgba(226,195,133,.32);border-radius:20px;background:linear-gradient(145deg,rgba(94,75,143,.24),rgba(255,255,255,.035));box-shadow:0 12px 35px rgba(0,0,0,.2)}
-.visitor-welcome .welcome-eyebrow{font:9px Arial,sans-serif;letter-spacing:2px;color:#d6c2f0;margin:0 0 7px}
-.visitor-welcome .star-symbol{font-size:27px}
-.visitor-welcome h2{font-size:clamp(21px,5.5vw,27px);line-height:1.2;margin:5px 0 9px;color:#f2d99e}
-.visitor-welcome p{color:#d0c9df;font-size:13px;line-height:1.55;margin:7px 0}
-.visitor-welcome .welcome-actions{display:grid;gap:8px;margin-top:13px}
-.visitor-welcome .welcome-actions a{display:block;padding:11px 13px;border:1px solid rgba(234,208,154,.55);border-radius:28px;color:#f4dfb0;text-decoration:none;font:bold 11px Arial,sans-serif;letter-spacing:.45px}
-.visitor-welcome .welcome-actions a:first-child{background:linear-gradient(120deg,#cba96a,#f2dfae);color:#17152b;border-color:#ead09a}
-.visitor-welcome .welcome-actions a:nth-child(2){background:rgba(7,9,27,.22)}
-.visitor-welcome .welcome-note{font-size:10px!important;color:#a9a4bf!important;margin-top:9px!important}
+/* FIRST-VISIT INTRODUCTION — BORDERLESS COSMIC WELCOME */
+.visitor-welcome{width:100%;max-width:520px;margin:24px auto 22px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:center}
+.visitor-welcome .welcome-eyebrow{display:none}
+.visitor-welcome .star-symbol{display:none}
+.visitor-welcome h2{font-size:clamp(29px,7.4vw,43px);line-height:1.18;font-weight:normal;margin:0 auto 18px;color:#f2d99e;text-shadow:0 0 24px rgba(226,184,105,.35)}
+.visitor-welcome .welcome-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 17px;color:#f4d58f;font-size:27px}
+.visitor-welcome .welcome-divider:before,.visitor-welcome .welcome-divider:after{content:"";height:1px;width:24%;background:linear-gradient(90deg,transparent,#e8c77e)}
+.visitor-welcome .welcome-divider:after{transform:scaleX(-1)}
+.visitor-welcome p{color:#d8d0e8;font-size:15px;line-height:1.6;margin:10px 0}
+.visitor-welcome .welcome-description{margin:0 auto 25px;max-width:470px}
+.visitor-welcome .welcome-actions{display:grid;gap:10px;margin:0 auto 27px}
+.visitor-welcome .welcome-actions a{display:block;padding:15px 13px;border:1.5px solid #e9c978;border-radius:36px;color:#f7dfa5;text-decoration:none;font:bold 13px Arial,sans-serif;letter-spacing:.4px}
+.visitor-welcome .welcome-actions a:first-child{background:linear-gradient(120deg,#e6b94f,#ffe8a7);color:#17152b;border-color:#f4d47d}
+.visitor-welcome .welcome-actions a:nth-child(2),.visitor-welcome .welcome-actions a:nth-child(3){background:rgba(7,9,27,.18)}
+.visitor-welcome .welcome-callout{margin:0 auto 22px}
+.visitor-welcome .welcome-callout h3{font-size:clamp(21px,5.8vw,27px);font-weight:normal;font-style:italic;color:#f5d98e;margin:0 0 8px;text-shadow:0 0 15px rgba(235,190,105,.25)}
+.visitor-welcome .welcome-callout p{margin:0 auto;color:#eee6f5}
+.visitor-welcome .welcome-callout strong{color:#f5d98e;font-weight:normal}
+.visitor-welcome .welcome-note{font-size:12px!important;color:#c3bbd4!important;margin:15px auto 0!important}
 </style>
 </head>
 
@@ -749,16 +757,18 @@ footer{margin-top:45px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
 </section>
 
 <section id="visitorWelcomeSection" class="visitor-welcome hidden" aria-labelledby="visitorWelcomeTitle">
-  <p class="welcome-eyebrow">A THOUSAND WISHES 2027</p>
-  <div class="star-symbol" aria-hidden="true">✧</div>
-  <h2 id="visitorWelcomeTitle">One world. Thousands of wishes.</h2>
-  <p>Share a wish for 2027 and explore a growing galaxy of hopes from around the world — or leave one beneath <span id="welcomeRecipientName">these stars</span>.</p>
+  <h2 id="visitorWelcomeTitle">Welcome to<br>A Thousand Wishes 2027!</h2>
+  <div class="welcome-divider" aria-hidden="true">✦</div>
+  <p class="welcome-description">Share a wish for 2027 and explore a growing galaxy of hopes from around the world.</p>
   <div class="welcome-actions">
     <a href="explore.html">✦ EXPLORE THE WORLD OF WISHES</a>
     <a href="index.html?openCreateUniverse=1">✧ CREATE YOUR OWN UNIVERSE</a>
     <a href="index.html">⌂ VISIT THE HOMEPAGE</a>
   </div>
-  <p class="welcome-note">Your own universe is waiting to be created. Tap “Create Your Own Universe” and begin.</p>
+  <div class="welcome-callout">
+    <h3>Your own universe awaits!</h3>
+    <p>Tap “<strong>Create Your Own Universe</strong>” and begin your journey.</p>
+  </div>
   <p class="welcome-note">Personal wishes stay private until the New Year reveal.</p>
 </section>
 
