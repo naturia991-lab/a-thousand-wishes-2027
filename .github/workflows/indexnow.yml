@@ -7,9 +7,6 @@ on:
     paths:
       - index.html
       - explore.html
-      - si/index.html
-      - ta/index.html
-      - es/index.html
       - sitemap.xml
       - robots.txt
       - b4515ca3ffdc0da724de5a1cdedaad78.txt
@@ -52,9 +49,6 @@ jobs:
             "urlList": [
               "https://naturia991-lab.github.io/a-thousand-wishes-2027/",
               "https://naturia991-lab.github.io/a-thousand-wishes-2027/explore.html",
-              "https://naturia991-lab.github.io/a-thousand-wishes-2027/si/",
-              "https://naturia991-lab.github.io/a-thousand-wishes-2027/ta/",
-              "https://naturia991-lab.github.io/a-thousand-wishes-2027/es/"
             ]
           }
           JSON
