@@ -1049,6 +1049,7 @@ textarea {
 .founder-wish-heart:active{transform:scale(.96)}
 .founder-wish-heart-thanks{margin:12px 0 0;color:#e5c7cf;font:italic 14px/1.5 'Cormorant Garamond',Georgia,serif}
 .founder-wish-heart-thanks[hidden]{display:none}
+.founder-wish-heart-count{margin:10px 0 0;color:#d8c99f;font:12px/1.5 Arial,sans-serif;letter-spacing:.5px}
 
 .founder-wish-card button:focus-visible,.founder-wish-open:focus-visible{outline:2px solid #f4d58b;outline-offset:3px}
 @media(max-width:480px){.founder-wish-card{padding:30px 22px 24px}.founder-wish-message{font-size:14px;line-height:1.75}.founder-wish-open{padding:14px 18px;font-size:11px;letter-spacing:1.7px}}
@@ -1224,6 +1225,7 @@ WISHES ACROSS OUR UNIVERSES
         <span aria-hidden="true">♡</span> <span class="founder-wish-heart-label">SEND A HEART</span>
       </button>
       <p class="founder-wish-heart-thanks" id="founderWishHeartThanks" aria-live="polite" hidden>Thank you for sharing a little love. ❤️</p>
+      <p class="founder-wish-heart-count" id="founderWishHeartCount" aria-live="polite">Loading hearts…</p>
     </div>
   </section>
 
@@ -2627,15 +2629,47 @@ document.getElementById("wishModal").addEventListener("click", e => {
   }
   const heartButton=document.getElementById("founderWishHeart");
   const heartThanks=document.getElementById("founderWishHeartThanks");
+  const heartCount=document.getElementById("founderWishHeartCount");
+  const apiUrl="https://oafvebluabzpctgklwiu.supabase.co";
+  const apiKey="sb_publishable_eBc_qxi7i1G3pwkmTtuIQg_1Ifr3mmO";
+  const tokenKey="athw_founder_heart_token";
+  function getHeartToken(){
+    let token=localStorage.getItem(tokenKey);
+    if(!token){token=(crypto.randomUUID?crypto.randomUUID():("heart-"+Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2)));localStorage.setItem(tokenKey,token);}
+    return token;
+  }
+  async function loadHeartCount(){
+    if(!heartCount)return;
+    try{
+      const response=await fetch(apiUrl+"/rest/v1/rpc/get_founder_wish_heart_count",{method:"POST",headers:{apikey:apiKey,Authorization:"Bearer "+apiKey,"Content-Type":"application/json"},body:"{}"});
+      if(!response.ok)throw new Error("Could not load heart count");
+      const count=await response.json();
+      heartCount.textContent=Number(count).toLocaleString()+" hearts shared";
+    }catch(error){heartCount.textContent="Hearts shared by our community";}
+  }
   if(heartButton&&heartThanks){
-    heartButton.addEventListener("click",()=>{
-      const liked=heartButton.getAttribute("aria-pressed")==="true";
-      heartButton.setAttribute("aria-pressed",String(!liked));
-      heartButton.querySelector("span:first-child").textContent=liked?"♡":"♥";
-      heartButton.querySelector(".founder-wish-heart-label").textContent=liked?"SEND A HEART":"HEART SENT";
-      heartThanks.hidden=liked;
+    heartButton.addEventListener("click",async()=>{
+      if(heartButton.disabled)return;
+      heartButton.disabled=true;
+      heartButton.querySelector(".founder-wish-heart-label").textContent="SENDING…";
+      try{
+        const response=await fetch(apiUrl+"/rest/v1/rpc/send_founder_wish_heart",{method:"POST",headers:{apikey:apiKey,Authorization:"Bearer "+apiKey,"Content-Type":"application/json"},body:JSON.stringify({p_visitor_token:getHeartToken()})});
+        if(!response.ok)throw new Error("Could not send heart");
+        const result=await response.json();
+        const row=Array.isArray(result)?result[0]:result;
+        heartButton.setAttribute("aria-pressed","true");
+        heartButton.querySelector("span:first-child").textContent="♥";
+        heartButton.querySelector(".founder-wish-heart-label").textContent=row&&row.already_sent?"HEART ALREADY SENT":"HEART SENT";
+        heartThanks.hidden=false;
+        if(heartCount&&row&&row.heart_count!==undefined)heartCount.textContent=Number(row.heart_count).toLocaleString()+" hearts shared";
+      }catch(error){
+        heartButton.disabled=false;
+        heartButton.querySelector(".founder-wish-heart-label").textContent="TRY AGAIN";
+        if(heartCount)heartCount.textContent="Couldn't send your heart. Please try again.";
+      }
     });
   }
+  loadHeartCount();
   openButton.addEventListener("click",open);
   closeButton.addEventListener("click",close);
   modal.addEventListener("click",event=>{if(event.target===modal)close();});
