@@ -45,7 +45,7 @@ en: {
   "WISHES RECEIVED":"WISHES RECEIVED","APPRECIATION LIGHTS":"APPRECIATION LIGHTS","CREATED":"CREATED",
   "COPY PRIVATE OWNER LINK 🔐":"COPY PRIVATE OWNER LINK 🔐","Please keep your private owner link confidential.":"Please keep your private owner link confidential.",
   "↻ REFRESH DASHBOARD":"↻ REFRESH DASHBOARD","Invite your friends to leave a little wish beneath your stars.":"Invite your friends to leave a little wish beneath your stars.",
-  "EVERY WISH BEGINS A NEW STORY":"EVERY WISH BEGINS A NEW STORY"
+  "EVERY WISH BEGINS A NEW STORY":"EVERY WISH BEGINS A NEW STORY",
   "Explore the Stars":"Explore the Stars","EVERY STAR HOLDS A WISH":"EVERY STAR HOLDS A WISH",
   "Pinch to zoom · Drag to explore · Tap a star":"Pinch to zoom · Drag to explore · Tap a star",
   "A COMMUNITY OF DREAMERS":"A COMMUNITY OF DREAMERS","The Community Challenge":"The Community Challenge",
@@ -113,7 +113,7 @@ pt: {
   "WISHES RECEIVED":"DESEJOS RECEBIDOS","APPRECIATION LIGHTS":"LUZES DE APRECIAÇÃO","CREATED":"CRIADO",
   "COPY PRIVATE OWNER LINK 🔐":"COPIAR LINK PRIVADO DO PROPRIETÁRIO 🔐","Please keep your private owner link confidential.":"Mantenha seu link privado de proprietário em sigilo.",
   "↻ REFRESH DASHBOARD":"↻ ATUALIZAR PAINEL","Invite your friends to leave a little wish beneath your stars.":"Convide seus amigos para deixar um pequeno desejo sob suas estrelas.",
-  "EVERY WISH BEGINS A NEW STORY":"CADA DESEJO COMEÇA UMA NOVA HISTÓRIA"
+  "EVERY WISH BEGINS A NEW STORY":"CADA DESEJO COMEÇA UMA NOVA HISTÓRIA",
   "Explore the Stars":"Explore as estrelas","EVERY STAR HOLDS A WISH":"CADA ESTRELA GUARDA UM DESEJO",
   "Pinch to zoom · Drag to explore · Tap a star":"Aproxime com dois dedos · Arraste para explorar · Toque numa estrela",
   "A COMMUNITY OF DREAMERS":"UMA COMUNIDADE DE SONHADORES","The Community Challenge":"O desafio da comunidade",
@@ -181,7 +181,7 @@ es: {
   "WISHES RECEIVED":"DESEOS RECIBIDOS","APPRECIATION LIGHTS":"LUCES DE APRECIO","CREATED":"CREADO",
   "COPY PRIVATE OWNER LINK 🔐":"COPIAR ENLACE PRIVADO DEL PROPIETARIO 🔐","Please keep your private owner link confidential.":"Mantén en privado tu enlace de propietario.",
   "↻ REFRESH DASHBOARD":"↻ ACTUALIZAR PANEL","Invite your friends to leave a little wish beneath your stars.":"Invita a tus amigos a dejar un pequeño deseo bajo tus estrellas.",
-  "EVERY WISH BEGINS A NEW STORY":"CADA DESEO COMIENZA UNA NUEVA HISTORIA"
+  "EVERY WISH BEGINS A NEW STORY":"CADA DESEO COMIENZA UNA NUEVA HISTORIA",
   "Explore the Stars":"Explorar las estrellas","EVERY STAR HOLDS A WISH":"CADA ESTRELLA GUARDA UN DESEO",
   "Pinch to zoom · Drag to explore · Tap a star":"Pellizca para ampliar · Arrastra para explorar · Toca una estrella",
   "A COMMUNITY OF DREAMERS":"UNA COMUNIDAD DE SOÑADORES","The Community Challenge":"El reto de la comunidad",
