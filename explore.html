@@ -649,8 +649,8 @@ body {
   </div>
 
   <div class="challenge-footer">
-    <span>OUR FIRST MILESTONE</span>
-    <span>1,000 WISHES</span>
+    <span id="milestonePrevious">START</span>
+    <span id="milestoneNext">100 WISHES</span>
   </div>
 
   <div class="challenge-milestone" id="challengeMilestone">
@@ -823,162 +823,88 @@ let selectedWish = null;
 /* COMMUNITY CHALLENGE */
 
 /*
-  1,000 is the FIRST MILESTONE, not a maximum.
-
-  The wish counter continues growing beyond 1,000.
-  The progress bar reaches 100% at 1,000 and stays full.
+  Milestones grow with the community. The bar resets its progress
+  between milestones instead of remaining full after the first 1,000.
 */
-
-const CHALLENGE_TARGET = 1000;
-
-const MILESTONES = [100, 250, 500, 750, 1000];
+const MILESTONES = [
+  100, 250, 500, 750, 1000,
+  2500, 5000, 10000, 25000, 50000,
+  100000, 250000, 500000, 1000000,
+  2500000, 5000000, 10000000, 25000000,
+  50000000, 100000000, 250000000, 500000000,
+  1000000000, 2500000000, 5000000000, 10000000000,
+  25000000000, 50000000000, 100000000000,
+  250000000000, 500000000000, 1000000000000
+];
 
 let displayedWishCount = 0;
 let countAnimationFrame = null;
 let lastMilestone = 0;
 
+function getMilestoneRange(total) {
+  let previous = 0;
+  for (const milestone of MILESTONES) {
+    if (total < milestone) return { previous, next: milestone };
+    previous = milestone;
+  }
+  const magnitude = Math.pow(10, Math.floor(Math.log10(Math.max(1, total))));
+  const next = Math.ceil((total + 1) / magnitude) * magnitude;
+  return { previous: Math.floor(total / magnitude) * magnitude, next };
+}
+
 function updateChallenge(total) {
+  const safeTotal = Math.max(0, Math.floor(Number(total) || 0));
+  const numberElement = document.getElementById("challengeNumber");
+  const progressElement = document.getElementById("progressFill");
+  const milestoneElement = document.getElementById("challengeMilestone");
+  const panel = document.getElementById("challengePanel");
+  const previousElement = document.getElementById("milestonePrevious");
+  const nextElement = document.getElementById("milestoneNext");
 
-  const safeTotal = Math.max(
-    0,
-    Math.floor(Number(total) || 0)
-  );
+  const range = getMilestoneRange(safeTotal);
+  const span = Math.max(1, range.next - range.previous);
+  const progress = Math.max(0, Math.min(1, (safeTotal - range.previous) / span));
+  progressElement.style.width = (progress * 100) + "%";
 
-  const numberElement =
-    document.getElementById("challengeNumber");
+  previousElement.textContent = range.previous.toLocaleString("en-US") + " REACHED";
+  nextElement.textContent = range.next.toLocaleString("en-US") + " WISHES";
 
-  const progressElement =
-    document.getElementById("progressFill");
-
-  const milestoneElement =
-    document.getElementById("challengeMilestone");
-
-  const panel =
-    document.getElementById("challengePanel");
-
-  /*
-    Progress is capped at 100% visually.
-    The actual wish count is NEVER capped.
-  */
-
-  const percentage = Math.min(
-    (safeTotal / CHALLENGE_TARGET) * 100,
-    100
-  );
-
-  progressElement.style.width =
-    percentage + "%";
-
-
-  /* MILESTONE MESSAGES */
-
-  const nextMilestone = MILESTONES.find(
-    milestone => safeTotal < milestone
-  );
-
-  if (safeTotal >= CHALLENGE_TARGET) {
-
-    milestoneElement.textContent =
-      "✧ OUR FIRST THOUSAND WISHES! ✧ And the universe keeps growing.";
-
-  } else if (nextMilestone) {
-
-    const remaining =
-      nextMilestone - safeTotal;
-
-    milestoneElement.textContent =
-      remaining +
-      (remaining === 1 ? " more wish" : " more wishes") +
-      " to reach " +
-      nextMilestone.toLocaleString("en-US") +
-      ".";
-
+  if (safeTotal >= range.next - 1) {
+    milestoneElement.textContent = "✧ Just one more wish to reach " + range.next.toLocaleString("en-US") + "!";
   } else {
-
+    const remaining = range.next - safeTotal;
     milestoneElement.textContent =
-      "Every wish brings us closer.";
-
+      "✧ " + remaining.toLocaleString("en-US") +
+      " more " + (remaining === 1 ? "wish" : "wishes") +
+      " to reach " + range.next.toLocaleString("en-US") + " ✧";
   }
 
-
-  /* MILESTONE GLOW EFFECT */
-
-  if (
-    safeTotal > lastMilestone &&
-    MILESTONES.some(
-      milestone =>
-        safeTotal >= milestone &&
-        lastMilestone < milestone
-    )
-  ) {
-
+  if (safeTotal > lastMilestone && MILESTONES.some(m => safeTotal >= m && lastMilestone < m)) {
     panel.classList.add("milestone-glow");
-
-    setTimeout(() => {
-      panel.classList.remove("milestone-glow");
-    }, 2200);
-
+    setTimeout(() => panel.classList.remove("milestone-glow"), 2200);
   }
+  lastMilestone = Math.max(lastMilestone, safeTotal);
 
-  lastMilestone = Math.max(
-    lastMilestone,
-    safeTotal
-  );
-
-
-  /* ANIMATED WISH COUNTER */
-
-  if (countAnimationFrame) {
-    cancelAnimationFrame(countAnimationFrame);
-  }
-
+  if (countAnimationFrame) cancelAnimationFrame(countAnimationFrame);
   const startValue = displayedWishCount;
   const difference = safeTotal - startValue;
   const duration = 1100;
   const startTime = performance.now();
 
   function animateCount(now) {
-
-    const elapsed = now - startTime;
-
-    const progress = Math.min(
-      elapsed / duration,
-      1
-    );
-
-    const eased =
-      1 - Math.pow(1 - progress, 4);
-
-    displayedWishCount = Math.round(
-      startValue + difference * eased
-    );
-
-    numberElement.innerHTML =
-      displayedWishCount.toLocaleString("en-US") +
-      ' <span>wishes</span>';
-
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4);
+    displayedWishCount = Math.round(startValue + difference * eased);
+    numberElement.innerHTML = displayedWishCount.toLocaleString("en-US") + ' <span>wishes</span>';
     if (progress < 1) {
-
-      countAnimationFrame =
-        requestAnimationFrame(animateCount);
-
+      countAnimationFrame = requestAnimationFrame(animateCount);
     } else {
-
       displayedWishCount = safeTotal;
-
-      numberElement.innerHTML =
-        safeTotal.toLocaleString("en-US") +
-        ' <span>wishes</span>';
-
+      numberElement.innerHTML = safeTotal.toLocaleString("en-US") + ' <span>wishes</span>';
       countAnimationFrame = null;
-
     }
-
   }
-
-  countAnimationFrame =
-    requestAnimationFrame(animateCount);
-
+  countAnimationFrame = requestAnimationFrame(animateCount);
 }
 
 
