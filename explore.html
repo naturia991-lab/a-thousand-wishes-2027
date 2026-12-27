@@ -1515,10 +1515,7 @@ setInterval(loadWishes, 15000);
     return audio;
   }
 
-  function tone(frequency, start, duration, volume, endFrequency){
-    const ctx = getAudio();
-    if(!ctx) return;
-    if(ctx.state === "suspended") ctx.resume().catch(function(){});
+  function tone(ctx, frequency, start, duration, volume, endFrequency){
     const oscillator = ctx.createOscillator();
     const gain = ctx.createGain();
     const begin = ctx.currentTime + (start || 0);
@@ -1526,31 +1523,40 @@ setInterval(loadWishes, 15000);
     oscillator.frequency.setValueAtTime(frequency, begin);
     if(endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, begin + duration);
     gain.gain.setValueAtTime(0.0001, begin);
-    gain.gain.exponentialRampToValueAtTime(volume || 0.055, begin + 0.012);
+    gain.gain.exponentialRampToValueAtTime(volume || 0.14, begin + 0.018);
     gain.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
     oscillator.connect(gain);
     gain.connect(ctx.destination);
     oscillator.start(begin);
-    oscillator.stop(begin + duration + 0.015);
+    oscillator.stop(begin + duration + 0.02);
   }
 
-  function play(kind){
-    if(kind === "transition"){
-      tone(440, 0, 0.11, 0.045, 590);
-      tone(660, 0.045, 0.12, 0.04, 790);
-    } else if(kind === "wish"){
-      tone(523.25, 0, 0.18, 0.055);
-      tone(659.25, 0.10, 0.19, 0.05);
-      tone(783.99, 0.21, 0.27, 0.045);
-    } else if(kind === "light"){
-      tone(659.25, 0, 0.15, 0.05);
-      tone(880, 0.09, 0.22, 0.045);
-    } else if(kind === "universe"){
-      tone(392, 0, 0.16, 0.05);
-      tone(587.33, 0.10, 0.19, 0.05);
-      tone(783.99, 0.21, 0.28, 0.045);
-    } else {
-      tone(560, 0, 0.075, 0.04, 470);
+  async function play(kind){
+    const ctx = getAudio();
+    if(!ctx) return;
+    try {
+      if(ctx.state !== "running") await ctx.resume();
+      if(ctx.state !== "running") return;
+
+      if(kind === "transition"){
+        tone(ctx, 440, 0, 0.12, 0.12, 590);
+        tone(ctx, 660, 0.05, 0.14, 0.10, 790);
+      } else if(kind === "wish"){
+        tone(ctx, 523.25, 0, 0.19, 0.15);
+        tone(ctx, 659.25, 0.11, 0.20, 0.13);
+        tone(ctx, 783.99, 0.23, 0.28, 0.12);
+      } else if(kind === "light"){
+        tone(ctx, 659.25, 0, 0.16, 0.14);
+        tone(ctx, 880, 0.10, 0.23, 0.12);
+      } else if(kind === "universe"){
+        tone(ctx, 392, 0, 0.17, 0.14);
+        tone(ctx, 587.33, 0.11, 0.20, 0.13);
+        tone(ctx, 783.99, 0.23, 0.29, 0.12);
+      } else {
+        tone(ctx, 560, 0, 0.09, 0.11, 470);
+      }
+    } catch(error) {
+      console.warn("Sound effect unavailable:", error);
     }
   }
 
@@ -1576,8 +1582,8 @@ setInterval(loadWishes, 15000);
       if(now - lastTransition < 180) return;
       for(const record of records){
         if(record.attributeName !== "class") continue;
-        const before = (record.oldValue || "").split(/\\s+/);
-        const after = (record.target.className || "").toString().split(/\\s+/);
+        const before = (record.oldValue || "").split(/\s+/);
+        const after = (record.target.className || "").toString().split(/\s+/);
         const changed = ["show", "hidden"].some(function(token){
           return before.includes(token) !== after.includes(token);
         });
