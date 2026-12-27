@@ -84,12 +84,16 @@ body {
   left: 15px;
   transform: none;
   z-index: 5;
-  color: #e8d19c;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  color: #f4d58b;
   text-decoration: none;
-  font: 13px Arial, sans-serif;
-  border: 1px solid #8b7449;
-  padding: 10px 25px;
-  border-radius: 25px;
+  font: 900 25px/1 Arial, sans-serif;
+  border: 1px solid #b99a5c;
+  border-radius: 50%;
   background: #10172b;
   white-space: nowrap;
 }
@@ -97,7 +101,7 @@ body {
 .refresh-explore {
   position: fixed;
   top: 18px;
-  left: 104px;
+  left: 61px;
   z-index: 5;
   width: 38px;
   height: 38px;
@@ -107,8 +111,8 @@ body {
   border: 1px solid #8b7449;
   border-radius: 50%;
   background: #10172b;
-  color: #e8d19c;
-  font: 19px Arial, sans-serif;
+  color: #f4d58b;
+  font: 900 24px/1 Arial, sans-serif;
   cursor: pointer;
 }
 
@@ -529,7 +533,9 @@ body {
   .back {
     top: 18px;
     bottom: auto;
-    padding: 8px 20px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
   }
 
   #status { bottom: 240px; }
