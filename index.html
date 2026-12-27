@@ -99,6 +99,69 @@ nav {
   letter-spacing: 4px;
 }
 
+/* NEW YEAR COUNTDOWN */
+.new-year-countdown {
+  width: min(92%, 470px);
+  margin: 4px auto 0;
+  padding: 13px 16px 15px;
+  border: 1px solid rgba(218,190,133,.38);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(218,190,133,.09), rgba(130,112,164,.08));
+  box-shadow: 0 8px 32px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.035);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.new-year-countdown-label {
+  margin-bottom: 10px;
+  color: #e5d1a4;
+  font: 10px 'DM Sans',sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.new-year-countdown-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 3vw, 17px);
+}
+.new-year-time-unit {
+  min-width: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.new-year-time-value {
+  color: #f3e3bd;
+  font: 500 clamp(23px, 6vw, 31px) 'Cormorant Garamond',serif;
+  line-height: 1;
+  text-shadow: 0 0 16px rgba(222,190,128,.22);
+  font-variant-numeric: tabular-nums;
+}
+.new-year-time-name {
+  color: #a9a8bb;
+  font: 8px 'DM Sans',sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.new-year-separator {
+  color: #c8a96e;
+  font: 20px 'Cormorant Garamond',serif;
+  align-self: flex-start;
+  padding-top: 1px;
+  opacity: .8;
+}
+.new-year-arrived {
+  color: #f1dba8;
+  font: 500 20px 'Cormorant Garamond',serif;
+  letter-spacing: 1px;
+}
+@media (max-width: 380px) {
+  .new-year-countdown { padding: 11px 9px 13px; }
+  .new-year-time-unit { min-width: 42px; }
+  .new-year-countdown-label { letter-spacing: 2px; }
+}
+
 .hero {
   flex: 1;
   display: flex;
@@ -975,6 +1038,19 @@ textarea {
     <div class="brand">✦ A THOUSAND WISHES</div>
     <div>2027</div>
   </nav>
+
+  <div class="new-year-countdown" id="newYearCountdown" role="timer" aria-live="off" aria-label="Countdown to New Year 2027 in Sri Lanka time">
+    <div class="new-year-countdown-label">✦ COUNTDOWN TO 2027 ✦</div>
+    <div class="new-year-countdown-grid" id="newYearCountdownGrid">
+      <div class="new-year-time-unit"><span class="new-year-time-value" id="nyDays">00</span><span class="new-year-time-name">Days</span></div>
+      <span class="new-year-separator">:</span>
+      <div class="new-year-time-unit"><span class="new-year-time-value" id="nyHours">00</span><span class="new-year-time-name">Hours</span></div>
+      <span class="new-year-separator">:</span>
+      <div class="new-year-time-unit"><span class="new-year-time-value" id="nyMinutes">00</span><span class="new-year-time-name">Minutes</span></div>
+      <span class="new-year-separator">:</span>
+      <div class="new-year-time-unit"><span class="new-year-time-value" id="nySeconds">00</span><span class="new-year-time-name">Seconds</span></div>
+    </div>
+  </div>
 
   <section class="hero">
 
@@ -2362,6 +2438,44 @@ document.getElementById("wishModal").addEventListener("click", e => {
 
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", watchTransitions, {once:true});
   else watchTransitions();
+})();
+</script>
+
+<script>
+/* NEW YEAR COUNTDOWN — midnight in Sri Lanka (UTC+05:30) */
+(function initNewYearCountdown() {
+  const target = Date.UTC(2026, 11, 31, 18, 30, 0);
+  const pad = value => String(value).padStart(2, "0");
+
+  function updateNewYearCountdown() {
+    const remaining = target - Date.now();
+    if (remaining <= 0) {
+      const grid = document.getElementById("newYearCountdownGrid");
+      if (grid) grid.innerHTML = '<div class="new-year-arrived">✧ HAPPY NEW YEAR 2027 ✧</div>';
+      return;
+    }
+
+    const totalSeconds = Math.floor(remaining / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    const values = {
+      nyDays: String(days).padStart(2, "0"),
+      nyHours: pad(hours),
+      nyMinutes: pad(minutes),
+      nySeconds: pad(seconds)
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    });
+  }
+
+  updateNewYearCountdown();
+  window.setInterval(updateNewYearCountdown, 1000);
 })();
 </script>
 
