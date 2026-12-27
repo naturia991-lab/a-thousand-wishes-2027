@@ -1581,15 +1581,16 @@ async function generatePersonalMilestonePoster(wishTotal){
  ctx.shadowColor="#fff0a6";
  ctx.shadowBlur=9;
 
- // The central star has a clear blank area above the original “Wishes” label.
+ // Centre the count more naturally inside the golden star. Scale it
+ // proportionally for larger totals so every digit stays within the star.
  if(revealCount&&wishTotal!==null&&wishTotal!==undefined){
-  let countSize=154;
+  const countMaxWidth=340;
+  const baseCountSize=154;
+  ctx.font="bold "+baseCountSize+"px Georgia";
+  const measuredCountWidth=ctx.measureText(count).width||1;
+  const countSize=Math.max(36,Math.min(baseCountSize,baseCountSize*countMaxWidth/measuredCountWidth));
   ctx.font="bold "+countSize+"px Georgia";
-  while(ctx.measureText(count).width>350&&countSize>64){
-   countSize-=4;
-   ctx.font="bold "+countSize+"px Georgia";
-  }
-  ctx.fillText(count,768,390,370);
+  ctx.fillText(count,768,410,countMaxWidth);
  }
 
  // Personalise the blank centre of the wooden nameplate, above its
