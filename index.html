@@ -1366,6 +1366,12 @@ function openPersonalUniverse() {
     encodeURIComponent(saved.owner_token);
 }
 
+// Allow the Personal Universe welcome card to invoke the same action
+// as the homepage's CREATE YOUR UNIVERSE button.
+if (new URLSearchParams(window.location.search).get("openCreateUniverse") === "1") {
+  openPersonalUniverse();
+}
+
 /* CHECK WHEN THE HOMEPAGE LOADS */
 
 checkPersonalUniverseAccess();
