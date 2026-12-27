@@ -81,7 +81,7 @@ if(nav){
  nav.style.boxSizing="border-box";
  nav.style.width="100%";
  nav.style.padding="18px 4%";
- nav.style.paddingRight="7%";
+ nav.style.paddingRight="5%";
 }else{
  trigger.style.position="fixed";
  trigger.style.top="17px";
@@ -99,7 +99,7 @@ if(isHome){
  mute.className="athw-mute-trigger";
  mute.setAttribute("aria-label","Mute sound effects");
  mute.title="Mute sound effects";
- mute.style.cssText="display:inline-grid;place-items:center;width:30px;height:30px;flex:0 0 30px;padding:0;margin:0;border:1px solid rgba(224,199,145,.62);border-radius:50%;background:rgba(13,18,42,.78);color:#f3dfb0;cursor:pointer;z-index:20";
+ mute.style.cssText="display:inline-grid;place-items:center;width:30px;height:30px;flex:0 0 30px;padding:0;margin:0;transform:translateX(2px);border:1px solid rgba(224,199,145,.62);border-radius:50%;background:rgba(13,18,42,.78);color:#f3dfb0;cursor:pointer;z-index:20";
  const iconOn='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
  const iconOff='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';
  let muted=false;
