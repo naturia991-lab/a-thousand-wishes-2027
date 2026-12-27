@@ -994,14 +994,28 @@ const API=SUPABASE_URL+"/rest/v1/rpc/";
 
 const params=new URLSearchParams(location.search);
 const shareCode=params.get("share");
-const ownerToken=params.get("owner");
 const pageURL=location.origin+location.pathname;
 const openingDate=new Date("2027-01-01T00:00:00+05:30");
 
-const previewMode=params.get("preview")==="1"&&!!ownerToken;
-
 /* OWNER LINK RECOVERY */
 const SAVED_UNIVERSE_KEY="thousand_wishes_saved_universe";
+
+// Prefer an explicit private owner link. Otherwise restore the owner's
+// previously saved token on this same browser/device. Public share links
+// must continue to open in visitor mode, even on the owner's device.
+let ownerToken=params.get("owner");
+if(!shareCode&&!ownerToken){
+ try{
+  const saved=JSON.parse(localStorage.getItem(SAVED_UNIVERSE_KEY)||"null");
+  if(saved&&typeof saved.owner_token==="string"&&saved.owner_token.length>=20){
+   ownerToken=saved.owner_token;
+  }
+ }catch(error){
+  console.warn("Saved private universe access could not be read.",error);
+ }
+}
+
+const previewMode=params.get("preview")==="1"&&!!ownerToken;
 
 function saveOwnerAccess(token,name){
  if(!token || typeof token !== "string") return false;
