@@ -990,7 +990,8 @@ const openingDate =
   new Date("2027-01-01T00:00:00+05:30");
 
 function isUniverseUnlocked() {
-  return new Date() >= openingDate;
+  // The Community Universe is open before New Year's Day.
+  return true;
 }
 
 
