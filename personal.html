@@ -1065,7 +1065,6 @@ if(!shareCode&&!ownerToken){
  }
 }
 
-const previewMode=params.get("preview")==="1"&&!!ownerToken;
 
 function saveOwnerAccess(token,name){
  if(!token || typeof token !== "string") return false;
@@ -1118,7 +1117,7 @@ function updateSavedUniverseName(name){
 
 
 function wishesAreOpen(){
- return previewMode||new Date()>=openingDate;
+ return new Date()>=openingDate;
 }
 
 let wishesData=[];
@@ -1514,8 +1513,7 @@ async function loadOwnerWishes(){
 
  try{
   const wishes=await callRPC("get_personal_wishes",{
-   p_owner_token:ownerToken,
-   p_preview:previewMode
+   p_owner_token:ownerToken
   });
 
   wishesData=Array.isArray(wishes)?wishes:[];
@@ -1628,7 +1626,7 @@ async function generatePersonalMilestonePoster(wishTotal){
  const ctx=canvas.getContext("2d");
  const name=(document.getElementById("universeTitle").textContent||"Your Universe")
   .replace(/'s Universe$/,"").trim()||"My Universe";
- const revealCount=previewMode||Date.now()>=new Date("2027-01-01T00:00:00+05:30").getTime();
+ const revealCount=Date.now()>=new Date("2027-01-01T00:00:00+05:30").getTime();
  const count=String(Number(wishTotal)||0);
 
  // Keep a square, high-density export. The source artwork remains the
