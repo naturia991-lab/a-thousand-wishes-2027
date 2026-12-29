@@ -27,7 +27,7 @@ const css = `
 #athwHelpV2 .athw-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
 #athwHelpV2 .athw-heading h2{margin:0;color:#f4e6c6;font:400 clamp(30px,7vw,39px)/1.05 'Cormorant Garamond',Georgia,serif}
 #athwHelpV2 .athw-subtitle{margin:8px 0 18px;color:#b9b9cc;font:14px/1.5 Arial,sans-serif}
-#athwHelpV2 .athw-close{width:40px;height:40px;flex:none;border:1px solid rgba(218,199,157,.3);border-radius:50%;background:rgba(255,255,255,.045);color:#f2dfb5;font:28px/1 Arial,sans-serif;cursor:pointer}
+#athwHelpV2 .athw-close{box-sizing:border-box;width:44px;height:44px;min-width:44px;max-width:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;padding:0!important;margin:0!important;border:1px solid rgba(218,199,157,.3);border-radius:50%;background:rgba(255,255,255,.045);color:#f2dfb5;font:26px/1 Arial,sans-serif;line-height:1;cursor:pointer}
 #athwHelpV2 .athw-tabs{display:block!important;box-sizing:border-box;width:100%;min-width:0;flex:none;margin:0 0 5px;padding:0 0 14px;border-bottom:1px solid rgba(218,211,196,.17);overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #athwHelpV2 .athw-tabs::-webkit-scrollbar{display:none}
 #athwHelpV2 .athw-tab{display:inline-flex!important;vertical-align:top;align-items:center;justify-content:center;box-sizing:border-box;width:auto!important;min-width:96px;max-width:none;flex:none!important;margin:0 8px 0 0;padding:13px 18px;border:1px solid rgba(221,216,204,.2);border-radius:999px;background:rgba(255,255,255,.025);color:#d1ccda;font:600 13px/1.2 Arial,sans-serif;letter-spacing:0;white-space:nowrap!important;text-align:center;cursor:pointer}
