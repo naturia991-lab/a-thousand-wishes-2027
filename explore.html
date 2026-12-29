@@ -1152,7 +1152,7 @@ async function loadChallengeCount(fallbackCount = 0) {
 
     const response = await fetch(
       SUPABASE_URL.replace(/\/+$/, "") +
-      "/rest/v1/rpc/get_total_wish_count",
+      "/rest/v1/rpc/get_community_wish_count",
       {
         method: "POST",
         headers,
