@@ -36,7 +36,7 @@ const css = `
 #athwHelpV2 .athw-item{border-bottom:1px solid rgba(218,211,196,.16)}
 #athwHelpV2 .athw-question{box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 8px 17px 0;border:0;background:transparent;color:#f1eddf;text-align:left;font:600 15px/1.4 Arial,sans-serif;cursor:pointer}
 #athwHelpV2 .athw-question span:first-child{flex:1;min-width:0}
-#athwHelpV2 .athw-chevron{flex:none;margin-left:8px;color:#b9b9c7;font:22px/1 Arial,sans-serif}
+#athwHelpV2 .athw-chevron{flex:none;width:9px;height:9px;margin:0 8px 4px 8px;border-right:2px solid #c9c8d5;border-bottom:2px solid #c9c8d5;transform:rotate(45deg);transition:transform .22s ease,border-color .22s ease}#athwHelpV2 .athw-question[aria-expanded="true"] .athw-chevron{transform:rotate(225deg);border-color:#f1d99f}
 #athwHelpV2 .athw-answer{padding:0 24px 17px 0;color:#c5c4d2;font:14px/1.65 Arial,sans-serif;text-align:left}
 #athwHelpV2 .athw-answer[hidden]{display:none}
 #athwHelpV2 .athw-footer{padding-top:12px;color:#9e9caf;text-align:center;font:11px/1.6 Arial,sans-serif}
@@ -58,10 +58,10 @@ function render(){
   const item=document.createElement("div");item.className="athw-item";
   const q=document.createElement("button");q.className="athw-question";q.type="button";q.setAttribute("aria-expanded",i===0?"true":"false");
   const label=document.createElement("span");label.textContent=f.q;
-  const arrow=document.createElement("span");arrow.className="athw-chevron";arrow.setAttribute("aria-hidden","true");arrow.textContent=i===0?"⌃":"⌄";
+  const arrow=document.createElement("span");arrow.className="athw-chevron";arrow.setAttribute("aria-hidden","true");arrow.textContent="";
   q.append(label,arrow);
   const a=document.createElement("div");a.className="athw-answer";a.textContent=f.a;a.hidden=i!==0;
-  q.addEventListener("click",()=>{const expanded=q.getAttribute("aria-expanded")==="true";q.setAttribute("aria-expanded",String(!expanded));a.hidden=expanded;arrow.textContent=expanded?"⌄":"⌃";});
+  q.addEventListener("click",()=>{const expanded=q.getAttribute("aria-expanded")==="true";q.setAttribute("aria-expanded",String(!expanded));a.hidden=expanded;});
   item.append(q,a);list.appendChild(item);
  });
 }
