@@ -715,7 +715,7 @@ footer{margin-top:18px;color:#777a9b;font-family:Arial,sans-serif;font-size:10px
  <p class="subtitle">Your little universe is ready. Invite your friends to fill it with wishes.</p>
  <p class="small">YOUR SHARING LINK</p>
  <div class="linkbox" id="shareLink"></div>
- <button type="button" onclick="copyText('shareLink')">Copy Sharing Link</button>
+ <button type="button" onclick="copyUniverseInvitation('shareLink')">Copy Sharing Link</button>
 
  <div style="margin-top:30px;border-top:1px solid #34334b;padding-top:25px">
   <h2>Share Your Universe ✨</h2>
@@ -1264,6 +1264,22 @@ async function createUniverse(){
 }
 
 /* COPY LINKS */
+function buildUniverseInvitation(link){
+ return "✨ I've created my own little universe in A Thousand Wishes 2027!\n\nCome visit, leave a wish, and add a little light to my sky. 🌟\n\nA wish from you would make my universe even more special.\n\n"+link;
+}
+
+async function copyUniverseInvitation(id){
+ const link=document.getElementById(id).textContent.trim();
+ if(!link){alert("Your sharing link is not ready yet.");return;}
+ const message=buildUniverseInvitation(link);
+ try{
+  await navigator.clipboard.writeText(message);
+  alert("Your invitation message and sharing link have been copied!");
+ }catch(error){
+  alert("Please copy this invitation manually:\n\n"+message);
+ }
+}
+
 async function copyText(id){
  const value=document.getElementById(id).textContent;
  try{
@@ -1745,7 +1761,7 @@ async function sharePersonalMilestonePoster(){
    await navigator.share({
     files:[file],
     title:"My Personal Universe",
-    text:"Every star holds a little piece of my story. ✨"
+    text:buildUniverseInvitation((document.getElementById("ownerShareLink")?.textContent||document.getElementById("shareLink")?.textContent||"").trim())
    });
   }else{
    await downloadPersonalMilestonePoster();
@@ -1994,7 +2010,7 @@ async function sharePoster(){
   const shareData={
    files:[file],
    title:"My Personal Universe | 2027",
-   text:"Discover my universe and leave a wish ✨\n"+document.getElementById("shareLink").textContent
+   text:buildUniverseInvitation(document.getElementById("shareLink").textContent.trim())
   };
 
   if(navigator.canShare&&navigator.canShare({files:[file]})){
@@ -2139,16 +2155,17 @@ async function copyPrivateOwnerLink() {
 }
  
 function copyOwnerShareLink() {
-  const link = document.getElementById("ownerShareLink").textContent;
+  const link = document.getElementById("ownerShareLink").textContent.trim();
 
   if (!link) {
     alert("Your sharing link is not ready yet.");
     return;
   }
 
-  navigator.clipboard.writeText(link)
-    .then(() => alert("Your universe link has been copied!"))
-    .catch(() => alert("Please copy this link manually:\n" + link));
+  const message = buildUniverseInvitation(link);
+  navigator.clipboard.writeText(message)
+    .then(() => alert("Your invitation message and sharing link have been copied!"))
+    .catch(() => alert("Please copy this invitation manually:\n\n" + message));
 }
 
 async function generateOwnerPoster() {
@@ -2272,7 +2289,7 @@ async function shareOwnerPoster() {
       await navigator.share({
         files: [file],
         title: "My Personal Universe | 2027",
-        text: "Discover my universe and leave a wish ✨\n" + link
+        text: buildUniverseInvitation(link)
       });
     } else {
       await downloadOwnerPoster();
