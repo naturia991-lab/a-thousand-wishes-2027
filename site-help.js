@@ -37,7 +37,7 @@ const css = `
 #athwHelpV2 .athw-question{box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 8px 17px 0;border:0;background:transparent;color:#f1eddf;text-align:left;font:600 15px/1.4 Arial,sans-serif;cursor:pointer}
 #athwHelpV2 .athw-question span:first-child{flex:1;min-width:0}
 #athwHelpV2 .athw-chevron{flex:none;margin-left:8px;color:#b9b9c7;font:22px/1 Arial,sans-serif}
-#athwHelpV2 .athw-answer{padding:0 24px 17px 0;color:#c5c4d2;font:14px/1.65 Arial,sans-serif}
+#athwHelpV2 .athw-answer{padding:0 24px 17px 0;color:#c5c4d2;font:14px/1.65 Arial,sans-serif;text-align:left}
 #athwHelpV2 .athw-answer[hidden]{display:none}
 #athwHelpV2 .athw-footer{padding-top:12px;color:#9e9caf;text-align:center;font:11px/1.6 Arial,sans-serif}
 #athwHelpV2 button:focus-visible{outline:2px solid #f4d58b;outline-offset:3px}
