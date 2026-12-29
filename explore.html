@@ -685,7 +685,7 @@ body {
 <body> 
 <main id="main-content">
 
-<a class="back" href="index.html" aria-label="Home" title="Home">⌂</a>
+<a class="back" href="index.html" aria-label="Back" title="Back" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }">←</a>
 <button class="refresh-explore" type="button" aria-label="Refresh page" title="Refresh page" onclick="window.location.reload()">↻</button>
 
 <div class="header">
