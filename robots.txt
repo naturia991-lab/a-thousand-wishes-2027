@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://naturia991-lab.github.io/a-thousand-wishes-2027/sitemap.xml
+Sitemap: https://athousandwishes2027.pages.dev/sitemap.xml
