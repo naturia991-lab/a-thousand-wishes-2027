@@ -1856,9 +1856,8 @@ async function loadWishes() {
     }));
 
     wishes = loadedWishes;
-    wishStars = [];
-
-    wishes.forEach(addWishStar);
+    // Keep community wishes available for random discovery, but render their large
+    // wish-stars only in Explore so the homepage remains visually calm.
 
     if (status) {
       status.style.display = "none";
@@ -1933,7 +1932,7 @@ async function checkForNewWishes() {
         };
 
         wishes.push(newWish);
-        addWishStar(newWish);
+        // New wishes remain available to discovery without adding large stars here.
 
       }
 
